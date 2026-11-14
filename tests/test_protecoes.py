@@ -214,9 +214,16 @@ class TestValidacaoDasQuestoes(unittest.TestCase):
         longa = GERADOR._validar_questoes([questao("Pergunta", explicacao="e" * 5000)], 1)[0]
         self.assertEqual(GERADOR.LIMITE_EXPLICACAO, len(longa["explicacao"]))
 
-    def test_explicacao_vazia_ganha_texto_padrao(self):
-        valida = GERADOR._validar_questoes([questao("Pergunta", explicacao="  ")], 1)[0]
-        self.assertTrue(valida["explicacao"])
+    def test_questao_sem_explicacao_e_trocada_pela_reserva(self):
+        """Toda correção mostra o porquê: questão da IA sem explicação não entra no desafio."""
+        sem = questao("Capital do Brasil?", ("Rio", "Brasília", "Salvador", "Recife"), explicacao="  ")
+        com = questao("Capital da Argentina?", ("Lima", "Buenos Aires", "Quito", "Bogotá"),
+                      explicacao="Buenos Aires é a capital da Argentina.")
+        validas = GERADOR._validar_questoes([sem, com], 1)
+        self.assertEqual("Capital da Argentina?", validas[0]["enunciado"])
+        self.assertEqual("Buenos Aires é a capital da Argentina.", validas[0]["explicacao"])
+        with self.assertRaises(ValueError):
+            GERADOR._validar_questoes([sem], 1)
 
     def test_o_banco_local_passa_na_mesma_validacao(self):
         for nome, banco in GERADOR.BANCO_TEMATICO.items():

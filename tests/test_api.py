@@ -18,7 +18,7 @@ os.environ["FLASK_SECRET_KEY"] = "chave-de-teste"
 # tem testes próprios em tests/test_protecoes.py e fica desligado nos demais.
 for _limite in ("INTERVALO_ENTRE_GERACOES", "GERACOES_POR_JANELA", "GERACOES_POR_DIA", "CADASTROS_POR_HORA_POR_IP"):
     os.environ[_limite] = "0"
-os.environ.pop("ENABLE_ADMIN_PANEL", None)
+os.environ.pop("ADMIN_EMAILS", None)
 os.environ.pop("CORS_ORIGINS", None)
 sys.path.insert(0, str(BACKEND))
 
@@ -104,6 +104,68 @@ class TestSeguranca(BaseApi):
         self.assertEqual(404, self.client.get(f"/api/learning/challenges/{id_desafio}").status_code)
 
 
+class TestPainelAdministrativo(BaseApi):
+    """O painel não tem link na interface; só abre pela URL direta, para quem está em ADMIN_EMAILS."""
+    PAGINAS = ("/painel", "/index.html", "/listar.html", "/ler.html", "/atualizar.html", "/deletar.html",
+               "/questoes.html", "/temas.html", "/desafios.html", "/ranking.html")
+
+    def setUp(self):
+        super().setUp()
+        self._antes = os.environ.get("ADMIN_EMAILS")
+        os.environ["ADMIN_EMAILS"] = "Admin@Exemplo.com, outra@exemplo.com"
+
+    def tearDown(self):
+        if self._antes is None:
+            os.environ.pop("ADMIN_EMAILS", None)
+        else:
+            os.environ["ADMIN_EMAILS"] = self._antes
+
+    def test_visitante_sem_login_nao_ve_o_painel(self):
+        for caminho in self.PAGINAS:
+            with self.subTest(caminho=caminho):
+                self.assertEqual(404, self.client.get(caminho).status_code)
+        self.assertEqual(403, self.client.get("/alunos").status_code)
+
+    def test_aluno_comum_e_bloqueado_mesmo_com_a_url(self):
+        self.registrar("aluno.comum@exemplo.com")
+        for caminho in self.PAGINAS:
+            with self.subTest(caminho=caminho):
+                self.assertEqual(404, self.client.get(caminho).status_code)
+        for metodo, caminho in (("get", "/alunos"), ("get", "/questoes"), ("put", "/alunos/1"),
+                                ("delete", "/alunos/1"), ("get", "/temas"), ("get", "/ranking")):
+            with self.subTest(caminho=caminho):
+                self.assertEqual(403, getattr(self.client, metodo)(caminho).status_code)
+
+    def test_administrador_acessa_pela_url_direta(self):
+        self.registrar("admin@exemplo.com")
+        painel = self.client.get("/painel")
+        self.assertEqual(200, painel.status_code)
+        self.assertIn("no-store", painel.headers.get("Cache-Control", ""))
+        self.assertIn("listar.html", painel.get_data(as_text=True))
+        self.assertEqual(200, self.client.get("/listar.html").status_code)
+        alunos = self.client.get("/alunos")
+        self.assertEqual(200, alunos.status_code, alunos.get_data(as_text=True))
+
+    def test_sem_lista_de_administradores_ninguem_entra(self):
+        os.environ["ADMIN_EMAILS"] = ""
+        self.registrar("admin2@exemplo.com")
+        self.assertEqual(404, self.client.get("/painel").status_code)
+        self.assertEqual(403, self.client.get("/alunos").status_code)
+
+    def test_interface_do_aluno_nao_tem_link_para_o_painel(self):
+        frontend = ROOT / "frontend"
+        for nome in ("estudar.html", "estudar.js", "fluxo-atividade.js", "termos-de-uso.html",
+                     "termo-de-consentimento.html"):
+            arquivo = frontend / nome
+            if not arquivo.exists():
+                continue
+            texto = arquivo.read_text(encoding="utf-8")
+            with self.subTest(arquivo=nome):
+                self.assertNotIn("Painel administrativo", texto)
+                self.assertNotIn('href="index.html"', texto)
+                self.assertNotIn("/painel", texto)
+
+
 class TestContas(BaseApi):
     def test_cadastro_login_e_validacoes(self):
         self.registrar("login@exemplo.com")
@@ -118,6 +180,18 @@ class TestContas(BaseApi):
         self.assertEqual(200, self.client.post("/api/auth/login", json={
             "email": "login@exemplo.com", "senha": "senha-segura-123"}).status_code)
         self.assertEqual(200, self.client.get("/api/learning/me").status_code)
+
+    def test_data_de_nascimento_no_futuro_ou_impossivel_e_recusada(self):
+        for data in ("2999-01-01", "1850-05-05", "31/12/2008"):
+            with self.subTest(data=data):
+                resposta = self.client.post("/api/auth/register", json={
+                    "nome": "X", "email": f"nasc{data[:4]}@exemplo.com", "senha": "senha-segura-123",
+                    "aceite_termos": True, "data_nascimento": data})
+                self.assertEqual(400, resposta.status_code)
+        valida = self.client.post("/api/auth/register", json={
+            "nome": "X", "email": "nasc.valida@exemplo.com", "senha": "senha-segura-123",
+            "aceite_termos": True, "data_nascimento": "2008-03-10"})
+        self.assertEqual(201, valida.status_code)
 
 
 class TestJogo(BaseApi):

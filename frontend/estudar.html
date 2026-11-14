@@ -42,7 +42,7 @@
           <label class="campo"><input type="text" name="nick" placeholder=" " maxlength="40" required><span>Seu nick <small>(aparece no ranking)</small></span></label>
           <label class="campo"><input type="email" name="email" placeholder=" " autocomplete="email" required><span>E-mail</span></label>
           <label class="campo"><input type="password" name="senha" placeholder=" " autocomplete="new-password" minlength="8" required><span>Senha <small>(mín. 8 caracteres)</small></span></label>
-          <label class="campo campo-data"><input type="date" name="data_nascimento"><span>Data de nascimento <small>(opcional)</small></span></label>
+          <label class="campo campo-data"><input type="date" name="data_nascimento" min="1900-01-01"><span>Data de nascimento <small>(opcional)</small></span></label>
           <label class="aceite-termos"><input type="checkbox" name="aceite_termos" required><span>Li e aceito os <a href="termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> e o <a href="termo-de-consentimento.html" target="_blank" rel="noopener">Termo de Consentimento</a>, incluindo o tratamento dos meus dados conforme a LGPD.</span></label>
           <button class="botao botao-principal botao-largo" type="submit">Criar minha conta <span>→</span></button>
         </form>
@@ -78,7 +78,6 @@
         </div>
       </div>
       <button class="item-nav config-aberto" id="abrir-config" type="button"><i class="icone-nav fa-solid fa-gear" aria-hidden="true"></i><span class="texto-nav">Configurações</span></button>
-      <div class="rodape-lateral"><a href="index.html">Painel administrativo</a></div>
     </aside>
 
     <main class="area-principal">

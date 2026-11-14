@@ -15,7 +15,7 @@ os.environ["GEMINI_API_KEY"] = ""
 os.environ["OPENAI_API_KEY"] = ""
 os.environ["FLASK_SECRET_KEY"] = "chave-so-para-os-testes-de-navegador-0123456789"
 os.environ["COOKIE_SECURE"] = "0"
-os.environ["ENABLE_ADMIN_PANEL"] = "0"
+os.environ["ADMIN_EMAILS"] = ""   # painel fechado durante os testes
 os.environ["INTERVALO_ENTRE_GERACOES"] = "0"   # o robô clica mais rápido que um aluno
 sys.path.insert(0, str(RAIZ / "backend"))
 

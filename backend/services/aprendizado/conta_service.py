@@ -135,6 +135,8 @@ class ContaService:
             data_nascimento = date.fromisoformat(nascimento) if nascimento else None
         except (TypeError, ValueError):
             raise ErroDeNegocio("A data de nascimento é inválida.")
+        if data_nascimento and not (date(1900, 1, 1) <= data_nascimento <= date.today()):
+            raise ErroDeNegocio("A data de nascimento é inválida.")
         aluno = Aluno(
             nome=nome,
             nick=nome_publico(nick, nome)[:40],

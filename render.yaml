@@ -25,5 +25,5 @@ services:
         value: "1"
       - key: TRUST_PROXY
         value: "1"
-      - key: ENABLE_ADMIN_PANEL
-        value: "0"
+      - key: ADMIN_EMAILS
+        sync: false

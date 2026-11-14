@@ -36,7 +36,7 @@ def carregar_env(arquivo=ARQUIVO_ENV):
 
 carregar_env()
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, abort, jsonify, request, send_from_directory, session
 from flask_cors import CORS
 from sqlalchemy import event, inspect, text
 from sqlalchemy.engine import Engine
@@ -55,10 +55,29 @@ from models.model_aprendizado import RespostaDesafio
 from models.model_geracao import GeracaoDesafio
 from models.model_materia import Materia
 from services.aprendizado.catalogo_service import CatalogoService
+from services.aprendizado.conta_service import ContaService
 
 MODELOS_REGISTRADOS = (RespostaDesafio, Materia, GeracaoDesafio)
 
 ROTAS_LEGADAS = ("/alunos", "/questoes", "/desafio", "/desafios", "/temas", "/ranking")
+
+# Páginas do painel administrativo. Nenhuma tela do estudante leva até elas: o administrador
+# entra pelo endereço direto (/painel), já logado com a própria conta.
+ROTA_DO_PAINEL = "/painel"
+PAGINAS_DO_PAINEL = frozenset((
+    "/index.html", "/listar.html", "/ler.html", "/atualizar.html", "/deletar.html",
+    "/questoes.html", "/temas.html", "/desafios.html", "/ranking.html",
+))
+
+
+def emails_administradores():
+    """Contas com acesso ao painel: e-mails em ADMIN_EMAILS (separados por vírgula), no .env.
+    Lido a cada pedido, para a mudança valer sem reiniciar o código de teste."""
+    return {e.strip().lower() for e in os.getenv("ADMIN_EMAILS", "").split(",") if e.strip()}
+
+
+def e_administrador(aluno):
+    return bool(aluno) and (aluno.email or "").strip().lower() in emails_administradores()
 
 
 # Os pedidos da API são pequenos (login, resposta de uma questão). Corpo maior que isto é recusado.
@@ -167,18 +186,22 @@ def create_app():
     if origens:
         CORS(app, origins=origens, supports_credentials=True)
 
-    # O CRUD do painel administrativo não tem login: qualquer pessoa poderia alterar
-    # pontos, apagar contas ou ler gabaritos. Por isso ele fica desligado por padrão.
-    painel_admin_ativo = os.getenv("ENABLE_ADMIN_PANEL", "0").strip() == "1"
+    # Painel administrativo: altera pontos, apaga contas e mostra gabaritos. Só entra quem
+    # está logado com uma conta listada em ADMIN_EMAILS (mesmo login do estudante).
+    # Para os demais, as páginas do painel "não existem" (404) e a API responde 403.
+    def administrador_logado():
+        if not emails_administradores():
+            return False
+        return e_administrador(ContaService().aluno_da_sessao(session.get("aluno_id")))
 
     @app.before_request
-    def bloquear_crud_legado():
-        if painel_admin_ativo:
-            return None
+    def proteger_painel_administrativo():
         caminho = request.path.rstrip("/") or "/"
-        for prefixo in ROTAS_LEGADAS:
-            if caminho == prefixo or caminho.startswith(prefixo + "/"):
-                return jsonify({"erro": "Rota administrativa desativada. Defina ENABLE_ADMIN_PANEL=1 apenas em desenvolvimento local."}), 403
+        if caminho == ROTA_DO_PAINEL or caminho in PAGINAS_DO_PAINEL:
+            return None if administrador_logado() else abort(404)
+        if any(caminho == p or caminho.startswith(p + "/") for p in ROTAS_LEGADAS):
+            if not administrador_logado():
+                return jsonify({"erro": "Acesso restrito à administração."}), 403
         return None
 
     @app.before_request
@@ -256,6 +279,13 @@ def create_app():
     @app.get("/")
     def pagina_inicial():
         return send_from_directory(frontend_path, "estudar.html")
+
+    @app.get(ROTA_DO_PAINEL)
+    def painel_administrativo():
+        # Só chega aqui quem passou por proteger_painel_administrativo.
+        resposta = send_from_directory(frontend_path, "index.html")
+        resposta.headers["Cache-Control"] = "no-store"
+        return resposta
 
     if not (os.getenv("GEMINI_API_KEY", "").strip() or os.getenv("OPENAI_API_KEY", "").strip()):
         print("AVISO: nenhuma chave de IA configurada (GEMINI_API_KEY ou OPENAI_API_KEY no .env). "

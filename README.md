@@ -57,7 +57,7 @@ Estudar para as provas e para o ENEM com listas prontas de exercícios é repeti
 **Extras**
 - Tema claro e escuro.
 - Minijogo "Chuva de asteroides", que abre ao clicar na logo do topo.
-- Painel administrativo antigo (CRUD), desligado por padrão.
+- Painel administrativo (CRUD) sem link na interface: abre só pela URL `/painel`, para contas listadas em `ADMIN_EMAILS`.
 
 ## Tecnologias
 
@@ -101,7 +101,7 @@ frontend/
   estudar.html / .css / .js área do estudante
   minijogo/                 minijogo da logo
   termos-de-uso.html, termo-de-consentimento.html
-  index.html, listar.html…  painel administrativo antigo
+  index.html, listar.html…  painel administrativo (URL /painel, só administradores)
 tests/                      testes automatizados (tests/navegador/ é opcional)
 docs/                       diagramas e apresentação
 ```
@@ -121,7 +121,7 @@ Por padrão o projeto usa SQLite, no arquivo `backend/instance/explainer.db`. As
 | `resposta_desafio` | Cada resposta do aluno, se acertou e os pontos |
 | `aluno_desafio` | Resultado de cada fase: concluída ou reprovada, e a pontuação |
 | `geracao_desafio` | Pedidos de geração de cada aluno, usados no limite de uso |
-| `Ranking` | Tabela do painel administrativo antigo |
+| `Ranking` | Tabela do painel administrativo |
 
 Pontos de integridade:
 
@@ -275,7 +275,7 @@ Se a geração falhar, o desafio que o aluno já tinha em andamento continua lá
 - HSTS opcional: só é enviado em HTTPS e quando `HSTS_SEGUNDOS` está definido.
 - Pedidos com mais de 256 KB são recusados (413).
 - Erros internos devolvem uma mensagem genérica; o detalhe fica só no log do servidor.
-- O painel administrativo antigo não tem login e fica desligado (`ENABLE_ADMIN_PANEL=0`); as rotas dele respondem 403.
+- O painel administrativo não aparece na interface. Páginas e rotas do painel exigem login com um e-mail de `ADMIN_EMAILS`: os demais recebem 404 nas páginas e 403 na API, mesmo digitando a URL.
 - O `.env` está no `.gitignore`. Nenhuma chave vai para o repositório.
 
 **Esqueci minha senha.** O ExplAIner ainda não envia e-mails, então não há recuperação de senha pela tela. A equipe confirma por fora quem é o aluno e redefine a senha no servidor:
@@ -327,7 +327,7 @@ Acesse `http://127.0.0.1:5000`. Para conferir se o servidor e o banco estão res
 | `DATABASE_URL` | Outro banco (PostgreSQL ou MySQL) | SQLite local |
 | `COOKIE_SECURE` | `1` em produção com HTTPS | `0` |
 | `TRUST_PROXY` | `1` quando o app roda atrás de um proxy, para enxergar o IP real | `0` |
-| `ENABLE_ADMIN_PANEL` | Liga o painel antigo. Só em desenvolvimento | `0` |
+| `ADMIN_EMAILS` | E-mails (separados por vírgula) que podem abrir `/painel`. Vazio fecha o painel | vazio |
 | `CORS_ORIGINS` | Outros domínios autorizados a chamar a API | vazio |
 | `INTERVALO_ENTRE_GERACOES` | Segundos entre gerações do mesmo aluno | `10` |
 | `GERACOES_POR_JANELA` | Gerações por aluno a cada 10 minutos | `8` |
@@ -349,7 +349,7 @@ Os testes usam um banco temporário e nunca chamam a IA de verdade (as respostas
 
 | Arquivo | O que cobre |
 |---|---|
-| `tests/test_api.py` | Conta, autorização, desafios, respostas, bônus, fases, histórico e painel antigo |
+| `tests/test_api.py` | Conta, autorização, desafios, respostas, bônus, fases, histórico e acesso ao painel |
 | `tests/test_catalogo.py` | Importação do catálogo, busca e leitura do `.env` |
 | `tests/test_ranking.py` | Top 5 e top 100, desempate e posição do aluno |
 | `tests/test_banco_local.py` | Banco local de questões e troca de provedor |
@@ -392,7 +392,7 @@ Os testes usam um banco temporário e nunca chamam a IA de verdade (as respostas
 - `GET /api/saude` – o servidor e o banco estão respondendo?
 - `/` – área do estudante
 
-**Painel administrativo antigo (CRUD)**, desligado por padrão: `/alunos`, `/temas`, `/desafio`, `/questoes`, `/ranking` e os relacionamentos `/alunos/<id>/desafios` e `/desafios/<id>/questoes`. Para usar no computador, defina `ENABLE_ADMIN_PANEL=1` (nunca em produção, porque o painel não tem login).
+**Painel administrativo (CRUD)**: `/alunos`, `/temas`, `/desafio`, `/questoes`, `/ranking` e os relacionamentos `/alunos/<id>/desafios` e `/desafios/<id>/questoes`. Não há link para ele na interface. Para entrar, coloque o seu e-mail em `ADMIN_EMAILS`, faça login na plataforma e abra `/painel` (por exemplo, `https://explainerprojeto.pythonanywhere.com/painel`). Quem não está na lista recebe 404 nas páginas e 403 na API. Crie a conta antes de pôr o e-mail na lista: o cadastro não confirma e-mail, então um e-mail listado e ainda sem conta poderia ser cadastrado por outra pessoa.
 
 ## Limitações conhecidas
 
@@ -405,7 +405,7 @@ Os testes usam um banco temporário e nunca chamam a IA de verdade (as respostas
 - **Sessões.** Trocar a senha não encerra as sessões já abertas em outros aparelhos.
 - **PostgreSQL e MySQL.** O código aceita os dois bancos, mas a suíte de testes roda em SQLite; eles ainda não foram validados de ponta a ponta.
 - **Menores de idade.** Não há verificação de idade nem consentimento do responsável. O uso com menores precisa de revisão da instituição.
-- **Painel administrativo antigo.** Não tem login; por isso fica desligado.
+- **Painel administrativo.** Usa o login da plataforma e uma lista de e-mails (`ADMIN_EMAILS`); ainda não há perfis de usuário no banco.
 
 ## Resolução de problemas comuns
 

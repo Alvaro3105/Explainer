@@ -148,6 +148,8 @@ def _questao_valida(item):
     if len({_igual(texto) for texto in textos}) < len(LETRAS):
         return None  # alternativas repetidas: a questão teria mais de uma resposta igual
     explicacao = str(item.get("explicacao", "") or "").strip()
+    if not explicacao:
+        return None  # toda correção mostra o porquê da resposta: questão sem explicação é trocada pela reserva
     if _explicacao_contraditoria(explicacao):
         return None  # a explicação desmente o próprio gabarito
     if _gabarito_desmentido_pelos_numeros(textos, correta, explicacao):
@@ -157,7 +159,7 @@ def _questao_valida(item):
         "enunciado": enunciado,
         "alternativas": dict(zip(LETRAS, textos)),
         "alternativa_correta": correta,
-        "explicacao": explicacao or "Revise o conceito apresentado para compreender a resposta correta.",
+        "explicacao": explicacao,
     }
 
 
