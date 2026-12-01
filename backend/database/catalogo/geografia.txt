@@ -1,4 +1,4 @@
-@ Geografia | Ciências Humanas e suas Tecnologias | geo
+@ Geografia | Ciências Humanas e suas Tecnologias | geo | ordem=70 | grupo=Base comum
 
 Cartografia | mapas
 - Projeções Cartográficas | projecao de mercator
@@ -126,3 +126,50 @@ Geografia Regional do Mundo | continentes
 Geografia para o ENEM | geografia enem
 - Questões de Geografia do ENEM | questoes enem geografia
 - Questão Ambiental no ENEM | meio ambiente enem
+
+# Temas acrescentados na ampliação do catálogo
+Geologia | estrutura da terra
+- Terremotos e Vulcões | sismos
+- Tipos de Rochas | igneas; sedimentares; metamorficas
+- Escala do Tempo Geológico | eras geologicas
+- Minerais | mineralogia
+
+Pedologia | pedologia
+- Formação dos Solos | intemperismo
+- Erosão | erosao do solo
+- Conservação dos Solos | curva de nivel
+- Uso Agrícola do Solo | fertilidade
+
+Cálculo de Horários no Mundo | horarios
+- Cálculo de Fusos | fuso
+- Linha Internacional de Data | linha da data
+- Fusos do Brasil | horario de brasilia
+- Horário de Verão | horario
+
+Questão Agrária no Brasil | campo brasileiro
+- Concentração Fundiária | latifundio
+- Reforma Agrária | mst
+- Conflitos no Campo | conflitos agrarios
+
+Transportes e Logística | modais
+- Modais de Transporte | rodoviario; ferroviario
+- Infraestrutura no Brasil | rodovias
+- Portos e Aeroportos | logistica
+- Custos Logísticos | frete
+
+Geografia Política do Brasil | territorio brasileiro
+- Formação do Território | fronteiras
+- Regiões do IBGE | regioes
+- Complexos Regionais | amazonia; nordeste; centro sul
+- Federação e Municípios | estados
+
+Gestão da Água | agua
+- Bacias Hidrográficas do Brasil | bacias
+- Aquíferos | guarani
+- Uso da Água | consumo de agua
+
+Geografia do Turismo e Cultura | turismo
+- Turismo no Brasil | turismo
+- Paisagem e Lugar | conceitos geograficos
+- Território e Territorialidade | territorialidade
+- Regiões Culturais | cultura regional

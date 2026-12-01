@@ -89,3 +89,45 @@ def atualizar_sequencia_diaria(aluno, dia=None):
     aluno.ultimo_dia_ativo = hoje_iso
     aluno.foguinho = aluno.sequencia_atual
     aluno.melhor_sequencia = max(aluno.melhor_sequencia or 0, aluno.sequencia_atual)
+
+
+def sequencia_efetiva(aluno, dia=None):
+    """Sequência que vale para exibir: a gravada, se o aluno estudou hoje ou ontem; senão 0.
+    Só lê: quem grava a sequência continua sendo atualizar_sequencia_diaria."""
+    dia = dia or hoje()
+    try:
+        ultimo = date.fromisoformat(aluno.ultimo_dia_ativo) if aluno.ultimo_dia_ativo else None
+    except ValueError:
+        ultimo = None
+    if ultimo is None or (dia - ultimo).days > 1 or ultimo > dia:
+        return 0
+    return aluno.sequencia_atual or aluno.foguinho or 0
+
+
+def inicio_da_semana(dia=None):
+    dia = dia or hoje()
+    return dia - timedelta(days=dia.weekday())
+
+
+# Revisão inteligente (caixas de Leitner): dias até a próxima revisão em cada caixa.
+INTERVALOS_REVISAO = {1: 1, 2: 3, 3: 7, 4: 14, 5: 30}
+PONTOS_REVISAO_INTELIGENTE = 0
+
+# Patentes pelo XP acumulado (só ganhos; penalidades não rebaixam ninguém).
+PATENTES = (
+    (0, "Cadete"), (300, "Piloto"), (900, "Navegador"), (2000, "Explorador"),
+    (4000, "Capitão"), (7500, "Comandante"), (12000, "Almirante estelar"),
+)
+
+
+def patente_do_xp(xp):
+    xp = max(0, int(xp or 0))
+    indice = max(i for i, (minimo, _) in enumerate(PATENTES) if xp >= minimo)
+    minimo, nome = PATENTES[indice]
+    if indice == len(PATENTES) - 1:
+        return {"patente": nome, "nivel_patente": indice + 1, "progresso_patente": 1.0,
+                "proxima_patente": None, "xp_proxima_patente": None, "xp_acumulado": xp}
+    proximo_minimo, proximo_nome = PATENTES[indice + 1]
+    return {"patente": nome, "nivel_patente": indice + 1,
+            "progresso_patente": round((xp - minimo) / (proximo_minimo - minimo), 4),
+            "proxima_patente": proximo_nome, "xp_proxima_patente": proximo_minimo, "xp_acumulado": xp}

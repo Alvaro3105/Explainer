@@ -1,0 +1,80 @@
+# Catálogo de JavaScript
+@ JavaScript | Programação | js; ecmascript; javascript | ordem=230 | grupo=Técnico em Informática
+
+Fundamentos de JavaScript | sintaxe js
+- let, const e var | declaracao js
+- Tipos Primitivos em JavaScript | number string boolean
+- console.log | depurar js
+- Comparação Estrita | === ; !==
+
+Funções em JavaScript | function js
+- Declaração de Funções | function
+- Arrow Functions | funcao seta
+- Parâmetros Padrão em JavaScript | default parameters
+- Funções de Callback | callback
+
+Arrays em JavaScript | vetores js
+- map, filter e reduce | metodos de array
+- forEach | percorrer array
+- Spread e Rest | ...
+- Desestruturação de Arrays | destructuring
+
+Objetos em JavaScript | object js
+- Propriedades e Métodos | objeto literal
+- Desestruturação de Objetos | destructuring objeto
+- JSON | json.parse; json.stringify
+- this em JavaScript | contexto
+
+Escopo e Closures | escopo js
+- Escopo de Bloco | let const bloco
+- Hoisting | elevacao
+- Closures | clausura
+- Funções Imediatas | iife
+
+DOM | document object model
+- Selecionar Elementos | querySelector; getElementById
+- Alterar Conteúdo | textcontent; innerhtml
+- Criar Elementos | createElement
+- Classes e Estilos | classList
+
+Eventos | addEventListener
+- Cliques e Teclado | click; keydown
+- Propagação de Eventos | bubbling
+- preventDefault | evitar comportamento
+- Eventos de Formulário | submit
+
+Assincronismo | async js
+- Promises | promessa
+- async e await | assincrono
+- setTimeout e setInterval | temporizador
+- Event Loop | laco de eventos
+
+Fetch e APIs | requisicoes http js
+- fetch | buscar dados
+- Métodos HTTP no fetch | get post
+- Tratar Erros de Rede | catch
+- Consumir API REST | rest
+
+Classes em JavaScript | poo js
+- class e constructor | classe js
+- Herança com extends | extends
+- Getters e Setters | get set
+- Métodos Estáticos | static
+
+Módulos em JavaScript | es modules
+- import e export | modulos es6
+- Export Default | exportacao padrao
+- Organização em Módulos | arquivos js
+- npm | gerenciador de pacotes
+
+Node.js | node
+- Introdução ao Node.js | runtime
+- Módulos do Node | fs; path
+- Express | servidor express
+- package.json | dependencias
+
+Armazenamento no Navegador | localstorage
+- localStorage e sessionStorage | armazenamento local
+- Cookies | cookie
+- Guardar Objetos | json no storage
+- Limites e Segurança | privacidade no navegador

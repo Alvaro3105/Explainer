@@ -1,0 +1,92 @@
+# Catálogo de Raciocínio Lógico
+@ Raciocínio Lógico | Formação Geral | raciocinio logico; logica; rlm | ordem=400 | grupo=Outras
+
+Proposições | proposicao logica
+- Proposições Simples e Compostas | proposicao composta
+- Valor Lógico | verdadeiro falso
+- Conectivos Lógicos | e; ou; se entao
+- Negação de Proposições | negar
+
+Tabelas-Verdade | tabela verdade logica
+- Construção de Tabelas-Verdade | montar tabela
+- Tautologia | sempre verdadeira
+- Contradição | sempre falsa
+- Contingência | depende dos valores
+
+Equivalências Lógicas | equivalencia
+- Leis de De Morgan | de morgan
+- Contrapositiva | contrapositiva
+- Condicional e Disjunção | se entao como ou
+- Dupla Negação | negar duas vezes
+
+Argumentos | argumento valido
+- Premissas e Conclusão | premissa
+- Validade de Argumentos | argumento valido
+- Modus Ponens e Modus Tollens | regras de inferencia
+- Falácias | falacia
+
+Diagramas Lógicos | diagramas de venn logicos
+- Todo, Algum e Nenhum | quantificadores
+- Diagramas com Quantificadores | conjuntos e logica
+- Negação de Quantificadores | negar todo
+- Silogismos | silogismo
+
+Sequências Lógicas | padroes
+- Sequências Numéricas Lógicas | proximo numero
+- Sequências de Letras | alfabeto
+- Sequências de Figuras | padroes visuais
+- Padrões Repetitivos | ciclo
+
+Problemas de Associação | tabela de associacao
+- Tabela de Associação | quem e quem
+- Verdades e Mentiras | mentirosos
+- Ordenação Lógica | posicoes
+- Problemas de Parentesco | parentes
+
+Raciocínio Matemático | matematica do raciocinio
+- Problemas com Calendário | dias da semana
+- Problemas com Relógios | horas
+- Princípio da Casa dos Pombos | pombos
+- Problemas de Idade | idades
+
+Contagem para Concursos | contagem
+- Princípio Fundamental da Contagem | multiplicativo
+- Arranjos e Combinações em Problemas | combinacao
+- Permutações com Repetição | anagramas
+- Contagem com Restrições | restricoes
+
+Probabilidade no Raciocínio | chance
+- Eventos Simples | probabilidade simples
+- Eventos Independentes | independentes
+- Probabilidade Condicional | condicional
+- Problemas Clássicos | monty hall
+
+Raciocínio Espacial | visualizacao
+- Planificações | cubo planificado
+- Rotação de Figuras | girar
+- Vistas de Sólidos | vista frontal
+- Contagem de Cubos | blocos
+
+Lógica de Primeira Ordem | predicados
+- Predicados | predicado
+- Quantificador Universal | para todo
+- Quantificador Existencial | existe
+- Tradução para a Linguagem Lógica | simbolizar
+
+Raciocínio Crítico | pensamento critico
+- Inferências | inferir
+- Suposições Ocultas | pressupostos
+- Fortalecer e Enfraquecer Argumentos | argumentacao
+- Correlação e Causalidade | causa
+
+Problemas de Lógica Clássicos | enigmas
+- Travessia do Rio | lobo cabra couve
+- Balanças e Pesagens | pesagem
+- Jarras de Água | medir agua
+- Torres de Hanói | hanoi
+
+Lógica no Dia a Dia | aplicacoes
+- Tomada de Decisão | decidir
+- Leitura de Gráficos e Tabelas | interpretar dados
+- Raciocínio em Provas | estrategias de prova
+- Lógica e Programação | logica e codigo

@@ -1,0 +1,74 @@
+# Catálogo de Engenharia de Software
+@ Engenharia de Software | Engenharia de Software | engenharia de software; analise de sistemas; es | ordem=330 | grupo=Técnico em Informática
+
+Processos de Software | ciclo de vida
+- Modelo Cascata | waterfall
+- Modelo Incremental | incremental
+- Modelo Espiral | espiral
+- Ciclo de Vida do Software | sdlc
+
+Metodologias Ágeis | agil
+- Manifesto Ágil | valores ageis
+- Scrum | sprint; product owner
+- Kanban | quadro kanban
+- Extreme Programming | xp
+
+Requisitos | engenharia de requisitos
+- Requisitos Funcionais | rf
+- Requisitos Não Funcionais | rnf
+- Levantamento de Requisitos | entrevistas
+- Histórias de Usuário | user stories
+
+UML | diagramas uml
+- Diagrama de Casos de Uso | caso de uso
+- Diagrama de Classes | classes uml
+- Diagrama de Sequência | sequencia uml
+- Diagrama de Atividades | atividades uml
+
+Projeto de Software | design de software
+- Arquitetura em Camadas | camadas
+- MVC | model view controller
+- Coesão e Acoplamento | baixo acoplamento
+- Princípios SOLID | solid
+
+Padrões de Projeto | design patterns
+- Singleton | instancia unica
+- Factory | fabrica
+- Observer | observador
+- Strategy | estrategia
+
+Qualidade de Software | qualidade
+- Métricas de Software | metricas
+- Código Limpo | clean code
+- Refatoração | refactoring
+- Revisão de Código | code review
+
+Testes de Software | testes
+- Testes Unitários | unit test
+- Testes de Integração | integracao
+- Testes de Aceitação | aceitacao
+- TDD | desenvolvimento guiado por testes
+
+Gerência de Projetos | gestao de projetos
+- Escopo, Prazo e Custo | triangulo de ferro
+- Estimativas | pontos de historia
+- Riscos | gestao de riscos
+- Cronograma | gantt
+
+Manutenção de Software | manutencao
+- Tipos de Manutenção | corretiva; evolutiva
+- Documentação | documentar sistema
+- Versionamento Semântico | semver
+- Débito Técnico | divida tecnica
+
+APIs e Integração | api
+- REST | restful
+- Contratos de API | openapi
+- Integração entre Sistemas | integracao
+- Webhooks | webhook
+
+Experiência do Usuário | ux
+- Usabilidade | facilidade de uso
+- Protótipos | prototipacao; figma
+- Acessibilidade no Projeto | inclusao
+- Testes com Usuários | teste de usabilidade

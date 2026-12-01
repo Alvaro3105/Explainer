@@ -1,0 +1,74 @@
+# Catálogo de Git e Versionamento
+@ Git e Versionamento | Ferramentas | git; github; versionamento; controle de versao | ordem=370 | grupo=Técnico em Informática
+
+Conceitos de Versionamento | controle de versao
+- Por que Versionar | historico
+- Versionamento Centralizado e Distribuído | svn; git
+- Repositório | repo
+- Commits | snapshot
+
+Primeiros Passos no Git | git basico
+- git init e git clone | criar repositorio
+- git add | stage
+- git commit | confirmar alteracoes
+- git status e git log | estado e historico
+
+Branches | ramificacao
+- Criar e Trocar de Branch | git branch; git switch
+- Merge | mesclar
+- Conflitos | resolver conflito
+- Estratégias de Branch | git flow
+
+Repositórios Remotos | github; remoto
+- git remote | origem
+- git push | enviar
+- git pull e git fetch | baixar alteracoes
+- Forks | fork
+
+GitHub | plataforma github
+- Pull Requests | pr
+- Issues | tarefas
+- Revisão no GitHub | review
+- GitHub Pages | site estatico
+
+Desfazendo Alterações | desfazer git
+- git restore | descartar mudancas
+- git reset | voltar commit
+- git revert | reverter
+- git stash | guardar temporariamente
+
+Boas Práticas com Git | boas praticas
+- Mensagens de Commit | commit message
+- Commits Pequenos | atomicos
+- .gitignore | ignorar arquivos
+- Não Versionar Segredos | senhas no repositorio
+
+Histórico Avançado | historico git
+- git rebase | rebase
+- git cherry-pick | escolher commit
+- git blame | quem alterou
+- Tags | versoes git
+
+Trabalho em Equipe | colaboracao
+- Fluxo com Pull Requests | fluxo de trabalho
+- Revisão de Código em Equipe | code review equipe
+- Proteção de Branch | branch protegida
+- Convenções da Equipe | padroes
+
+Integração Contínua | ci
+- GitHub Actions | actions
+- Testes Automáticos no CI | pipeline de testes
+- Badges | selo de status
+- Deploy Automático | cd
+
+Git na Linha de Comando | terminal git
+- Configuração Inicial | git config
+- Atalhos e Aliases | alias git
+- git diff | diferencas
+- Ajuda do Git | git help
+
+Problemas Comuns no Git | erros git
+- Detached HEAD | head desanexado
+- Push Rejeitado | rejected
+- Arquivos Grandes | git lfs
+- Recuperar Commits Perdidos | reflog

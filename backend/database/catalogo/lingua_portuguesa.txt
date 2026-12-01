@@ -1,4 +1,4 @@
-@ Língua Portuguesa | Linguagens, Códigos e suas Tecnologias | portugues; lingua portuguesa; gramatica
+@ Língua Portuguesa | Linguagens, Códigos e suas Tecnologias | portugues; lingua portuguesa; gramatica | ordem=20 | grupo=Base comum
 
 Gramática | gramatica e pontuacao; normas da lingua
 - Norma-Padrão e Norma Culta | norma culta
@@ -174,3 +174,56 @@ Português para o ENEM | enem linguagens; portugues enem
 - Questões de Português do ENEM | questoes enem portugues
 - Interpretação de Texto no ENEM | leitura enem
 - Gramática no ENEM | gramatica contextualizada
+
+# Temas acrescentados na ampliação do catálogo
+Processos de Formação de Palavras | derivacao; composicao
+- Derivação | prefixo; sufixo
+- Composição | justaposicao; aglutinacao
+- Neologismos | palavras novas
+
+Vozes do Verbo | voz ativa; voz passiva
+- Voz Ativa | sujeito agente
+- Voz Passiva Analítica | ser + particípio
+- Voz Passiva Sintética | se apassivador
+- Voz Reflexiva | reflexiva
+
+Posição dos Pronomes Oblíquos | proclise; enclise; mesoclise
+- Próclise | atracao
+- Ênclise | pronome depois do verbo
+- Mesóclise | pronome no meio do verbo
+- Colocação no Português Brasileiro | uso brasileiro
+
+Os Porquês | porque; por que
+- Por que | interrogativo
+- Porque | explicativo
+- Porquê como Substantivo | o porque
+- Por quê no Fim da Frase | ponto de interrogacao
+
+Discurso Direto e Indireto | discurso
+- Discurso Direto | travessao
+- Discurso Indireto | verbo dicendi
+- Discurso Indireto Livre | narrador
+- Transposição de Discurso | conversao
+
+Intertextualidade | dialogo entre textos
+- Paródia | parodia
+- Paráfrase | parafrase
+- Citação e Alusão | alusao
+- Pastiche | imitacao de estilo
+
+Linguagem Verbal e Não Verbal | multimodal
+- Textos Multimodais | imagem e texto
+- Charges | charge
+- Infográficos | infografico
+- Memes | memes
+
+Argumentação | textos argumentativos
+- Estratégias Argumentativas | argumentos
+- Operadores Argumentativos | mas; portanto
+- Modalização | modalizadores
+- Persuasão na Publicidade | persuasao
+
+Ambiguidade e Polissemia | duplo sentido
+- Ambiguidade | ambiguidade
+- Ambiguidade na Publicidade | duplo sentido proposital
+- Duplo Sentido no Humor | piadas

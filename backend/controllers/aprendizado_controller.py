@@ -10,6 +10,16 @@ from services.aprendizado.desafio_service import DesafioService
 from services.aprendizado.erros import ErroDeNegocio
 from services.aprendizado.progresso_service import ProgressoService
 from services.aprendizado.resposta_service import RespostaService
+from services.aprendizado.conquistas import avaliar_conquistas, listar_conquistas
+from services.aprendizado.denuncia_service import DenunciaService
+from services.aprendizado.explicacao_service import ExplicacaoService, ia_disponivel
+from services.aprendizado.jornada_service import JornadaService
+from services.aprendizado.limitador import conferir
+from services.aprendizado.painel_service import PainelService, extras_da_conta, meta_de_hoje
+from services.aprendizado.preferencias_service import PreferenciasService
+from services.aprendizado.recuperacao_service import RecuperacaoService, smtp_configurado
+from services.aprendizado.revisao_service import RevisaoService
+import os
 
 aprendizado_controller = Blueprint("aprendizado_controller", __name__)
 
@@ -67,7 +77,9 @@ def entrar_conta(_aluno):
     dados = _dados()
     aluno = ContaService().entrar(dados.get("email"), dados.get("senha"), request.remote_addr)
     _iniciar_sessao(aluno)
-    return jsonify({"aluno": aluno.to_dict(), "progresso": ProgressoService().progresso(aluno)})
+    return jsonify({"aluno": aluno.to_dict(), "progresso": ProgressoService().progresso(aluno),
+                    **extras_da_conta(aluno),
+                    "conquistas_novas": avaliar_conquistas(aluno, eventos={"sequencia"})})
 
 
 @aprendizado_controller.post("/api/auth/logout")
@@ -102,7 +114,8 @@ def aceitar_termos(aluno):
 @aprendizado_controller.get("/api/learning/me")
 @rota()
 def minha_conta(aluno):
-    return jsonify({"aluno": aluno.to_dict(), "progresso": ProgressoService().progresso(aluno)})
+    return jsonify({"aluno": aluno.to_dict(), "progresso": ProgressoService().progresso(aluno),
+                    **extras_da_conta(aluno), "meta_diaria": meta_de_hoje(aluno)})
 
 
 @aprendizado_controller.patch("/api/learning/profile")
@@ -182,11 +195,122 @@ def registrar_tempo_ativo(aluno):
 @aprendizado_controller.get("/api/learning/ranking")
 @rota(exige_login=False)
 def ranking_de_estudo(aluno):
-    """?limite=5 (início) ou ?limite=100 (lista completa). Outro valor vira 5."""
-    return jsonify(ProgressoService().ranking(aluno, request.args.get("limite")))
+    """?limite=5 (início) ou ?limite=100 (lista completa). Outro valor vira 5.
+    ?periodo=semana: pontos desta semana (segunda a domingo). Sem o parâmetro, o ranking geral de sempre."""
+    periodo = "semana" if request.args.get("periodo") == "semana" else "geral"
+    extra = request.args.get("extra") == "1"
+    return jsonify(ProgressoService().ranking(aluno, request.args.get("limite"), periodo, extra=extra))
+
+
+FILTROS_HISTORICO = ("pagina", "limite", "materia", "resultado", "q")
 
 
 @aprendizado_controller.get("/api/learning/history")
 @rota()
 def historico_estudo(aluno):
-    return jsonify({"historico": ProgressoService().historico(aluno)})
+    filtros = {chave: request.args.get(chave) for chave in FILTROS_HISTORICO if request.args.get(chave) not in (None, "")}
+    if not filtros:
+        return jsonify({"historico": ProgressoService().historico(aluno)})
+    return jsonify(ProgressoService().historico(aluno, filtros))
+
+
+# Rotas da evolução do aluno
+
+@aprendizado_controller.get("/api/config")
+@rota(exige_login=False)
+def configuracao_publica(_aluno):
+    """O que a tela precisa saber para mostrar ou esconder recursos opcionais."""
+    return jsonify({"recuperacao_senha": smtp_configurado(), "ia_disponivel": ia_disponivel(),
+                    "funcoes_experimentais": funcoes_experimentais()})
+
+
+def funcoes_experimentais():
+    return sorted({f.strip() for f in os.getenv("FUNCOES_EXPERIMENTAIS", "").split(",") if f.strip()})
+
+
+@aprendizado_controller.get("/api/learning/dashboard")
+@rota()
+def painel_inicial(aluno):
+    return jsonify(PainelService().painel(aluno))
+
+
+@aprendizado_controller.get("/api/learning/preferences")
+@rota()
+def ler_preferencias(aluno):
+    return jsonify({"preferencias": PreferenciasService().ler(aluno)})
+
+
+@aprendizado_controller.patch("/api/learning/preferences")
+@rota()
+def salvar_preferencias(aluno):
+    conferir("preferencias", aluno.id_aluno, 60, 3600, "Muitas alterações seguidas. Tente de novo em instantes.")
+    dados = request.get_json(silent=True)
+    return jsonify(PreferenciasService().atualizar(aluno, dados, len(request.get_data(cache=True) or b"")))
+
+
+@aprendizado_controller.get("/api/learning/journeys")
+@rota()
+def minhas_jornadas(aluno):
+    return jsonify(JornadaService().listar(aluno, request.args.get("status", "ativas"), request.args.get("limite")))
+
+
+@aprendizado_controller.get("/api/learning/insights")
+@rota()
+def meus_insights(aluno):
+    return jsonify(PainelService().insights(aluno))
+
+
+@aprendizado_controller.get("/api/learning/next-step")
+@rota()
+def proximo_passo(aluno):
+    return jsonify(PainelService().proximo_passo(aluno))
+
+
+@aprendizado_controller.get("/api/learning/weekly-summary")
+@rota()
+def resumo_semanal(aluno):
+    semana = "atual" if request.args.get("semana") == "atual" else "anterior"
+    return jsonify(PainelService().resumo_semanal(aluno, semana))
+
+
+@aprendizado_controller.get("/api/learning/achievements")
+@rota()
+def minhas_conquistas(aluno):
+    return jsonify(listar_conquistas(aluno))
+
+
+@aprendizado_controller.get("/api/learning/review/today")
+@rota()
+def revisao_de_hoje(aluno):
+    return jsonify(RevisaoService().de_hoje(aluno))
+
+
+@aprendizado_controller.post("/api/learning/review/answer")
+@rota()
+def responder_revisao(aluno):
+    return jsonify(RevisaoService().responder(aluno, _dados()))
+
+
+@aprendizado_controller.post("/api/learning/questions/<int:id_questao>/report")
+@rota()
+def denunciar_questao(aluno, id_questao):
+    return jsonify(DenunciaService().denunciar(aluno, id_questao, _dados())), 201
+
+
+@aprendizado_controller.post("/api/learning/questions/<int:id_questao>/explain-again")
+@rota()
+def explicar_de_novo(aluno, id_questao):
+    return jsonify(ExplicacaoService().explicar_de_novo(aluno, id_questao))
+
+
+@aprendizado_controller.post("/api/auth/forgot-password")
+@rota(exige_login=False)
+def esqueci_a_senha(_aluno):
+    return jsonify(RecuperacaoService().pedir(_dados().get("email"), request.remote_addr, request.host_url))
+
+
+@aprendizado_controller.post("/api/auth/reset-password")
+@rota(exige_login=False)
+def redefinir_senha(_aluno):
+    dados = _dados()
+    return jsonify(RecuperacaoService().redefinir(dados.get("token"), dados.get("senha_nova"), request.remote_addr))

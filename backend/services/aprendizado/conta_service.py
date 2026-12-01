@@ -96,6 +96,13 @@ def _limpar_falhas_login(email, ip):
         _falhas_login.pop((email, ip), None)
 
 
+def limpar_falhas_do_email(email):
+    """Depois de uma senha nova por recuperação: zera os erros de login desse e-mail em qualquer rede."""
+    with _trava_falhas:
+        for chave in [c for c in _falhas_login if c[0] == email]:
+            del _falhas_login[chave]
+
+
 def senha_confere(senha_armazenada, senha_informada):
     senha_armazenada = senha_armazenada or ""
     if senha_armazenada.startswith(("pbkdf2:", "scrypt:")):

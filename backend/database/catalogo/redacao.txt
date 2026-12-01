@@ -1,0 +1,93 @@
+# Catálogo de Redação
+@ Redação | Linguagens, Códigos e suas Tecnologias | redacao; redacao enem; texto dissertativo | ordem=100 | grupo=Base comum
+
+Competências da Redação do ENEM | competencias enem
+- Competência 1: Norma-Padrão | norma culta
+- Competência 2: Tema e Tipo Textual | fuga ao tema
+- Competência 3: Argumentação | selecionar argumentos
+- Competência 4: Coesão | mecanismos linguisticos
+- Competência 5: Proposta de Intervenção | intervencao
+
+Texto Dissertativo-Argumentativo | dissertacao
+- Estrutura da Dissertação | introducao desenvolvimento conclusao
+- Ponto de Vista | opiniao
+- Impessoalidade | terceira pessoa
+- Tipos de Argumento | exemplificacao; dados; autoridade
+
+Introdução da Redação | introducao
+- Contextualização | contexto
+- Tese | tese
+- Estratégias de Abertura | alusao historica; citacao
+- Anúncio dos Argumentos | topicos
+
+Desenvolvimento | paragrafo de desenvolvimento
+- Tópico Frasal | frase inicial
+- Fundamentação | justificar
+- Uso de Repertório | repertorio
+- Fechamento do Parágrafo | conclusao parcial
+
+Conclusão da Redação | conclusao
+- Retomada da Tese | reafirmar
+- Proposta Completa | agente acao meio finalidade detalhamento
+- Agentes da Intervenção | governo; escola; midia
+- Detalhamento da Proposta | detalhar
+
+Repertório Sociocultural | repertorio legitimado
+- Filósofos e Pensadores | citacoes de filosofos
+- Dados e Pesquisas | estatisticas
+- Fatos Históricos | historia como repertorio
+- Obras e Filmes | repertorio cultural
+
+Coesão Textual na Redação | conectivos
+- Conectivos de Adição | alem disso
+- Conectivos de Oposição | no entanto
+- Conectivos de Conclusão | portanto
+- Retomada por Pronomes | referenciacao
+
+Leitura da Proposta | proposta de redacao
+- Recorte Temático | recorte
+- Textos Motivadores | coletanea
+- Palavras-Chave do Tema | palavras chave
+- Evitar Fuga ao Tema | tangenciar
+
+Problemas Frequentes | erros na redacao
+- Desvios Gramaticais | erros de gramatica
+- Repetição de Palavras | repeticao
+- Argumentos Genéricos | senso comum
+- Proposta Incompleta | proposta incompleta
+
+Planejamento da Redação | rascunho
+- Projeto de Texto | planejamento
+- Gestão do Tempo | tempo de prova
+- Rascunho e Revisão | revisar
+- Limite de Linhas | 30 linhas
+
+Temas Sociais | temas de redacao
+- Educação | ensino
+- Saúde Pública | saude
+- Tecnologia e Sociedade | tecnologia
+- Meio Ambiente | meio ambiente
+
+Direitos Humanos na Redação | direitos humanos
+- Respeito aos Direitos Humanos | dh
+- Propostas Respeitosas | proposta etica
+- Grupos Vulneráveis | minorias
+- Constituição como Repertório | constituicao federal
+
+Outros Gêneros de Redação | generos de vestibular
+- Carta Argumentativa | carta
+- Artigo de Opinião | artigo
+- Resenha | resenha critica
+- Editorial | editorial
+
+Correção de Redação | nota da redacao
+- Critérios de Nota | pontuacao
+- Nota Zero | zerar redacao
+- Comparação de Redações Nota 1000 | redacao nota mil
+- Autoavaliação | avaliar a propria redacao
+
+Estilo e Clareza | escrita clara
+- Frases Curtas e Claras | clareza
+- Vocabulário Variado | sinonimos
+- Pontuação na Redação | virgula na redacao
+- Paralelismo | estrutura paralela

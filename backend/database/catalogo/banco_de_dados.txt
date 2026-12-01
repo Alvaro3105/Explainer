@@ -1,0 +1,98 @@
+# Catálogo de Banco de Dados e SQL
+@ Banco de Dados e SQL | Dados | banco de dados; sql; bd; database | ordem=250 | grupo=Técnico em Informática
+
+Modelo Relacional | relacional
+- Tabelas, Linhas e Colunas | registros; atributos
+- Domínio dos Atributos | tipos de coluna
+- Álgebra Relacional | selecao; projecao
+- SGBD | sistema gerenciador
+
+Chaves | chave primaria; chave estrangeira
+- Chave Primária | primary key
+- Chave Estrangeira | foreign key
+- Chave Candidata | candidate key
+- Integridade Referencial | restricao
+
+Normalização | formas normais
+- Primeira Forma Normal | 1fn
+- Segunda Forma Normal | 2fn
+- Terceira Forma Normal | 3fn
+- Dependência Funcional | dependencia
+
+Modelagem ER | diagrama entidade relacionamento; der
+- Entidades e Atributos | entidade
+- Relacionamentos | cardinalidade
+- Um para Muitos e Muitos para Muitos | 1:n; n:n
+- Do Modelo Conceitual ao Lógico | modelo logico
+
+DDL | create table; alter table
+- CREATE TABLE | criar tabela
+- ALTER TABLE | alterar tabela
+- DROP TABLE | apagar tabela
+- Restrições | not null; unique; check
+
+DML | insert update delete
+- INSERT | inserir dados
+- UPDATE | atualizar dados
+- DELETE | apagar registros
+- Cuidado com UPDATE sem WHERE | where obrigatorio
+
+SELECT e Filtros | consultas sql
+- SELECT Básico | selecionar colunas
+- WHERE | filtro
+- ORDER BY | ordenar
+- LIKE, IN e BETWEEN | operadores sql
+
+JOINs | junção
+- INNER JOIN | juncao interna
+- LEFT e RIGHT JOIN | juncao externa
+- Junção de Várias Tabelas | join multiplo
+- Apelidos de Tabela | alias
+
+Agregações e GROUP BY | funcoes de agregacao
+- COUNT, SUM e AVG | contar; somar; media
+- MIN e MAX | minimo maximo
+- GROUP BY | agrupar
+- HAVING | filtro de grupo
+
+Subconsultas | subquery
+- Subconsulta no WHERE | subselect
+- Subconsulta no FROM | tabela derivada
+- EXISTS | existe
+- Subconsulta Correlacionada | correlacionada
+
+Índices | index
+- O que São Índices | indice
+- Quando Criar Índices | desempenho
+- Índices Compostos | multiplas colunas
+- Custo dos Índices | escrita mais lenta
+
+Transações | acid
+- Propriedades ACID | atomicidade; consistencia
+- COMMIT e ROLLBACK | confirmar; desfazer
+- Concorrência | bloqueio; lock
+- Níveis de Isolamento | isolamento
+
+Views e Procedures | visoes; stored procedures
+- Views | visao
+- Stored Procedures | procedimento armazenado
+- Triggers | gatilho
+- Funções no Banco | function sql
+
+PostgreSQL | postgres
+- Tipos do PostgreSQL | serial; jsonb
+- psql | terminal postgres
+- Esquemas | schema
+- Backup no PostgreSQL | pg_dump
+
+MySQL | mariadb
+- Tipos do MySQL | varchar; int; datetime
+- AUTO_INCREMENT | auto incremento
+- Engines | innodb
+- Backup no MySQL | mysqldump
+
+NoSQL | mongodb; nao relacional
+- Bancos de Documentos | documento json
+- Chave-Valor | redis
+- Quando Usar NoSQL | relacional vs nosql
+- Consultas no MongoDB | find

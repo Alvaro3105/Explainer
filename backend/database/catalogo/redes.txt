@@ -1,0 +1,74 @@
+# Catálogo de Redes de Computadores
+@ Redes de Computadores | Infraestrutura | redes; networking; infraestrutura de redes | ordem=300 | grupo=Técnico em Informática
+
+Conceitos de Redes | introducao a redes
+- Tipos de Rede | lan; wan; man
+- Topologias | estrela; barramento; anel
+- Comutação | circuitos; pacotes
+- Equipamentos de Rede | switch; roteador; hub
+
+Modelo OSI | camadas osi
+- As Sete Camadas | osi
+- Camada Física | bits
+- Camada de Enlace | quadros; mac
+- Encapsulamento | pdu
+
+Modelo TCP/IP | pilha tcp ip
+- Camadas do TCP/IP | aplicacao; transporte; internet
+- Comparação OSI e TCP/IP | modelos de referencia
+- Portas | numero de porta
+- Sockets | socket
+
+Endereçamento IPv4 | ip; ipv4
+- Classes de Endereço | classe a b c
+- Máscara de Sub-rede | mascara
+- Sub-redes | subnetting; cidr
+- IP Público e Privado | nat
+
+IPv6 | ipv6
+- Formato do IPv6 | hexadecimal
+- Abreviação de Endereços | ::
+- Tipos de Endereço IPv6 | unicast; multicast
+- Transição IPv4 para IPv6 | pilha dupla
+
+Protocolos de Transporte | tcp udp
+- TCP | orientado a conexao
+- UDP | sem conexao
+- Three-way Handshake | aperto de mao
+- Controle de Fluxo | janela deslizante
+
+Protocolos de Aplicação | http dns
+- HTTP e HTTPS | web
+- DNS | resolucao de nomes
+- DHCP | endereco automatico
+- E-mail: SMTP, POP e IMAP | correio eletronico
+
+Ethernet e Switches | ethernet
+- Endereço MAC | mac address
+- Funcionamento do Switch | tabela mac
+- VLANs | vlan
+- ARP | resolucao de endereco
+
+Roteamento | roteador
+- Tabela de Roteamento | rotas
+- Roteamento Estático | rota estatica
+- Roteamento Dinâmico | ospf; rip
+- Gateway Padrão | default gateway
+
+Redes sem Fio | wi-fi; wireless
+- Padrões Wi-Fi | 802.11
+- Segurança Wi-Fi | wpa2; wpa3
+- Pontos de Acesso | access point
+- Interferência e Canais | canal wifi
+
+Cabeamento | cabos de rede
+- Par Trançado | utp; rj45
+- Fibra Óptica | fibra
+- Padrões T568A e T568B | crimpagem
+- Cabeamento Estruturado | rack; patch panel
+
+Ferramentas de Rede | diagnostico de rede
+- ping | icmp
+- traceroute | tracert
+- ipconfig e ip | configuracao de ip
+- Wireshark | captura de pacotes

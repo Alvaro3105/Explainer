@@ -1,0 +1,74 @@
+# Catálogo de PHP
+@ PHP | Programação | php; laravel | ordem=290 | grupo=Técnico em Informática
+
+Fundamentos de PHP | sintaxe php
+- Tags do PHP | <?php
+- Variáveis em PHP | $variavel
+- echo e print | saida php
+- Tipos em PHP | tipos php
+
+Controle de Fluxo em PHP | if foreach php
+- Condicionais em PHP | if elseif
+- Laços em PHP | for while foreach
+- switch e match | match php
+- Operadores em PHP | operadores php
+
+Funções em PHP | function php
+- Declarar Funções em PHP | funcao php
+- Tipagem de Parâmetros | tipos de parametro
+- Funções Anônimas | closure php
+- Funções Nativas | funcoes do php
+
+Arrays em PHP | arrays php
+- Arrays Indexados | lista php
+- Arrays Associativos | chave valor php
+- Funções de Array | array_map; array_filter
+- Percorrer Arrays em PHP | foreach php
+
+Formulários e Requisições | get post php
+- $_GET e $_POST | superglobais
+- Validação de Formulários em PHP | validar entrada
+- Upload de Arquivos | $_files
+- Redirecionamento | header location
+
+Sessões e Cookies em PHP | session php
+- Sessões | $_session
+- Cookies em PHP | setcookie
+- Login com Sessão | autenticacao php
+- Logout | session_destroy
+
+Orientação a Objetos em PHP | poo php
+- Classes em PHP | class php
+- Herança em PHP | extends php
+- Interfaces e Traits | trait
+- Namespaces em PHP | namespace
+
+PHP e Banco de Dados | pdo; mysqli
+- PDO | conexao pdo
+- Prepared Statements | consultas preparadas
+- CRUD com PHP | inserir listar atualizar excluir
+- Tratamento de Erros com Banco | pdoexception
+
+Segurança em PHP | seguranca web php
+- SQL Injection | injecao de sql
+- XSS em PHP | htmlspecialchars
+- Senhas com password_hash | hash de senha
+- CSRF | token csrf
+
+Composer | gerenciador php
+- composer.json | dependencias php
+- Autoload | psr-4
+- Pacotes Populares | packagist
+- Versões Semânticas | semver
+
+Laravel | framework php
+- Rotas no Laravel | routes
+- Controllers no Laravel | controller
+- Eloquent | orm laravel
+- Blade | templates laravel
+
+APIs com PHP | rest php
+- Respostas em JSON | json_encode
+- Rotas de API | endpoints
+- Códigos de Status HTTP | 200 404 500
+- Autenticação de API | token

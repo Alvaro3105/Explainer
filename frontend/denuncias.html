@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExplAIner | Questões reportadas</title>
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+    <div class="pagina">
+        <header class="cabecalho">
+            <div class="marca">
+                <button class="botao-voltar" type="button" data-voltar data-voltar-fallback="/" aria-label="Voltar para a página anterior" title="Voltar"><span aria-hidden="true">←</span></button>
+                <span class="logo">E</span>
+                <div>
+                    <h1>ExplAIner</h1>
+                    <p>Questões reportadas</p>
+                </div>
+            </div>
+            <nav class="menu-navegacao">
+                <a href="index.html" class="link-navegacao">Cadastro</a>
+                <a href="ler.html" class="link-navegacao">Ler</a>
+                <a href="listar.html" class="link-navegacao">Listar</a>
+                <a href="temas.html" class="link-navegacao">Temas</a>
+                <a href="desafios.html" class="link-navegacao">Desafios</a>
+                <a href="questoes.html" class="link-navegacao">Questões</a>
+                <a href="ranking.html" class="link-navegacao">Ranking</a>
+                <a href="denuncias.html" class="link-navegacao ativo">Denúncias</a>
+            </nav>
+        </header>
+
+        <main class="conteudo">
+            <section class="cartao">
+                <div class="intro-bloco">
+                    <p class="intro-kicker">Qualidade das questões</p>
+                    <p class="intro-text">Questões que os alunos marcaram como erradas ou confusas. Os pontos dos alunos só mudam se você marcar "Compensar".</p>
+                </div>
+                <div class="filtros-denuncias" role="group" aria-label="Filtrar por situação">
+                    <button type="button" class="filtro-denuncia ativo" data-status="aberta">Abertas</button>
+                    <button type="button" class="filtro-denuncia" data-status="corrigida">Corrigidas</button>
+                    <button type="button" class="filtro-denuncia" data-status="mantida">Mantidas</button>
+                    <button type="button" class="filtro-denuncia" data-status="arquivada">Arquivadas</button>
+                </div>
+                <p id="mensagem-denuncias" class="texto-ajuda" role="status"></p>
+                <div id="lista-denuncias" class="lista-denuncias"></div>
+            </section>
+        </main>
+    </div>
+
+    <template id="modelo-denuncia">
+        <article class="cartao-denuncia">
+            <header><strong class="motivo"></strong><span class="quando"></span></header>
+            <p class="detalhe"></p>
+            <p class="enunciado"></p>
+            <ol class="alternativas" type="A"></ol>
+            <p class="gabarito"></p>
+            <p class="explicacao"></p>
+            <form class="correcao-denuncia">
+                <label class="campo"><span>Alternativa correta</span>
+                    <select name="alternativa_correta"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+                <label class="campo campo-longo"><span>Explicação corrigida</span><textarea name="explicacao" rows="3" maxlength="1200"></textarea></label>
+                <label class="caixa-compensar"><input type="checkbox" name="compensar"> Compensar quem marcou a nova alternativa certa</label>
+                <div class="acoes-denuncia">
+                    <button type="button" data-acao="manter">Manter</button>
+                    <button type="submit" data-acao="corrigir">Corrigir gabarito</button>
+                    <button type="button" data-acao="arquivar">Arquivar</button>
+                </div>
+            </form>
+        </article>
+    </template>
+
+    <script src="voltar.js"></script>
+    <script src="denuncias.js"></script>
+</body>
+</html>

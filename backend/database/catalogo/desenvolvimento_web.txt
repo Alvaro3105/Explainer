@@ -1,0 +1,74 @@
+# Catálogo de Desenvolvimento Web
+@ Desenvolvimento Web | Desenvolvimento | web; desenvolvimento web; full stack; front end; back end | ordem=350 | grupo=Técnico em Informática
+
+Como a Web Funciona | internet e web
+- Cliente e Servidor | requisicao e resposta
+- URL e Domínio | dominio
+- Navegadores | browser
+- Hospedagem | servidor web
+
+HTTP | protocolo http
+- Métodos HTTP | get post put delete
+- Códigos de Status | 200; 404; 500
+- Cabeçalhos HTTP | headers
+- Cookies e Sessões na Web | sessao web
+
+Front-end | interface
+- HTML, CSS e JavaScript Juntos | front end basico
+- Frameworks de Front-end | react; vue; angular
+- Componentes | componentizacao
+- Estado da Interface | state
+
+Back-end | servidor
+- Linguagens de Back-end | node; python; php; java
+- Rotas e Controladores | rotas
+- Autenticação no Back-end | login
+- Regras de Negócio | camada de servico
+
+APIs REST | rest api
+- Recursos e Endpoints | endpoint
+- JSON nas APIs | json
+- Versionamento de APIs | v1
+- Documentação de APIs | swagger
+
+Banco de Dados na Web | persistencia
+- ORM | mapeamento objeto relacional
+- Migrações de Banco | migrations
+- CRUD na Web | crud
+- Conexão com o Banco | string de conexao
+
+React | reactjs
+- Componentes no React | jsx
+- Props e State | props
+- Hooks | usestate; useeffect
+- Listas e Eventos no React | map no react
+
+Desempenho Web | performance
+- Carregamento de Páginas | velocidade
+- Cache | cache web
+- Compressão | gzip
+- Lighthouse | auditoria
+
+Publicação de Sites | deploy
+- Hospedagem e Domínio | registro de dominio
+- Deploy Contínuo | ci cd
+- Variáveis de Ambiente | .env
+- HTTPS | certificado
+
+SEO | otimizacao para buscadores
+- Meta Tags | meta description
+- Estrutura de URL | url amigavel
+- Sitemap | mapa do site
+- Indexação | google
+
+Segurança no Desenvolvimento Web | web segura
+- Validação de Entrada | sanitizacao
+- CORS | origem cruzada
+- Cabeçalhos de Segurança | csp
+- Armazenamento de Senhas | hash de senha
+
+PWA e Tempo Real | progressive web app
+- Progressive Web Apps | pwa
+- Service Workers | service worker
+- WebSockets | websocket
+- Notificações Push | push

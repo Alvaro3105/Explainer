@@ -1,0 +1,74 @@
+# Catálogo de Java
+@ Java | Programação | java; jdk; jvm | ordem=260 | grupo=Técnico em Informática
+
+Fundamentos de Java | sintaxe java
+- Estrutura de um Programa Java | public static void main
+- Tipos Primitivos em Java | int double boolean char
+- Variáveis e Constantes em Java | final
+- Entrada com Scanner | scanner
+
+Controle de Fluxo em Java | if switch java
+- if e else em Java | condicional java
+- switch em Java | escolha java
+- for e while em Java | lacos java
+- break e continue em Java | interromper java
+
+Métodos em Java | metodos
+- Declaração de Métodos | assinatura
+- Retorno e Parâmetros | return java
+- Sobrecarga de Métodos | overload
+- Métodos Estáticos em Java | static java
+
+Classes e Objetos em Java | poo java
+- Atributos e Métodos | membros da classe
+- Construtores | new
+- Encapsulamento | private; getters e setters
+- Modificadores de Acesso | public private protected
+
+Herança e Polimorfismo em Java | extends java
+- Herança com extends | subclasse
+- Sobrescrita | override
+- Classes Abstratas | abstract
+- Polimorfismo | referencia da superclasse
+
+Interfaces em Java | interface java
+- Declarar Interfaces | implements
+- Métodos default | metodo padrao
+- Interfaces Funcionais | functional interface
+- Interface ou Classe Abstrata | diferencas
+
+Strings em Java | string java
+- Métodos de String em Java | length; substring
+- StringBuilder | concatenacao eficiente
+- equals e == | comparar strings java
+- Formatação em Java | string.format
+
+Arrays em Java | vetores java
+- Declarar Arrays | int[]
+- Percorrer Arrays | for each
+- Arrays Multidimensionais | matriz java
+- Classe Arrays | sort; tostring
+
+Coleções em Java | collections
+- ArrayList | lista dinamica
+- HashMap | mapa
+- HashSet | conjunto java
+- Iteração em Coleções | iterator
+
+Exceções em Java | try catch java
+- try, catch e finally em Java | tratamento de excecao
+- Exceções Verificadas | checked
+- throws | declarar excecao
+- Criar Exceções em Java | custom exception
+
+Streams e Lambdas | stream api
+- Expressões Lambda em Java | lambda java
+- filter e map em Streams | operacoes intermediarias
+- collect | operacao terminal
+- Optional | evitar null
+
+JVM e Ferramentas | jdk jre
+- JDK, JRE e JVM | maquina virtual
+- Compilação e Bytecode | javac
+- Maven e Gradle | gerenciador de build
+- Garbage Collector | coleta de lixo

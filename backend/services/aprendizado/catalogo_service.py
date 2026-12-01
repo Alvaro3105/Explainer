@@ -14,7 +14,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from models.model_materia import Materia
+from models.model_materia import ORDEM_PADRAO, Materia
 from models.model_tema import Tema
 from repositories.materia_repository import MateriaRepository
 from repositories.tema_repository import TemaRepository
@@ -52,6 +52,20 @@ def _lista(texto):
     return [item.strip() for item in (texto or "").split(";") if item.strip()]
 
 
+def _campo_extra(parte):
+    chave, _, valor = parte.partition("=")
+    return chave.strip().casefold(), valor.strip()
+
+
+def _ordem(valor, local):
+    if valor in (None, ""):
+        return ORDEM_PADRAO
+    try:
+        return int(valor)
+    except ValueError:
+        raise ValueError(f"{local}: 'ordem' precisa ser um número inteiro.")
+
+
 def ler_catalogo(pasta=PASTA_CATALOGO):
     """Lê os arquivos do catálogo e devolve a lista de matérias com seus temas e subtemas."""
     materias = []
@@ -64,8 +78,11 @@ def ler_catalogo(pasta=PASTA_CATALOGO):
             local = f"{arquivo.name}:{numero}"
             if linha.startswith("@"):
                 nome, resto = _separar(linha[1:])
+                # Campos extras opcionais no fim do cabeçalho: "ordem=10" e "grupo=Base comum".
+                extras = dict(_campo_extra(parte) for parte in resto[2:] if "=" in parte)
                 materia = {"nome": nome, "area": resto[0] if resto else None,
-                           "sinonimos": _lista(resto[1]) if len(resto) > 1 else [], "temas": [], "origem": local}
+                           "sinonimos": _lista(resto[1]) if len(resto) > 1 else [], "temas": [], "origem": local,
+                           "ordem": _ordem(extras.get("ordem"), local), "grupo": extras.get("grupo") or None}
                 materias.append(materia)
                 continue
             if materia is None:
@@ -160,6 +177,8 @@ class CatalogoService:
             materia.area = dados["area"]
             materia.sinonimos = "; ".join(dados["sinonimos"]) or None
             materia.termos_busca = _termos(dados["sinonimos"])
+            materia.ordem = dados["ordem"]
+            materia.grupo = dados["grupo"]
         Transacao.enviar()  # gera os ids das matérias novas
 
         principais = []

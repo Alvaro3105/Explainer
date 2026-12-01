@@ -1,0 +1,74 @@
+# Catálogo de Sistemas Operacionais
+@ Sistemas Operacionais | Infraestrutura | so; sistema operacional; linux; windows | ordem=310 | grupo=Técnico em Informática
+
+Conceitos de Sistemas Operacionais | introducao a so
+- Funções do Sistema Operacional | gerenciar recursos
+- Kernel | nucleo
+- Modo Usuário e Modo Kernel | privilegio
+- Chamadas de Sistema | system calls
+
+Processos | processo
+- Estados de um Processo | pronto; executando; bloqueado
+- Bloco de Controle | pcb
+- Criação de Processos | fork
+- Comunicação entre Processos | ipc
+
+Threads | thread
+- Processos e Threads | diferenca
+- Multithreading | varias threads
+- Threads de Usuário e de Kernel | modelos de thread
+- Condição de Corrida | race condition
+
+Escalonamento | escalonador
+- FIFO | primeiro a chegar
+- Round Robin | quantum
+- Prioridade | escalonamento por prioridade
+- Shortest Job First | sjf
+
+Sincronização | semaforo
+- Seção Crítica | regiao critica
+- Semáforos | semaforo
+- Mutex | exclusao mutua
+- Deadlock | impasse
+
+Gerência de Memória | memoria
+- Memória Principal | ram
+- Paginação | paginas
+- Segmentação | segmentos
+- Memória Virtual | swap
+
+Sistemas de Arquivos | arquivos e diretorios
+- Arquivos e Diretórios | pastas
+- NTFS, FAT e ext4 | tipos de sistema de arquivos
+- Permissões | chmod
+- Montagem | mount
+
+Entrada e Saída | e/s
+- Dispositivos de E/S | perifericos
+- Drivers | driver
+- Interrupções | interrupcao
+- DMA | acesso direto a memoria
+
+Linux | gnu linux
+- Distribuições Linux | ubuntu; debian
+- Terminal e Shell | bash
+- Comandos Básicos do Linux | ls cd cp mv
+- Usuários e Grupos no Linux | sudo
+
+Windows | microsoft windows
+- Painel de Controle e Configurações | configuracoes windows
+- PowerShell | powershell
+- Gerenciador de Tarefas | processos windows
+- Registro do Windows | regedit
+
+Virtualização | maquina virtual
+- Máquinas Virtuais | vm; virtualbox
+- Hipervisores | hypervisor
+- Contêineres | docker
+- Vantagens da Virtualização | consolidacao
+
+Instalação e Manutenção | formatacao
+- Instalação de Sistemas | instalar so
+- Particionamento | particoes
+- Atualizações | update
+- Backup e Restauração | copia de seguranca

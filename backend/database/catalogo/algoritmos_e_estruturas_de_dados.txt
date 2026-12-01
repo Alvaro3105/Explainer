@@ -1,0 +1,80 @@
+# Catálogo de Algoritmos e Estruturas de Dados
+@ Algoritmos e Estruturas de Dados | Programação | estruturas de dados; aed; algoritmos | ordem=210 | grupo=Técnico em Informática
+
+Complexidade de Algoritmos | big o; notacao o
+- Notação Big O | o de n; complexidade assintotica
+- Complexidade de Tempo | tempo de execucao
+- Complexidade de Espaço | uso de memoria
+- Melhor, Pior e Caso Médio | analise de casos
+
+Listas Encadeadas | lista ligada; linked list
+- Lista Simplesmente Encadeada | no e ponteiro
+- Lista Duplamente Encadeada | anterior e proximo
+- Lista Circular | encadeamento circular
+- Inserção e Remoção em Listas | inserir no; remover no
+
+Pilhas | stack; lifo
+- Operações Push e Pop | empilhar; desempilhar
+- Aplicações de Pilhas | desfazer; parenteses balanceados
+- Pilha com Vetor | implementacao estatica
+- Pilha com Lista | implementacao dinamica
+
+Filas | queue; fifo
+- Enfileirar e Desenfileirar | enqueue; dequeue
+- Fila Circular | buffer circular
+- Fila de Prioridade | prioridade
+- Aplicações de Filas | fila de impressao
+
+Árvores | arvore; tree
+- Conceitos de Árvores | raiz; folha; altura
+- Árvore Binária | binary tree
+- Árvore Binária de Busca | bst
+- Percursos em Árvores | pre ordem; em ordem; pos ordem
+
+Árvores Balanceadas | avl; rubro negra
+- Árvore AVL | fator de balanceamento
+- Rotações | rotacao simples; rotacao dupla
+- Árvore Rubro-Negra | red black
+- Árvore B | b tree; indices de banco
+
+Grafos | graph; vertices e arestas
+- Representação de Grafos | matriz de adjacencia; lista de adjacencia
+- Busca em Largura | bfs
+- Busca em Profundidade | dfs
+- Caminho Mínimo | dijkstra
+
+Tabelas Hash | hash; dispersao
+- Função Hash | funcao de dispersao
+- Colisões | tratamento de colisao
+- Encadeamento Separado | listas em hash
+- Endereçamento Aberto | sondagem linear
+
+Algoritmos de Ordenação | sort; ordenacao
+- Bubble Sort | ordenacao bolha
+- Selection Sort | ordenacao por selecao
+- Insertion Sort | ordenacao por insercao
+- Merge Sort e Quick Sort | intercalacao; particionamento
+
+Algoritmos de Busca | search
+- Busca Sequencial | busca linear
+- Busca Binária | binary search
+- Busca em Matrizes Ordenadas | busca em tabela
+- Comparação entre Buscas | eficiencia de busca
+
+Divisão e Conquista | divide and conquer
+- Princípio da Divisão e Conquista | dividir problema
+- Merge Sort na Prática | intercalar
+- Potenciação Rápida | exponenciacao rapida
+- Recorrências | equacao de recorrencia
+
+Programação Dinâmica | dp; memoizacao
+- Memoização | guardar resultados
+- Problema da Mochila | knapsack
+- Subsequência Comum Mais Longa | lcs
+- Troco em Moedas | coin change
+
+Algoritmos Gulosos | greedy
+- Escolha Gulosa | decisao local
+- Árvore Geradora Mínima | kruskal; prim
+- Codificação de Huffman | compressao
+- Agendamento de Tarefas | escalonamento guloso

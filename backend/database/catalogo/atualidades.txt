@@ -1,0 +1,74 @@
+# Catálogo de Atualidades
+@ Atualidades | Formação Geral | atualidades; conhecimentos gerais; sociedade atual | ordem=430 | grupo=Outras
+
+Meio Ambiente e Clima | clima
+- Mudanças Climáticas | aquecimento global
+- Acordos Climáticos | acordo de paris; cop
+- Desmatamento | desmatamento
+- Energias Renováveis | solar; eolica
+
+Tecnologia e Sociedade Hoje | sociedade digital
+- Inteligência Artificial na Sociedade | ia no cotidiano
+- Redes Sociais e Comportamento | redes sociais
+- Desinformação | fake news
+- Inclusão Digital | acesso a internet
+
+Saúde Global | saude
+- Pandemias | pandemia
+- Vacinação | vacina
+- Saúde Mental | bem estar
+- Sistema Único de Saúde | sus
+
+Economia Brasileira | economia
+- Inflação no Brasil | precos
+- Desemprego | emprego
+- Desigualdade Social | desigualdade
+- Agronegócio | agro
+
+Política Brasileira | politica
+- Três Poderes | executivo legislativo judiciario
+- Eleições | voto
+- Constituição de 1988 | constituicao
+- Participação Cidadã | cidadania
+
+Relações Internacionais | geopolitica atual
+- Organizações Internacionais | onu
+- Conflitos Atuais | guerras
+- Refugiados | refugio
+- Comércio Internacional | comercio
+
+Direitos Humanos Hoje | direitos
+- Igualdade de Gênero | genero
+- Combate ao Racismo | racismo
+- Direitos das Pessoas com Deficiência | acessibilidade
+- Direitos dos Povos Indígenas | indigenas
+
+Educação no Brasil | educacao
+- Ensino Médio | novo ensino medio
+- ENEM e Vestibulares | acesso ao ensino superior
+- Evasão Escolar | evasao
+- Educação Digital | ensino online
+
+Cidades e Mobilidade | urbano
+- Mobilidade Urbana | transporte publico
+- Saneamento Básico | saneamento
+- Moradia | habitacao
+- Violência Urbana | seguranca publica
+
+Ciência e Inovação | ciencia
+- Exploração Espacial | espaco
+- Biotecnologia Hoje | edicao genetica
+- Energia do Futuro | hidrogenio verde
+- Ciência no Brasil | pesquisa
+
+Cultura e Comportamento | cultura
+- Cultura Digital | memes; streaming
+- Consumo e Sustentabilidade | consumo consciente
+- Esporte e Sociedade | esportes
+- Diversidade Cultural | diversidade
+
+Trabalho no Século XXI | mercado de trabalho
+- Trabalho por Aplicativos | uberizacao
+- Home Office | trabalho remoto
+- Profissões do Futuro | novas profissoes
+- Automação e Empregos | robos

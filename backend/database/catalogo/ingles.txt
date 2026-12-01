@@ -1,4 +1,4 @@
-@ Inglês | Linguagens, Códigos e suas Tecnologias | ingles; english; lingua inglesa
+@ Inglês | Linguagens, Códigos e suas Tecnologias | ingles; english; lingua inglesa | ordem=90 | grupo=Base comum
 
 Vocabulário | vocabulary; palavras em ingles
 - Cognatos | cognates; palavras parecidas
@@ -61,3 +61,28 @@ Expressões Idiomáticas | idioms; expressoes idiomaticas
 Inglês para o ENEM | ingles enem; lingua estrangeira enem
 - Questões de Inglês do ENEM | questoes enem ingles
 - Gêneros Textuais em Inglês | tirinhas em ingles; anuncios em ingles
+
+# Temas acrescentados na ampliação do catálogo
+Verbos Frasais | verbos frasais
+- Phrasal Verbs Comuns | get up; look for
+- Phrasal Verbs com Get | get
+- Phrasal Verbs com Take | take
+- Phrasal Verbs em Contexto | uso em frases
+
+False Friends | false friends
+- Falsos Amigos Comuns | actually; pretend
+- Cognatos Verdadeiros | cognatos
+- Palavras Parecidas | confusao
+- Estratégias com Cognatos | inferencia lexical
+
+Leitura de Gêneros em Inglês | text genres
+- News Articles | noticias em ingles
+- Comics and Cartoons | tirinhas em ingles
+- Ads and Posters | propagandas em ingles
+- Song Lyrics Analysis | musicas em ingles
+
+Comparativos e Superlativos | comparatives
+- Comparativo de Superioridade | -er; more
+- Superlativo | -est; most
+- Comparativos Irregulares | good better best
+- Comparativo de Igualdade | as as

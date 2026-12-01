@@ -1,4 +1,4 @@
-@ Biologia | Ciências da Natureza e suas Tecnologias | bio; ciencias biologicas
+@ Biologia | Ciências da Natureza e suas Tecnologias | bio; ciencias biologicas | ordem=50 | grupo=Base comum
 
 Introdução à Biologia | caracteristicas dos seres vivos
 - Características dos Seres Vivos | o que e vida
@@ -171,3 +171,57 @@ Biologia para o ENEM | bio enem; biologia enem
 - Questões de Biologia do ENEM | questoes enem biologia
 - Ecologia no ENEM | ecologia enem
 - Saúde e Doenças no ENEM | saude enem
+
+# Temas acrescentados na ampliação do catálogo
+Virologia | virologia
+- Estrutura dos Vírus | capsideo
+- Ciclos Lítico e Lisogênico | replicacao viral
+- Doenças Virais | viroses
+- Vacinas e Vírus | prevencao viral
+
+Reino Fungi | reino fungi
+- Características dos Fungos | hifas
+- Fungos e Alimentação | fermentacao
+- Micoses | doencas por fungos
+- Líquens e Micorrizas | simbiose com fungos
+
+Protozoários e Algas | protistas
+- Doenças por Protozoários | malaria; doenca de chagas
+- Algas | algas
+- Plâncton | fitoplancton
+
+Parasitologia | parasitas
+- Verminoses | vermes
+- Ciclos de Vida dos Parasitas | hospedeiro
+- Prevenção de Parasitoses | saneamento e saude
+- Vetores de Doenças | mosquito
+
+Funcionamento das Plantas | plantas funcionamento
+- Fotossíntese nas Plantas | fotossintese vegetal
+- Transpiração e Transporte | xilema floema
+- Hormônios Vegetais | auxina
+- Tropismos | fototropismo
+
+Neurociência | neurologia
+- Neurônios e Sinapses | sinapse
+- Sistema Nervoso Central e Periférico | snc
+- Reflexos | arco reflexo
+- Drogas e Sistema Nervoso | neurotransmissores
+
+Hormônios e Glândulas | hormonios
+- Glândulas Endócrinas | glandulas
+- Insulina e Glicemia | diabetes
+- Hormônios Sexuais | hormonios reprodutivos
+- Regulação Hormonal | feedback
+
+Herança e Doenças Genéticas | genetica medica
+- Grupos Sanguíneos | abo; fator rh
+- Aconselhamento Genético | heredograma
+- Polialelia | alelos multiplos
+- Doenças Cromossômicas | sindrome de down
+
+Educação em Saúde | saude publica
+- Alimentação Saudável | nutricao
+- Saneamento e Doenças | doencas hidricas
+- Primeiros Socorros | socorro
+- Prevenção de Doenças Crônicas | hipertensao

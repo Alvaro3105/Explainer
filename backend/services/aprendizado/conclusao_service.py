@@ -6,8 +6,14 @@ from repositories.desafio_questao_repository import DesafioQuestaoRepository
 from repositories.desafio_repository import DesafioRepository
 from repositories.resposta_repository import RespostaRepository
 from repositories.transacao import Transacao
+from datetime import datetime, timezone
+
+from repositories.evolucao_repository import JornadaRepository
+from repositories.metricas_repository import MetricasRepository
+from services.aprendizado.conquistas import avaliar_conquistas
 from services.aprendizado.desafio_service import desafio_do_aluno
 from services.aprendizado.erros import ErroDeNegocio
+from services.aprendizado.evolucao import registrar_atividade, registrar_pontos
 from services.aprendizado.progresso_service import ProgressoService
 from services.aprendizado.regras import (
     BONUS_CONCLUSAO_FASE, BONUS_CONCLUSAO_JORNADA, BONUS_PERFEITO, MINIMO_ACERTOS_FASE,
@@ -54,7 +60,8 @@ class ConclusaoService:
         registro = AlunoDesafioRepository.buscar(aluno.id_aluno, id_desafio)
         if registro and registro.concluido:
             # Fase já concluída: repetir o pedido não paga os bônus de novo.
-            return self._responder(aluno, resultado, concluido=True, ja_concluido=True, pontos_ganhos=pontos_base)
+            return self._responder(aluno, resultado, concluido=True, ja_concluido=True, pontos_ganhos=pontos_base,
+                                   _desafio=desafio)
         if not registro:
             registro = AlunoDesafio(id_aluno=aluno.id_aluno, id_desafio=id_desafio)
             AlunoDesafioRepository.adicionar(registro)
@@ -66,9 +73,11 @@ class ConclusaoService:
             registro.pontuacao_obtida = pontos_base
             registro.concluido = False
             Transacao.confirmar()
-            return self._responder(aluno, resultado, concluido=False, reprovado=True, pontos_ganhos=pontos_base)
+            return self._responder(aluno, resultado, concluido=False, reprovado=True, pontos_ganhos=pontos_base,
+                                   _desafio=desafio, _novo=True)
 
         bonus = 0
+        jornada_terminou_agora = False
         if not revisao:
             resultado["bonus_conclusao"] = BONUS_CONCLUSAO_FASE
             if corretas == total_questoes:
@@ -82,17 +91,36 @@ class ConclusaoService:
                     resultado["aproveitamento"] = percentual_de_acertos(sum(1 for r in todas if r.correta), len(todas))
                     resultado["bonus_jornada"] = BONUS_CONCLUSAO_JORNADA
             bonus = resultado["bonus_conclusao"] + resultado["bonus_perfeito"] + resultado["bonus_jornada"]
+            for tipo, chave in (("bonus_fase", "bonus_conclusao"), ("bonus_perfeito", "bonus_perfeito"),
+                                ("bonus_jornada", "bonus_jornada")):
+                if resultado[chave]:
+                    registrar_pontos(aluno.id_aluno, tipo, resultado[chave], id_desafio=id_desafio)
+            if resultado["jornada_concluida"] and desafio.id_jornada:
+                jornada = JornadaRepository.buscar(desafio.id_jornada)
+                if jornada and jornada.concluida_em is None:
+                    jornada.concluida_em = datetime.now(timezone.utc).replace(tzinfo=None)
+                    jornada_terminou_agora = True
         aluno.pontos = (aluno.pontos or 0) + bonus
         registro.pontuacao_obtida = pontos_base + bonus
         registro.concluido = True
         atualizar_sequencia_diaria(aluno)
+        registrar_atividade(aluno.id_aluno)
         Transacao.confirmar()
-        return self._responder(aluno, resultado, concluido=True, pontos_ganhos=pontos_base + bonus)
+        return self._responder(aluno, resultado, concluido=True, pontos_ganhos=pontos_base + bonus,
+                               jornada_registrada=jornada_terminou_agora, _desafio=desafio, _novo=True)
 
     @staticmethod
-    def _responder(aluno, resultado, **campos):
-        return {**resultado, **campos, "pontos_totais": aluno.pontos or 0,
-                "progresso": ProgressoService().progresso(aluno)}
+    def _responder(aluno, resultado, _desafio=None, _novo=False, **campos):
+        dados = {**resultado, **campos, "pontos_totais": aluno.pontos or 0,
+                 "progresso": ProgressoService().progresso(aluno)}
+        if _desafio is not None:
+            dados.update(detalhes_da_conclusao(aluno, _desafio, resultado))
+            if _novo and not eh_revisao(_desafio):
+                dados["sugestao"] = sugestao_de_dificuldade(aluno, _desafio, resultado)
+                dados["conquistas_novas"] = avaliar_conquistas(aluno, eventos={"conclusao", "sequencia"})
+        dados.setdefault("sugestao", None)
+        dados.setdefault("conquistas_novas", [])
+        return dados
 
     @staticmethod
     def _cadeia_da_jornada(aluno, desafio):
@@ -108,3 +136,38 @@ class ConclusaoService:
                 cadeia.append(anterior)
                 esperado -= 1
         return list(reversed(cadeia))
+
+
+def detalhes_da_conclusao(aluno, desafio, resultado):
+    """Campos novos da tela de conclusão: pontos por origem e tempo gasto."""
+    respostas = RespostaRepository.listar(aluno.id_aluno, desafio.id_desafio)
+    segundos = [r.segundos_gastos or 0 for r in respostas]
+    return {
+        "detalhe_pontos": {
+            "acertos": sum(r.pontos_ganhos for r in respostas if r.pontos_ganhos > 0),
+            "erros": sum(r.pontos_ganhos for r in respostas if r.pontos_ganhos < 0),
+            "bonus_fase": resultado["bonus_conclusao"],
+            "bonus_perfeito": resultado["bonus_perfeito"],
+            "bonus_jornada": resultado["bonus_jornada"],
+        },
+        "tempo_total_segundos": sum(segundos),
+        "tempo_medio_segundos": round(sum(segundos) / len(segundos)) if segundos else 0,
+        "questoes_erradas": [r.id_questao for r in respostas if not r.correta],
+    }
+
+
+def sugestao_de_dificuldade(aluno, desafio, resultado):
+    """Sugestão para a PRÓXIMA jornada. Nunca muda a escada da jornada atual."""
+    percentual = resultado["percentual_acertos"]
+    segundos = MetricasRepository.segundos_do_desafio(aluno.id_aluno, desafio.id_desafio)
+    mediana = MetricasRepository.mediana_de_segundos(aluno.id_aluno)
+    media = sum(segundos) / len(segundos) if segundos else 0
+    if (percentual >= 90 and desafio.dificuldade != "Difícil" and mediana
+            and len(segundos) >= 3 and media < 0.6 * mediana):
+        return {"tipo": "subir", "dificuldade": "dificil",
+                "texto": "Que tal subir para Difícil na próxima jornada?"}
+    recentes = MetricasRepository.percentuais_recentes_no_tema(aluno.id_aluno, desafio.id_tema, 2)
+    if len(recentes) == 2 and all(p < MINIMO_ACERTOS_FASE for p in recentes):
+        return {"tipo": "descer", "dificuldade": "facil",
+                "texto": "Tente o modo Fácil ou foque em um subtema."}
+    return None

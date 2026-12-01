@@ -152,13 +152,15 @@ class TestBuscaDeMaterias(BaseCatalogo):
 
     def test_lista_e_pesquisa(self):
         todas = self.client.get("/api/learning/catalog").get_json()["materias"]
-        self.assertEqual(14, len(todas))
+        # Catálogo ampliado (39 matérias, com as técnicas): ajuste autorizado no prompt de ampliação.
+        self.assertEqual(39, len(todas))
         self.assertTrue(all({"id_materia", "nome", "area", "quantidade_temas"} <= set(m) for m in todas))
         self.assertEqual("Matemática", self.client.get("/api/learning/catalog?q=mat").get_json()["materias"][0]["nome"])
         self.assertEqual("Língua Portuguesa", self.client.get("/api/learning/catalog?q=portugues").get_json()["materias"][0]["nome"])
         self.assertEqual("Física", self.client.get("/api/learning/catalog?q=fisica").get_json()["materias"][0]["nome"])
-        for tecnica in ("programacao", "banco de dados", "inteligencia artificial", "desenvolvimento", "infraestrutura"):
-            self.assertEqual([], self.client.get(f"/api/learning/catalog?q={tecnica}").get_json()["materias"], tecnica)
+        # As matérias técnicas agora fazem parte do catálogo.
+        for tecnica in ("programacao", "banco de dados", "inteligencia artificial", "desenvolvimento"):
+            self.assertNotEqual([], self.client.get(f"/api/learning/catalog?q={tecnica}").get_json()["materias"], tecnica)
         self.assertEqual([], self.client.get("/api/learning/catalog?q=zzzz").get_json()["materias"])
 
     def test_sem_acento_e_sem_diferenca_de_maiusculas(self):
@@ -304,7 +306,9 @@ class TestCatalogoNoPainel(BaseCatalogo):
         with app_module.app.app_context():
             with self.assertRaisesRegex(ValueError, "fora do catálogo"):
                 CriarTemaService().executar({"materia": "Programação", "nome": "Python"})
-        self.assertEqual([], self.client.get("/api/learning/catalog?q=programacao").get_json()["materias"])
+        # "Programação" sozinha não é matéria do catálogo (a técnica se chama "Lógica de Programação").
+        nomes = [m["nome"] for m in self.client.get("/api/learning/catalog?q=programacao").get_json()["materias"]]
+        self.assertNotIn("Programação", nomes)
 
 
 class TestEntradasForaDoLimite(BaseCatalogo):

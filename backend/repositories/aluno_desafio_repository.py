@@ -43,6 +43,30 @@ class AlunoDesafioRepository:
                 .limit(limite).all())
 
     @staticmethod
+    def historico_filtrado(id_aluno, pagina, limite, resultado=None, materia=None, texto=None):
+        from models.model_tema import Tema
+        consulta = (AlunoDesafio.query
+                    .join(Desafio, Desafio.id_desafio == AlunoDesafio.id_desafio)
+                    .outerjoin(Tema, Tema.id_tema == Desafio.id_tema)
+                    .filter(AlunoDesafio.id_aluno == id_aluno))
+        revisao = Desafio.nome.startswith(PREFIXO_REVISAO)
+        if resultado == "revisao":
+            consulta = consulta.filter(revisao)
+        elif resultado == "aprovado":
+            consulta = consulta.filter(~revisao, AlunoDesafio.concluido.is_(True))
+        elif resultado == "reprovado":
+            consulta = consulta.filter(~revisao, AlunoDesafio.concluido.is_(False))
+        if materia:
+            consulta = consulta.filter(Tema.materia == materia)
+        if texto:
+            termo = f"%{texto.replace('%', '').replace('_', '')}%"
+            consulta = consulta.filter(Desafio.nome.ilike(termo) | Tema.nome.ilike(termo) | Tema.materia.ilike(termo))
+        total = consulta.count()
+        registros = (consulta.order_by(AlunoDesafio.data_realizacao.desc(), AlunoDesafio.id_desafio.desc())
+                     .offset((pagina - 1) * limite).limit(limite).all())
+        return registros, total
+
+    @staticmethod
     def adicionar(registro):
         db.session.add(registro)
 

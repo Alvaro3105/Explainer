@@ -6,7 +6,10 @@ from repositories.desafio_repository import DesafioRepository
 from repositories.questao_repository import QuestaoRepository
 from repositories.resposta_repository import RespostaRepository
 from repositories.transacao import Transacao
+from services.aprendizado.conquistas import avaliar_conquistas
 from services.aprendizado.erros import ErroDeNegocio
+from services.aprendizado.evolucao import registrar_atividade, registrar_pontos
+from services.aprendizado.revisao_service import registrar_erro
 from services.aprendizado.regras import (
     PONTOS_POR_DIFICULDADE, atualizar_sequencia_diaria, eh_revisao, penalidade_por_erro,
 )
@@ -63,6 +66,11 @@ class RespostaService:
         ))
         aluno.pontos = (aluno.pontos or 0) + pontos
         atualizar_sequencia_diaria(aluno)
+        registrar_atividade(aluno.id_aluno, questoes=1)
+        if not eh_revisao(desafio):
+            registrar_pontos(aluno.id_aluno, "acerto" if correta else "erro", pontos, id_desafio, id_questao)
+            if not correta:
+                registrar_erro(aluno.id_aluno, id_questao)
         try:
             Transacao.confirmar()
         except IntegrityError:
@@ -74,4 +82,6 @@ class RespostaService:
             "explicacao": explicacao,
             "pontos_ganhos": pontos,
             "pontos_totais": aluno.pontos,
+            "segundos_gastos": segundos,
+            "conquistas_novas": avaliar_conquistas(aluno, eventos={"resposta", "sequencia"}),
         }

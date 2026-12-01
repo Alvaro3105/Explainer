@@ -1,4 +1,4 @@
-@ Espanhol | Linguagens, Códigos e suas Tecnologias | espanhol; spanish; lingua espanhola; castellano
+@ Espanhol | Linguagens, Códigos e suas Tecnologias | espanhol; spanish; lingua espanhola; castellano | ordem=150 | grupo=Base comum
 
 Gramática | gramatica espanhola
 - Artículos | artigos; el; la; lo
@@ -31,3 +31,16 @@ Interpretação Textual | interpretacao em espanhol; lectura
 
 Espanhol para o ENEM | espanhol enem
 - Questões de Espanhol do ENEM | questoes enem espanhol
+
+# Temas acrescentados na ampliação do catálogo
+Cultura Hispânica | paises hispanicos
+- Países de Língua Espanhola | hispanohablantes
+- Festas e Tradições Hispânicas | dia de muertos
+- Literatura Hispano-Americana | realismo magico
+- Variedades do Espanhol | sotaques
+
+Leitura de Gêneros em Espanhol | generos textuais espanhol
+- Notícias em Espanhol | noticia
+- Tirinhas e Charges em Espanhol | historieta
+- Anúncios em Espanhol | publicidad
+- Poemas em Espanhol | poesia espanhol

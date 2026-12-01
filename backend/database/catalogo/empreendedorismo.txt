@@ -1,0 +1,74 @@
+# Catálogo de Empreendedorismo
+@ Empreendedorismo | Formação Geral | empreender; negocios; startup | ordem=420 | grupo=Outras
+
+Perfil Empreendedor | empreendedor
+- Características do Empreendedor | iniciativa
+- Empreendedorismo por Oportunidade | oportunidade
+- Empreendedorismo Social | impacto social
+- Intraempreendedorismo | empreender na empresa
+
+Ideias de Negócio | ideia
+- Identificar Problemas | dor do cliente
+- Validação de Ideias | validar
+- Criatividade e Inovação | inovacao
+- Tendências de Mercado | tendencias
+
+Modelo de Negócio | canvas
+- Business Model Canvas | quadro canvas
+- Proposta de Valor | valor ao cliente
+- Segmentos de Clientes | publico alvo
+- Fontes de Receita | monetizacao
+
+Plano de Negócios | plano
+- Sumário Executivo | resumo do plano
+- Análise de Mercado | concorrencia
+- Plano Operacional | operacao
+- Plano Financeiro | projecao
+
+Startups | startup
+- MVP | produto minimo viavel
+- Pivotar | mudar de rumo
+- Investimento-Anjo | investidor
+- Pitch | apresentacao para investidores
+
+Marketing | divulgacao
+- Marketing Digital | redes sociais
+- Marca | branding
+- Os 4 Ps | produto preco praca promocao
+- Funil de Vendas | funil
+
+Finanças da Empresa | financas empresariais
+- Fluxo de Caixa | caixa
+- Capital de Giro | giro
+- Formação de Preço | precificacao
+- Ponto de Equilíbrio | equilibrio
+
+Formalização | abrir empresa
+- MEI | microempreendedor individual
+- CNPJ | cadastro
+- Tipos de Empresa | ltda; me
+- Impostos da Empresa | simples nacional
+
+Gestão de Pessoas | equipe
+- Liderança | lider
+- Trabalho em Equipe nos Negócios | colaboracao
+- Comunicação | comunicar
+- Cultura da Empresa | cultura organizacional
+
+Atendimento ao Cliente | cliente
+- Experiência do Cliente | cx
+- Fidelização | clientes fieis
+- Reclamações | sac
+- Pesquisa de Satisfação | nps
+
+Inovação e Tecnologia | inovacao tecnologica
+- Negócios Digitais | e-commerce
+- Economia Criativa | criativa
+- Sustentabilidade nos Negócios | esg
+- Propriedade Intelectual | patentes; marcas
+
+Ética nos Negócios | etica empresarial
+- Responsabilidade Social | responsabilidade
+- Concorrência Leal | concorrencia
+- Direitos do Consumidor | cdc
+- Transparência | transparencia

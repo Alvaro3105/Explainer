@@ -1,0 +1,74 @@
+# Catálogo de C e C++
+@ C e C++ | Programação | c; cpp; c++; linguagem c | ordem=280 | grupo=Técnico em Informática
+
+Fundamentos da Linguagem C | sintaxe c
+- Estrutura de um Programa em C | main; include
+- printf e scanf | entrada e saida c
+- Tipos em C | int char float double
+- Compilação com gcc | compilar c
+
+Controle de Fluxo em C | if switch c
+- if e else em C | condicional c
+- switch em C | escolha c
+- for, while e do-while em C | lacos c
+- Operadores em C | operadores c
+
+Funções em C | funcoes c
+- Protótipos | declaracao de funcao
+- Passagem por Valor | copia
+- Passagem por Referência | ponteiro como parametro
+- Funções Recursivas em C | recursao c
+
+Ponteiros | ponteiro
+- Endereço e Desreferência | & *
+- Aritmética de Ponteiros | incrementar ponteiro
+- Ponteiros e Vetores | array e ponteiro
+- Ponteiro Nulo | null
+
+Vetores e Strings em C | arrays c
+- Vetores em C | array c
+- Strings em C | char[]; terminador nulo
+- Funções de string.h | strlen; strcpy; strcmp
+- Matrizes em C | matriz c
+
+Structs | estruturas
+- Declarar Structs | struct
+- typedef | apelido de tipo
+- Vetores de Structs | lista de registros
+- Ponteiros para Struct | ->
+
+Memória Dinâmica | malloc
+- malloc e free | alocar memoria
+- calloc e realloc | realocar
+- Vazamento de Memória | memory leak
+- Stack e Heap | pilha e heap
+
+Arquivos em C | fopen
+- fopen e fclose | abrir arquivo c
+- fprintf e fscanf | escrever e ler
+- Arquivos Binários | fread fwrite
+- Fim de Arquivo | eof
+
+Introdução ao C++ | cpp basico
+- cout e cin | iostream
+- Namespaces | std
+- Referências em C++ | &
+- Diferenças entre C e C++ | c versus c++
+
+Classes em C++ | poo cpp
+- Classes e Objetos em C++ | class cpp
+- Construtores e Destrutores | destrutor
+- Herança em C++ | heranca cpp
+- Funções Virtuais | virtual
+
+STL | standard template library
+- vector | vetor dinamico cpp
+- map e set | mapa cpp
+- Iteradores | iterator cpp
+- Algoritmos da STL | sort cpp
+
+Templates em C++ | template
+- Funções Template | template de funcao
+- Classes Template | template de classe
+- Ponteiros Inteligentes | unique_ptr; shared_ptr
+- Sobrecarga de Operadores | operator

@@ -1,0 +1,74 @@
+# Catálogo de Educação Financeira
+@ Educação Financeira | Formação Geral | financas pessoais; dinheiro; educacao financeira | ordem=410 | grupo=Outras
+
+Orçamento Pessoal | orcamento
+- Receitas e Despesas | entradas e saidas
+- Despesas Fixas e Variáveis | gastos
+- Planilha de Orçamento | controle de gastos
+- Regra 50-30-20 | divisao do salario
+
+Consumo Consciente | consumo
+- Necessidade e Desejo | querer e precisar
+- Compras por Impulso | impulso
+- Pesquisa de Preços | comparar precos
+- Publicidade e Consumo | propaganda
+
+Poupança e Reserva | poupar
+- Reserva de Emergência | emergencia
+- Metas Financeiras | objetivos
+- Hábito de Poupar | poupanca
+- Pagar-se Primeiro | guardar antes
+
+Juros no Dia a Dia | juros
+- Juros Simples no Cotidiano | juro simples
+- Juros Compostos no Cotidiano | juro composto
+- Taxa de Juros | taxa
+- Inflação | poder de compra
+
+Crédito e Dívidas | credito
+- Cartão de Crédito | fatura
+- Empréstimos e Financiamentos | emprestimo
+- Cheque Especial | limite da conta
+- Como Sair das Dívidas | renegociar
+
+Investimentos | investir
+- Renda Fixa | tesouro direto; cdb
+- Renda Variável | acoes
+- Risco e Retorno | risco
+- Diversificação | nao colocar ovos na mesma cesta
+
+Sistema Financeiro | bancos
+- Bancos e Contas | conta corrente
+- Pix e Pagamentos | pix
+- Banco Central e Selic | selic
+- Tarifas Bancárias | tarifas
+
+Trabalho e Renda | renda
+- Salário Bruto e Líquido | descontos
+- Carteira de Trabalho | clt
+- Primeiro Emprego e Estágio | estagio; jovem aprendiz
+- Renda Extra | bicos
+
+Impostos | tributos
+- Imposto de Renda | ir
+- Impostos sobre Consumo | icms
+- Para que Servem os Impostos | servicos publicos
+- Nota Fiscal | cupom fiscal
+
+Golpes Financeiros | fraudes
+- Pirâmides Financeiras | piramide
+- Golpes no Pix | golpe pix
+- Promessas de Dinheiro Fácil | ganho rapido
+- Proteção de Dados Bancários | senha do banco
+
+Planejamento de Longo Prazo | futuro
+- Aposentadoria | previdencia
+- Planejamento para a Faculdade | estudos
+- Compra de Bens | carro; casa
+- Seguros | seguro
+
+Matemática Financeira Aplicada | calculos financeiros
+- Descontos e Acréscimos | porcentagem no consumo
+- Parcelado ou à Vista | parcelamento
+- Custo Efetivo Total | cet
+- Simulações de Investimento | simular

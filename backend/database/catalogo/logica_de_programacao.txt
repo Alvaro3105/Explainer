@@ -1,0 +1,80 @@
+# Catálogo de Lógica de Programação
+@ Lógica de Programação | Programação | logica; programacao; algoritmo; introducao a programacao | ordem=200 | grupo=Técnico em Informática
+
+Algoritmos e Pseudocódigo | portugol; pseudocodigo; algoritmo
+- Conceito de Algoritmo | passo a passo; sequencia logica
+- Pseudocódigo e Portugol | visualg; portugol studio
+- Entrada, Processamento e Saída | ler e escrever; leia escreva
+- Teste de Mesa | simular algoritmo; rastrear variaveis
+
+Fluxogramas | diagrama de blocos
+- Símbolos do Fluxograma | decisao; processo; terminal
+- Fluxograma de Decisão | losango; se senao
+- Fluxograma de Repetição | laco no fluxograma
+- Leitura de Fluxogramas | interpretar fluxograma
+
+Variáveis e Constantes | variavel; constante
+- Declaração de Variáveis | declarar variavel
+- Atribuição | operador de atribuicao
+- Constantes | valor fixo
+- Nomes de Variáveis | identificadores; nomenclatura
+
+Tipos de Dados | inteiro; real; texto; logico
+- Inteiros e Reais | int; float; numero decimal
+- Caracteres e Textos | string; char
+- Tipo Lógico | booleano; verdadeiro e falso
+- Conversão de Tipos | casting; converter tipo
+
+Operadores | operadores aritmeticos; relacionais; logicos
+- Operadores Aritméticos | soma subtracao; resto da divisao; mod
+- Operadores Relacionais | maior que; menor que; igualdade
+- Operadores Lógicos | e ou nao; and or not
+- Precedência de Operadores | ordem de avaliacao
+
+Estruturas Condicionais | if; se; senao
+- Condicional Simples | se entao
+- Condicional Composta | se senao; if else
+- Condicionais Aninhadas | se dentro de se
+- Escolha Caso | switch case; selecao multipla
+
+Estruturas de Repetição | lacos; loops
+- Laço Enquanto | while
+- Laço Para | for
+- Laço Repita | do while; faca enquanto
+- Contadores e Acumuladores | somatorio; contagem
+
+Vetores | arrays; listas
+- Declaração de Vetores | criar vetor
+- Percorrer Vetores | indice; varredura
+- Busca em Vetores | procurar elemento
+- Maior e Menor Valor | maximo e minimo
+
+Matrizes na Programação | matriz bidimensional
+- Linhas e Colunas | indices duplos
+- Percorrer Matrizes | laco aninhado
+- Soma de Matrizes na Programação | somar matrizes
+- Diagonal Principal | diagonal
+
+Funções e Procedimentos | sub-rotinas; modularizacao
+- Procedimentos | sub-rotina sem retorno
+- Funções com Retorno | retornar valor
+- Parâmetros e Argumentos | passagem de parametros
+- Escopo de Variáveis | variavel local; variavel global
+
+Strings na Lógica | manipulacao de texto
+- Tamanho de Texto | comprimento de string
+- Concatenação | juntar textos
+- Substrings | recortar texto
+- Comparação de Textos | comparar strings
+
+Recursão | recursividade
+- Caso Base | condicao de parada
+- Fatorial Recursivo | fatorial
+- Fibonacci Recursivo | fibonacci
+- Pilha de Chamadas | call stack
+
+Depuração e Erros | debug; bugs
+- Erros de Sintaxe | erro de digitacao
+- Erros de Lógica | resultado errado
+- Uso do Depurador | breakpoint
+- Boas Práticas de Código | codigo limpo; comentarios
