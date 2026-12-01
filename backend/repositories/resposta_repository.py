@@ -38,3 +38,7 @@ class RespostaRepository:
     @staticmethod
     def remover_do_aluno(id_aluno):
         RespostaDesafio.query.filter_by(id_aluno=id_aluno).delete(synchronize_session=False)
+
+    @staticmethod
+    def questao_respondida_pelo_aluno(id_aluno, id_questao):
+        return RespostaDesafio.query.filter_by(id_aluno=id_aluno, id_questao=id_questao).first() is not None

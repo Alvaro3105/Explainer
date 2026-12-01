@@ -11,6 +11,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/logo-explainer.png">
   <link rel="stylesheet" href="estudar.css">
+  <link rel="stylesheet" href="recursos.css">
   <link rel="stylesheet" href="minijogo/minijogo.css">
 </head>
 <body>
@@ -35,6 +36,21 @@
           <label class="campo"><input type="email" name="email" placeholder=" " autocomplete="email" required><span>E-mail</span></label>
           <label class="campo"><input type="password" name="senha" placeholder=" " autocomplete="current-password" required><span>Senha</span></label>
           <button class="botao botao-principal botao-largo" type="submit">Entrar na plataforma <span>→</span></button>
+          <button class="botao-texto link-esqueci" id="link-esqueci" type="button" hidden>Esqueci minha senha</button>
+        </form>
+
+        <form id="formulario-esqueci" class="formulario-acesso" hidden aria-labelledby="titulo-acesso">
+          <p class="texto-recuperacao">Informe o e-mail da sua conta. Se ela existir, enviamos um link para você criar uma nova senha.</p>
+          <label class="campo"><input type="email" name="email" placeholder=" " autocomplete="email" required><span>E-mail</span></label>
+          <button class="botao botao-principal botao-largo" type="submit">Enviar link <span>→</span></button>
+          <button class="botao-texto" type="button" data-voltar-login>Voltar para o login</button>
+        </form>
+
+        <form id="formulario-redefinir" class="formulario-acesso" hidden aria-labelledby="titulo-acesso">
+          <p class="texto-recuperacao">Crie uma nova senha para a sua conta.</p>
+          <label class="campo"><input type="password" name="senha_nova" placeholder=" " autocomplete="new-password" minlength="8" maxlength="200" required><span>Nova senha <small>(mín. 8 caracteres)</small></span></label>
+          <button class="botao botao-principal botao-largo" type="submit">Salvar nova senha <span>→</span></button>
+          <button class="botao-texto" type="button" data-voltar-login>Voltar para o login</button>
         </form>
 
         <form id="formulario-cadastro" class="formulario-acesso" aria-labelledby="aba-acesso-cadastro" hidden>
@@ -113,6 +129,33 @@
           <span id="indicador-sequencia" class="so-leitor-de-tela">0</span>
         </section>
 
+        <section class="faixa-sugestoes" id="faixa-sugestoes" aria-label="Sugestões para hoje">
+          <article class="painel cartao-resumo-semana" id="cartao-resumo-semana" hidden>
+            <button class="botao-icone fechar-resumo-semana" id="fechar-resumo-semana" type="button" aria-label="Dispensar resumo da semana"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <div class="mini-chamada">SUA SEMANA PASSADA</div>
+            <h2>Resumo da semana</h2>
+            <dl class="numeros-resumo-semana" id="numeros-resumo-semana"></dl>
+            <p class="texto-resumo-semana" id="texto-resumo-semana"></p>
+          </article>
+          <article class="painel cartao-proximo-passo esqueleto-bloco" id="cartao-proximo-passo" aria-live="polite">
+            <span class="icone-proximo-passo" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+            <div class="texto-proximo-passo">
+              <div class="mini-chamada">PRÓXIMO PASSO SUGERIDO</div>
+              <h2 id="titulo-proximo-passo">Carregando sugestão…</h2>
+              <p id="motivo-proximo-passo"></p>
+            </div>
+            <button class="botao botao-principal" id="acao-proximo-passo" type="button" hidden></button>
+          </article>
+          <article class="painel cartao-revisao-hoje" id="cartao-revisao-hoje" hidden>
+            <div class="mini-chamada">REVISÃO INTELIGENTE</div>
+            <h2 id="titulo-revisao-hoje">Revisão de hoje</h2>
+            <div class="caixas-revisao" id="caixas-revisao" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p id="texto-revisao-hoje">As questões que você errou voltam no momento certo para fixar.</p>
+            <button class="botao botao-destaque" id="abrir-revisao-hoje" type="button">Revisar agora <span aria-hidden="true">→</span></button>
+          </article>
+          <p class="linha-meta-diaria" id="linha-meta-diaria" hidden><i class="fa-solid fa-bullseye" aria-hidden="true"></i> <span id="texto-meta-diaria">Meta de hoje</span></p>
+        </section>
+
         <section class="grade-estudo" id="montagem-desafio" aria-label="Configurar próximo desafio">
           <article class="painel painel-montagem">
             <div class="cabecalho-painel-compacto">
@@ -160,6 +203,10 @@
 
           <article class="painel painel-caminho" id="painel-caminho">
             <div class="topo-painel-caminho"><div><div class="mini-chamada">SUA PROGRESSÃO</div><h2>Mapa de conquistas</h2><p>Conclua fases para explorar novos mundos.</p></div><span class="nivel-caminho" id="nivel-caminho">NÍVEL 01</span></div>
+            <div class="minhas-jornadas" id="minhas-jornadas" hidden>
+              <div class="cabecalho-minhas-jornadas"><span class="mini-chamada">MINHAS JORNADAS</span></div>
+              <div class="lista-minhas-jornadas" id="lista-minhas-jornadas" role="list"></div>
+            </div>
             <div class="materia-caminho"><span class="icone-materia-caminho" aria-hidden="true">◎</span><div><strong id="titulo-tema-caminho">Escolha um tema</strong><span id="rotulo-materia-caminho">Seu caminho será montado aqui</span></div></div>
             <div class="mapa-aprendizado mapa-variacao-0" id="mapa-aprendizado">
               <div class="fundo-mapa-aprendizado" id="fundo-mapa-aprendizado" aria-hidden="true"></div>
@@ -194,7 +241,48 @@
 
       <section class="painel-visao visao-secundaria" id="visao-ranking" hidden><div class="introducao-pagina"><div class="mini-chamada">COMPETIÇÃO SAUDÁVEL</div><h1>Ranking da comunidade</h1><p>Compare sua evolução e veja quem está mantendo a constância.</p></div><article class="painel painel-ranking" data-ranking="pagina" data-chamada="CLASSIFICAÇÃO GERAL" data-titulo="Melhores colocados"></article></section>
 
-      <section class="painel-visao visao-secundaria" id="visao-progresso" hidden><div class="introducao-pagina"><div class="mini-chamada">CADA SESSÃO CONTA</div><h1>Seu progresso</h1><p>Veja sua consistência, desempenho e histórico de desafios.</p></div><section class="grade-indicadores indicadores-progresso"><article class="cartao-indicador"><div class="icone-indicador indicador-pontos">✓</div><div><span>Desafios concluídos</span><strong id="concluidos-progresso">0</strong><small>Fases finalizadas</small></div></article><article class="cartao-indicador"><div class="icone-indicador indicador-tempo">◎</div><div><span>Precisão das respostas</span><strong><span id="precisao-progresso">0</span><em>%</em></strong><small>Questões respondidas corretamente</small></div></article><article class="cartao-indicador"><div class="icone-indicador indicador-fogo">✦</div><div><span>Questões respondidas</span><strong id="respondidas-progresso">0</strong><small>Experiência acumulada</small></div></article></section><article class="painel painel-historico"><div class="cabecalho-painel"><div><h3>Histórico de desafios</h3><p>Confira seu desempenho em cada fase.</p></div></div><div class="caixa-tabela"><table><thead><tr><th>Desafio</th><th>Matéria e tema</th><th>Dificuldade</th><th>Resultado</th><th>Data</th><th>Ação</th></tr></thead><tbody id="corpo-tabela-historico"><tr><td colspan="6">Carregando histórico…</td></tr></tbody></table></div></article><article class="painel painel-perfil"><div class="cabecalho-painel"><div><h3>Seu perfil público</h3><p>Este nome aparece no ranking.</p></div></div><form id="formulario-perfil" class="formulario-perfil"><label class="campo"><span>Nick</span><input id="nick-perfil" type="text" maxlength="40" required></label><button class="botao botao-principal" type="submit">Salvar nick</button></form><p id="mensagem-perfil" class="recado" hidden></p><form id="formulario-senha" class="formulario-perfil formulario-senha"><label class="campo"><span>Senha atual</span><input id="senha-atual" type="password" autocomplete="current-password" required></label><label class="campo"><span>Nova senha <small>(mín. 8 caracteres)</small></span><input id="senha-nova" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></label><button class="botao botao-secundario" type="submit">Trocar senha</button></form><p id="mensagem-senha" class="recado" hidden></p><p class="situacao-termos"><span id="situacao-termos"></span> <a href="termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · <a href="termo-de-consentimento.html" target="_blank" rel="noopener">Termo de Consentimento</a></p></article></section>
+      <section class="painel-visao visao-secundaria" id="visao-progresso" hidden><div class="introducao-pagina"><div class="mini-chamada">CADA SESSÃO CONTA</div><h1>Seu progresso</h1><p>Veja sua consistência, desempenho e histórico de desafios.</p></div>
+        <article class="painel painel-patente" id="painel-patente" hidden>
+          <span class="selo-patente" id="selo-patente" aria-hidden="true"><i class="fa-solid fa-user-astronaut"></i></span>
+          <div class="texto-patente"><div class="mini-chamada">SUA PATENTE</div><h2 id="nome-patente">Cadete</h2><p id="detalhe-patente"></p>
+            <div class="trilho-patente" role="progressbar" aria-label="Progresso até a próxima patente" aria-valuemin="0" aria-valuemax="100" id="barra-patente" aria-valuenow="0"><i id="preenchimento-patente"></i></div>
+          </div>
+        </article>
+        <section class="grade-insights" id="grade-insights" aria-label="Sua evolução">
+          <article class="painel painel-mapa-calor">
+            <div class="cabecalho-painel"><div><div class="mini-chamada">ÚLTIMAS 12 SEMANAS</div><h3>Sua constância</h3></div></div>
+            <div class="mapa-calor" id="mapa-calor" role="img" aria-label="Mapa de atividade das últimas 12 semanas"></div>
+            <div class="legenda-mapa-calor" aria-hidden="true"><span>Menos</span><i data-nivel="0"></i><i data-nivel="1"></i><i data-nivel="2"></i><i data-nivel="3"></i><i data-nivel="4"></i><span>Mais</span></div>
+            <details class="tabela-alternativa"><summary>Ver como tabela</summary><div class="caixa-tabela"><table><thead><tr><th>Dia</th><th>Questões</th><th>Minutos</th></tr></thead><tbody id="tabela-mapa-calor"></tbody></table></div></details>
+          </article>
+          <article class="painel painel-xp">
+            <div class="cabecalho-painel"><div><div class="mini-chamada">ÚLTIMOS 30 DIAS</div><h3>Evolução do XP</h3></div></div>
+            <div class="grafico-xp" id="grafico-xp"></div>
+          </article>
+          <article class="painel painel-dominio">
+            <div class="cabecalho-painel"><div><div class="mini-chamada">DOMÍNIO</div><h3>Por matéria</h3><p>Toque numa matéria para filtrar o histórico.</p></div></div>
+            <ul class="lista-dominio" id="lista-dominio"></ul>
+          </article>
+          <article class="painel painel-dificuldades">
+            <div class="cabecalho-painel"><div><div class="mini-chamada">PRECISÃO</div><h3>Por dificuldade</h3></div></div>
+            <div class="cartoes-dificuldade" id="cartoes-dificuldade"></div>
+            <p class="tempo-medio-insights" id="tempo-medio-insights"></p>
+          </article>
+        </section>
+        <article class="painel painel-conquistas" id="painel-conquistas">
+          <div class="cabecalho-painel"><div><div class="mini-chamada">CONQUISTAS</div><h3>Sua galeria</h3><p id="contagem-conquistas">Carregando…</p></div></div>
+          <ul class="galeria-conquistas" id="galeria-conquistas"></ul>
+        </article><section class="grade-indicadores indicadores-progresso"><article class="cartao-indicador"><div class="icone-indicador indicador-pontos">✓</div><div><span>Desafios concluídos</span><strong id="concluidos-progresso">0</strong><small>Fases finalizadas</small></div></article><article class="cartao-indicador"><div class="icone-indicador indicador-tempo">◎</div><div><span>Precisão das respostas</span><strong><span id="precisao-progresso">0</span><em>%</em></strong><small>Questões respondidas corretamente</small></div></article><article class="cartao-indicador"><div class="icone-indicador indicador-fogo">✦</div><div><span>Questões respondidas</span><strong id="respondidas-progresso">0</strong><small>Experiência acumulada</small></div></article></section><article class="painel painel-historico"><div class="cabecalho-painel"><div><h3>Histórico de desafios</h3><p>Confira seu desempenho em cada fase.</p></div></div>
+        <div class="filtros-historico" id="filtros-historico">
+          <div class="chips-historico" role="group" aria-label="Filtrar por resultado">
+            <button type="button" class="chip-filtro ativo" data-resultado="" aria-pressed="true">Todas</button>
+            <button type="button" class="chip-filtro" data-resultado="aprovado" aria-pressed="false">Aprovadas</button>
+            <button type="button" class="chip-filtro" data-resultado="reprovado" aria-pressed="false">Reprovadas</button>
+            <button type="button" class="chip-filtro" data-resultado="revisao" aria-pressed="false">Revisões</button>
+          </div>
+          <label class="campo campo-filtro"><span class="so-leitor-de-tela">Matéria</span><select id="filtro-materia-historico"><option value="">Todas as matérias</option></select></label>
+          <label class="campo campo-filtro campo-busca-historico"><span class="so-leitor-de-tela">Buscar no histórico</span><input id="busca-historico" type="search" placeholder="Buscar tema ou desafio…" maxlength="80"></label>
+        </div><div class="caixa-tabela"><table><thead><tr><th>Desafio</th><th>Matéria e tema</th><th>Dificuldade</th><th>Resultado</th><th>Data</th><th>Ação</th></tr></thead><tbody id="corpo-tabela-historico"><tr><td colspan="6">Carregando histórico…</td></tr></tbody></table></div><button class="botao botao-secundario carregar-mais-historico" id="carregar-mais-historico" type="button" hidden>Carregar mais</button></article><article class="painel painel-perfil"><div class="cabecalho-painel"><div><h3>Seu perfil público</h3><p>Este nome aparece no ranking.</p></div></div><form id="formulario-perfil" class="formulario-perfil"><label class="campo"><span>Nick</span><input id="nick-perfil" type="text" maxlength="40" required></label><button class="botao botao-principal" type="submit">Salvar nick</button></form><p id="mensagem-perfil" class="recado" hidden></p><form id="formulario-senha" class="formulario-perfil formulario-senha"><label class="campo"><span>Senha atual</span><input id="senha-atual" type="password" autocomplete="current-password" required></label><label class="campo"><span>Nova senha <small>(mín. 8 caracteres)</small></span><input id="senha-nova" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></label><button class="botao botao-secundario" type="submit">Trocar senha</button></form><p id="mensagem-senha" class="recado" hidden></p><p class="situacao-termos"><span id="situacao-termos"></span> <a href="termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · <a href="termo-de-consentimento.html" target="_blank" rel="noopener">Termo de Consentimento</a></p></article></section>
 
       <footer class="rodape-principal"><span>ExplAIner</span><span>Aprenda no seu ritmo. Evolua todos os dias.</span></footer>
     </main>
@@ -204,7 +292,21 @@
     <button class="fechar-config" id="fechar-config" type="button" aria-label="Fechar configurações"><i class="fa-solid fa-xmark"></i></button>
     <div class="corpo-config">
       <h2>Configurações</h2>
+      <p class="nota-config" id="nota-config">Suas escolhas ficam salvas na sua conta.</p>
+      <h3 class="grupo-config">Aparência</h3>
       <div class="linha-config"><p>Modo claro</p><label class="chave-tema"><input id="chave-tema" type="checkbox" aria-label="Ativar modo claro"><span class="deslizante"></span></label></div>
+      <div class="linha-config"><p id="rotulo-tamanho-texto">Tamanho do texto</p><div class="segmentado" role="radiogroup" aria-labelledby="rotulo-tamanho-texto" data-preferencia="tamanho_texto"><button type="button" role="radio" data-valor="normal">Normal</button><button type="button" role="radio" data-valor="grande">Grande</button></div></div>
+      <h3 class="grupo-config">Som e movimento</h3>
+      <div class="linha-config"><p>Efeitos sonoros</p><label class="chave-tema"><input type="checkbox" data-preferencia="sons" aria-label="Efeitos sonoros"><span class="deslizante"></span></label></div>
+      <div class="linha-config linha-config-coluna"><p id="rotulo-volume">Volume dos sons</p><div class="segmentado" role="radiogroup" aria-labelledby="rotulo-volume" data-preferencia="volume"><button type="button" role="radio" data-valor="baixo">Baixo</button><button type="button" role="radio" data-valor="medio">Médio</button><button type="button" role="radio" data-valor="alto">Alto</button></div></div>
+      <div class="linha-config"><p>Voz "Uhul!" nas comemorações</p><label class="chave-tema"><input type="checkbox" data-preferencia="voz_comemoracao" aria-label="Voz nas comemorações"><span class="deslizante"></span></label></div>
+      <div class="linha-config linha-config-coluna"><p id="rotulo-movimento">Animações</p><div class="segmentado" role="radiogroup" aria-labelledby="rotulo-movimento" data-preferencia="movimento"><button type="button" role="radio" data-valor="sistema">Do sistema</button><button type="button" role="radio" data-valor="reduzido">Reduzidas</button><button type="button" role="radio" data-valor="completo">Completas</button></div></div>
+      <div class="linha-config"><p>Vibrar no celular</p><label class="chave-tema"><input type="checkbox" data-preferencia="vibracao" aria-label="Vibrar no celular"><span class="deslizante"></span></label></div>
+      <h3 class="grupo-config">Questões</h3>
+      <div class="linha-config"><p>Avançar sozinho depois da resposta</p><label class="chave-tema"><input type="checkbox" data-preferencia="avanco_automatico" aria-label="Avançar sozinho depois da resposta"><span class="deslizante"></span></label></div>
+      <div class="linha-config linha-config-coluna"><p id="rotulo-tempo-explicacao">Tempo de leitura da explicação</p><div class="segmentado" role="radiogroup" aria-labelledby="rotulo-tempo-explicacao" data-preferencia="tempo_explicacao"><button type="button" role="radio" data-valor="padrao">Padrão (8 s)</button><button type="button" role="radio" data-valor="longo">Longo (15 s)</button><button type="button" role="radio" data-valor="manual">Eu decido</button></div></div>
+      <h3 class="grupo-config">Metas</h3>
+      <div class="linha-config linha-config-coluna"><p id="rotulo-meta">Meta diária de questões</p><div class="segmentado" role="radiogroup" aria-labelledby="rotulo-meta" data-preferencia="meta_diaria_questoes" data-numero><button type="button" role="radio" data-valor="0">Sem meta</button><button type="button" role="radio" data-valor="10">10</button><button type="button" role="radio" data-valor="20">20</button><button type="button" role="radio" data-valor="30">30</button><button type="button" role="radio" data-valor="50">50</button></div></div>
     </div>
   </section>
 
@@ -233,8 +335,8 @@
   <div class="janela-quiz" id="janela-quiz" hidden>
     <section class="moldura-quiz" id="moldura-quiz" role="dialog" aria-modal="true" aria-labelledby="titulo-questao-quiz" tabindex="-1">
       <header class="barra-superior-quiz"><button class="fechar-quiz-x" id="fechar-quiz" type="button" aria-label="Sair do desafio">×</button><div class="area-progresso-quiz"><div class="info-quiz"><span id="rotulo-tema-quiz">Tema do desafio</span><strong id="contador-quiz">Questão 1 de 5</strong></div><div class="trilho-progresso-quiz"><div class="preenchimento-progresso-quiz" id="preenchimento-progresso-quiz"></div></div></div><div class="xp-quiz"><span>✦</span><strong id="total-xp-quiz">0</strong></div></header>
-      <div class="conteudo-quiz" id="conteudo-quiz"><div class="cabecalho-questao"><strong id="numero-questao-quiz">Questão 1</strong><span class="bolinhas-questao" aria-hidden="true">••••</span></div><div class="chamada-quiz"><span class="ponto-ativo"></span> DESAFIO EM ANDAMENTO</div><h1 id="titulo-questao-quiz">Preparando sua questão…</h1><p class="instrucao-quiz">Selecione uma única resposta para continuar.</p><div class="lista-respostas" id="lista-respostas"></div><div class="retorno-resposta" id="retorno-resposta" hidden><strong id="titulo-retorno"></strong><p id="texto-retorno"></p><small id="pontos-retorno"></small></div><div class="acoes-quiz"><span class="icone-situacao-questao" aria-hidden="true">✓</span><span id="dica-acao-quiz">Escolha uma alternativa</span><button class="botao botao-principal" id="proxima-questao" type="button" disabled>Continuar</button></div></div>
-      <div class="resultado-quiz" id="resultado-quiz" hidden><div class="medalha-resultado">✦</div><div class="mini-chamada">FASE CONCLUÍDA</div><h1 id="titulo-resultado">Desafio concluído!</h1><p id="descricao-resultado">Você completou mais uma etapa da sua jornada.</p><div class="metricas-resultado"><div><span>Acertos</span><strong id="resultado-corretas">0/5</strong></div><div><span>Pontos ganhos</span><strong id="pontos-resultado">+0</strong></div><div><span>Precisão</span><strong id="precisao-resultado">0%</strong></div></div><div class="revisao-resultado" id="revisao-resultado" hidden><span class="titulo-revisao-resultado">Suas respostas</span><ol class="lista-revisao-resultado" id="lista-revisao-resultado"></ol></div><p class="bonus-resultado" id="bonus-resultado" hidden>✦ Bônus de desafio perfeito: +25 pontos</p><div class="acoes-resultado"><button class="botao botao-principal botao-largo" id="proximo-desafio" type="button">Próxima fase <span>→</span></button><button class="botao botao-secundario botao-largo" id="finalizar-quiz" type="button">Voltar ao mapa</button></div></div>
+      <div class="conteudo-quiz" id="conteudo-quiz"><div class="cabecalho-questao"><strong id="numero-questao-quiz">Questão 1</strong><span class="bolinhas-questao" aria-hidden="true">••••</span></div><div class="chamada-quiz"><span class="ponto-ativo"></span> DESAFIO EM ANDAMENTO</div><h1 id="titulo-questao-quiz">Preparando sua questão…</h1><p class="instrucao-quiz">Selecione uma única resposta para continuar.</p><div class="lista-respostas" id="lista-respostas"></div><div class="retorno-resposta" id="retorno-resposta" hidden><strong id="titulo-retorno"></strong><p id="texto-retorno"></p><small id="pontos-retorno"></small><div class="acoes-retorno"><button class="botao-texto reportar-questao" id="reportar-acerto" type="button"><i class="fa-regular fa-flag" aria-hidden="true"></i> Reportar questão</button><button class="botao botao-principal continuar-acerto" id="continuar-acerto" type="button" hidden>Continuar <span aria-hidden="true">→</span></button></div></div><p class="dica-atalhos" id="dica-atalhos" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> ou <kbd>A</kbd>–<kbd>D</kbd> para escolher · <kbd>Enter</kbd> para enviar · <kbd>Esc</kbd> para sair</p><div class="acoes-quiz"><span class="icone-situacao-questao" aria-hidden="true">✓</span><span id="dica-acao-quiz">Escolha uma alternativa</span><button class="botao botao-principal" id="proxima-questao" type="button" disabled>Continuar</button></div></div>
+      <div class="resultado-quiz" id="resultado-quiz" hidden><div class="medalha-resultado">✦</div><div class="mini-chamada">FASE CONCLUÍDA</div><h1 id="titulo-resultado">Desafio concluído!</h1><p id="descricao-resultado">Você completou mais uma etapa da sua jornada.</p><div class="metricas-resultado"><div><span>Acertos</span><strong id="resultado-corretas">0/5</strong></div><div><span>Pontos ganhos</span><strong id="pontos-resultado">+0</strong></div><div><span>Precisão</span><strong id="precisao-resultado">0%</strong></div></div><ul class="detalhe-xp-resultado" id="detalhe-xp-resultado" hidden aria-label="De onde vieram os pontos"></ul><p class="tempo-resultado" id="tempo-resultado" hidden></p><div class="sugestao-resultado" id="sugestao-resultado" hidden><span id="texto-sugestao-resultado"></span><button type="button" class="botao-texto" id="aplicar-sugestao">Aplicar na próxima jornada</button><button type="button" class="botao-icone dispensar-sugestao" id="dispensar-sugestao" aria-label="Dispensar sugestão"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="revisao-resultado" id="revisao-resultado" hidden><span class="titulo-revisao-resultado">Suas respostas</span><ol class="lista-revisao-resultado" id="lista-revisao-resultado"></ol></div><p class="bonus-resultado" id="bonus-resultado" hidden>✦ Bônus de desafio perfeito: +25 pontos</p><button class="botao botao-secundario botao-largo revisar-erros" id="revisar-erros" type="button" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Revisar erros</button><ol class="lista-correcao" id="lista-correcao-resultado" hidden></ol><div class="acoes-resultado"><button class="botao botao-principal botao-largo" id="proximo-desafio" type="button">Próxima fase <span>→</span></button><button class="botao botao-secundario botao-largo" id="finalizar-quiz" type="button">Voltar ao mapa</button></div></div>
     </section>
   </div>
 
@@ -303,6 +405,14 @@
         <h3 id="titulo-raciocinio-explicacao">Por que a resposta certa é A</h3>
         <p class="texto-explicacao" id="texto-explicacao"></p>
         <p class="pontos-explicacao" id="pontos-explicacao" hidden></p>
+        <div class="explicacao-extra" id="explicacao-extra" hidden aria-live="polite"></div>
+      </div>
+      <div class="acoes-explicacao">
+        <button class="botao-texto" id="explicar-de-novo" type="button" hidden><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Explique de outro jeito</button>
+        <button class="botao-texto" id="reportar-explicacao" type="button" hidden><i class="fa-regular fa-flag" aria-hidden="true"></i> Reportar questão</button>
+        <span class="espaco-acoes"></span>
+        <button class="botao botao-secundario" id="pausar-explicacao" type="button" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i> Pausar</button>
+        <button class="botao botao-principal" id="continuar-explicacao" type="button">Continuar agora <span aria-hidden="true">→</span></button>
       </div>
       <p class="aviso-tempo-explicacao">Seguindo para a próxima questão em <strong><span id="segundos-explicacao">8</span> s</strong></p>
       <div class="tempo-explicacao" id="progresso-tempo-explicacao" role="progressbar" aria-label="Tempo de leitura restante, em segundos" aria-valuemin="0" aria-valuemax="7.6" aria-valuenow="7.6"><i id="barra-tempo-explicacao"></i></div>
@@ -319,6 +429,12 @@
         </div>
         <h2 id="titulo-gerando" aria-live="polite">Gerando sua atividade…</h2>
         <p id="texto-gerando">A inteligência artificial está preparando as questões. Isso pode levar alguns segundos.</p>
+        <p class="etapa-gerando" id="etapa-gerando" aria-live="polite">Montando as questões…</p>
+        <div class="progresso-indeterminado" role="progressbar" aria-label="Gerando a atividade"><i></i></div>
+        <div class="acoes-gerando">
+          <button class="botao botao-secundario" id="jogar-enquanto-espera" type="button"><i class="fa-solid fa-meteor" aria-hidden="true"></i> Jogar Chuva de asteroides enquanto espera</button>
+          <button class="botao-texto" id="cancelar-gerando" type="button">Cancelar</button>
+        </div>
       </div>
       <div id="estado-erro-gerando" hidden>
         <div class="icone-modal" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></div>
@@ -332,11 +448,75 @@
     </section>
   </div>
 
+  <!-- Revisão inteligente: mesma aparência do quiz, em sequência (sem o mapa). -->
+  <div class="janela-quiz janela-revisao" id="janela-revisao" hidden>
+    <section class="moldura-quiz moldura-revisao" id="moldura-revisao" role="dialog" aria-modal="true" aria-labelledby="enunciado-revisao" tabindex="-1">
+      <header class="barra-superior-quiz"><button class="fechar-quiz-x" id="fechar-revisao" type="button" aria-label="Sair da revisão">×</button><div class="area-progresso-quiz"><div class="info-quiz"><span>REVISÃO INTELIGENTE</span><strong id="contador-revisao">Questão 1 de 1</strong></div><div class="trilho-progresso-quiz"><div class="preenchimento-progresso-quiz" id="progresso-revisao"></div></div></div><div class="xp-quiz caixa-atual-revisao"><span aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><strong id="caixa-revisao">Caixa 1</strong></div></header>
+      <div class="conteudo-quiz" id="conteudo-revisao">
+        <div class="chamada-quiz"><span class="ponto-ativo"></span> <span id="tema-revisao">PARA FIXAR</span></div>
+        <h1 id="enunciado-revisao">Carregando…</h1>
+        <div class="lista-respostas" id="respostas-revisao"></div>
+        <div class="retorno-resposta" id="retorno-revisao" hidden><strong id="titulo-retorno-revisao"></strong><p id="texto-retorno-revisao"></p><div class="explicacao-extra" id="extra-revisao" hidden></div><small id="caixa-retorno-revisao"></small><div class="acoes-retorno"><button class="botao-texto" id="explicar-revisao" type="button" hidden><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Explique de outro jeito</button><button class="botao-texto reportar-questao" id="reportar-revisao" type="button"><i class="fa-regular fa-flag" aria-hidden="true"></i> Reportar questão</button></div></div>
+        <div class="acoes-quiz"><span id="dica-revisao">Escolha uma alternativa</span><button class="botao botao-principal" id="enviar-revisao" type="button" disabled>Enviar resposta <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="resultado-quiz" id="resultado-revisao" hidden>
+        <div class="medalha-resultado medalha-revisao" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="mini-chamada">REVISÃO CONCLUÍDA</div>
+        <h1 id="titulo-resultado-revisao">Boa revisão!</h1>
+        <p id="texto-resultado-revisao"></p>
+        <div class="acoes-resultado"><button class="botao botao-principal botao-largo" id="concluir-revisao" type="button">Voltar ao painel</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="janela-modal" id="janela-denuncia" hidden>
+    <section class="cartao-modal cartao-denuncia" role="dialog" aria-modal="true" aria-labelledby="titulo-denuncia">
+      <div class="icone-modal" aria-hidden="true"><i class="fa-regular fa-flag"></i></div>
+      <h2 id="titulo-denuncia">Reportar questão</h2>
+      <p>O que tem de errado? A equipe confere e corrige. Seus pontos não mudam com a denúncia.</p>
+      <form id="formulario-denuncia">
+        <fieldset class="motivos-denuncia"><legend class="so-leitor-de-tela">Motivo</legend>
+          <label><input type="radio" name="motivo" value="gabarito_errado" required> Gabarito errado</label>
+          <label><input type="radio" name="motivo" value="enunciado_confuso"> Enunciado confuso</label>
+          <label><input type="radio" name="motivo" value="fora_do_tema"> Fora do tema</label>
+          <label><input type="radio" name="motivo" value="alternativas_ambiguas"> Alternativas repetidas/ambíguas</label>
+          <label><input type="radio" name="motivo" value="outro"> Outro</label>
+        </fieldset>
+        <label class="campo-modal"><span>Detalhe <small>(opcional, até 300 caracteres)</small></span><textarea name="detalhe" maxlength="300" rows="3"></textarea></label>
+        <div class="acoes-modal">
+          <button class="botao botao-secundario" type="button" id="cancelar-denuncia">Cancelar</button>
+          <button class="botao botao-principal" type="submit">Enviar</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="janela-conquista" id="janela-conquista" hidden>
+    <section class="cartao-conquista" role="dialog" aria-modal="true" aria-labelledby="titulo-conquista" tabindex="-1">
+      <div class="mini-chamada">CONQUISTA DESBLOQUEADA</div>
+      <div class="medalhao-conquista" id="medalhao-conquista" aria-hidden="true"><i class="fa-solid fa-medal"></i></div>
+      <h2 id="titulo-conquista">Conquista</h2>
+      <p id="texto-conquista"></p>
+      <div class="tempo-conquista" aria-hidden="true"><i id="barra-conquista"></i></div>
+      <button class="botao botao-principal" id="fechar-conquista" type="button">Legal!</button>
+    </section>
+  </div>
+
   <script src="voltar.js"></script>
+  <script src="interface-comum.js"></script>
   <script src="minijogo/sprites.js"></script>
   <script src="minijogo/astronauta.js"></script>
   <script src="minijogo/jogo.js"></script>
   <script src="fluxo-atividade.js"></script>
+  <script src="sons.js"></script>
+  <script src="comemoracao.js"></script>
   <script src="estudar.js"></script>
+  <script src="preferencias.js"></script>
+  <script src="jornadas.js"></script>
+  <script src="quiz-extra.js"></script>
+  <script src="revisao.js"></script>
+  <script src="conquistas.js"></script>
+  <script src="insights.js"></script>
+  <script src="painel-extra.js"></script>
 </body>
 </html>

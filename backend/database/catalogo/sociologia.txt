@@ -1,4 +1,4 @@
-@ Sociologia | Ciências Humanas e suas Tecnologias | sociologia; ciencias sociais
+@ Sociologia | Ciências Humanas e suas Tecnologias | sociologia; ciencias sociais | ordem=140 | grupo=Base comum
 
 Introdução à Sociologia | o que e sociologia; surgimento da sociologia
 - Positivismo | auguste comte
@@ -66,3 +66,34 @@ Sociologia Brasileira | pensamento social brasileiro
 
 Sociologia para o ENEM | sociologia enem
 - Questões de Sociologia do ENEM | questoes enem sociologia
+
+# Temas acrescentados na ampliação do catálogo
+Raça e Etnia | relacoes raciais
+- Racismo Estrutural | racismo estrutural
+- Mito da Democracia Racial | democracia racial
+- Ações Afirmativas | cotas
+- Identidade Étnica | etnia
+
+Gênero e Sexualidade | genero
+- Papéis de Gênero | papeis sociais
+- Feminismo | movimento feminista
+- Violência de Gênero | lei maria da penha
+- Diversidade Sexual | lgbtqia
+
+Sociologia Urbana | cidades
+- Segregação Espacial | periferia
+- Direito à Cidade | cidade
+- Mobilidade e Desigualdade | transporte
+- Favelas e Comunidades | comunidade
+
+Sociedade Digital | sociologia da internet
+- Redes Sociais e Sociabilidade | sociabilidade digital
+- Bolhas e Algoritmos | bolha
+- Trabalho Plataformizado | aplicativos
+- Vigilância e Dados | vigilancia
+
+Juventude | jovens
+- Juventude e Escola | escola
+- Culturas Juvenis | tribos urbanas
+- Juventude e Trabalho | primeiro emprego
+- Participação Política dos Jovens | jovens e politica

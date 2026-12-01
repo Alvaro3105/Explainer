@@ -1,0 +1,86 @@
+# Catálogo de HTML e CSS
+@ HTML e CSS | Desenvolvimento | html; css; html5; css3; front end | ordem=240 | grupo=Técnico em Informática
+
+Estrutura de HTML | html basico
+- Estrutura do Documento | doctype; head; body
+- Tags e Atributos | elementos html
+- Títulos e Parágrafos | h1; p
+- Comentários em HTML | comentario html
+
+HTML Semântico | semantica html
+- header, nav, main e footer | tags semanticas
+- section e article | secoes
+- Hierarquia de Títulos | ordem dos titulos
+- Por que Usar Semântica | seo; acessibilidade
+
+Links, Imagens e Mídia | a; img; video
+- Links | href; ancora
+- Imagens | img; alt
+- Áudio e Vídeo | audio; video
+- Caminhos Relativos e Absolutos | url
+
+Listas e Tabelas em HTML | ul; ol; table
+- Listas Ordenadas e Não Ordenadas | ul ol li
+- Tabelas | tr; td; th
+- Mesclar Células | colspan; rowspan
+- Tabelas Acessíveis | caption; scope
+
+Formulários | form; input
+- Tipos de Input | text; email; password
+- Labels | rotulo
+- Validação em HTML | required; pattern
+- Botões e Envio | submit
+
+Seletores CSS | seletor
+- Seletores de Tipo, Classe e ID | . #
+- Seletores Combinados | descendente; filho
+- Pseudo-classes | hover; focus
+- Especificidade | prioridade css
+
+Modelo de Caixa | box model
+- margin, border e padding | margem; borda; preenchimento
+- box-sizing | border-box
+- display | block; inline
+- Overflow | rolagem
+
+Cores e Tipografia | fontes css
+- Cores em CSS | hex; rgb; hsl
+- Fontes | font-family
+- Tamanhos de Texto | rem; em
+- Espaçamento de Texto | line-height
+
+Flexbox | flex
+- Contêiner Flex | display flex
+- justify-content e align-items | alinhamento flex
+- flex-wrap | quebra de linha flex
+- flex-grow e flex-shrink | crescimento flex
+
+CSS Grid | grid
+- Linhas e Colunas no Grid | grid-template
+- Unidade fr | fracao
+- Áreas do Grid | grid-area
+- gap | espacamento grid
+
+Design Responsivo | responsividade
+- Media Queries | @media
+- Mobile First | celular primeiro
+- Unidades Relativas | vw; vh; %
+- Imagens Responsivas | srcset
+
+Posicionamento | position
+- relative e absolute | posicao relativa
+- fixed e sticky | fixo
+- z-index | camadas
+- Centralizar Elementos | centralizar
+
+Animações e Transições | animation css
+- transition | transicao
+- @keyframes | quadros-chave
+- transform | rotate; scale
+- Movimento Reduzido | prefers-reduced-motion
+
+Acessibilidade na Web | a11y; wcag
+- Texto Alternativo | alt
+- Contraste de Cores | contraste
+- Navegação por Teclado | foco
+- ARIA | aria-label

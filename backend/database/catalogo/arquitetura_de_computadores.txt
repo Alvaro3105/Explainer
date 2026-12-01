@@ -1,0 +1,74 @@
+# Catálogo de Arquitetura de Computadores
+@ Arquitetura de Computadores | Infraestrutura | hardware; arquitetura; organizacao de computadores; montagem e manutencao | ordem=320 | grupo=Técnico em Informática
+
+Sistemas de Numeração | binario; hexadecimal
+- Sistema Binário | base 2
+- Sistema Hexadecimal | base 16
+- Conversão entre Bases | converter base
+- Bits e Bytes | kb mb gb
+
+Representação de Dados | codificacao
+- Números Negativos | complemento de dois
+- Ponto Flutuante | ieee 754
+- Codificação de Caracteres | ascii; unicode; utf-8
+- Representação de Imagens | pixels; rgb
+
+Lógica Digital | portas logicas
+- Portas Lógicas | and or not
+- Tabela-Verdade | tabela verdade
+- Álgebra Booleana | simplificacao
+- Circuitos Combinacionais | somador
+
+Arquitetura de von Neumann | von neumann
+- Componentes do Computador | cpu memoria es
+- Ciclo de Instrução | busca decodificacao execucao
+- Barramentos | dados enderecos controle
+- Gargalo de von Neumann | limitacao
+
+Processador | cpu
+- Unidade de Controle | uc
+- ULA | unidade logica aritmetica
+- Registradores | registrador
+- Clock e Núcleos | frequencia; nucleos
+
+Memórias | hierarquia de memoria
+- Registradores e Cache | cache
+- Memória RAM | ram
+- Memória ROM | rom; bios
+- Hierarquia de Memória | velocidade e custo
+
+Armazenamento | disco
+- HD | disco rigido
+- SSD | estado solido
+- Interfaces SATA e NVMe | nvme
+- RAID | redundancia
+
+Placa-Mãe e Componentes | hardware pc
+- Placa-Mãe | chipset
+- Fonte de Alimentação | fonte
+- Placa de Vídeo | gpu
+- Slots e Conectores | pcie; usb
+
+Montagem e Manutenção | montagem de computador
+- Montagem de Computadores | montar pc
+- Diagnóstico de Defeitos | defeitos
+- Manutenção Preventiva | limpeza
+- Cuidados com Eletricidade Estática | pulseira antiestatica
+
+Conjunto de Instruções | isa
+- CISC e RISC | arquiteturas
+- Assembly | linguagem de montagem
+- Modos de Endereçamento | enderecamento
+- Pipeline | paralelismo de instrucoes
+
+Periféricos | dispositivos
+- Dispositivos de Entrada | teclado; mouse
+- Dispositivos de Saída | monitor; impressora
+- Dispositivos de Entrada e Saída | touchscreen
+- Firmware e BIOS | uefi
+
+Desempenho | benchmark
+- Medidas de Desempenho | flops
+- Lei de Moore | transistores
+- Processamento Paralelo | multiprocessadores
+- Consumo de Energia | eficiencia energetica

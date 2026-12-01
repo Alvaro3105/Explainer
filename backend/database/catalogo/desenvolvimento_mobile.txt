@@ -1,0 +1,74 @@
+# Catálogo de Desenvolvimento Mobile
+@ Desenvolvimento Mobile | Desenvolvimento | mobile; android; ios; aplicativo; app | ordem=360 | grupo=Técnico em Informática
+
+Plataformas Mobile | android e ios
+- Android | google
+- iOS | apple
+- Lojas de Aplicativos | play store; app store
+- Diferenças entre Plataformas | android vs ios
+
+Abordagens de Desenvolvimento | nativo hibrido
+- Aplicativos Nativos | nativo
+- Aplicativos Híbridos | hibrido
+- Multiplataforma | cross platform
+- Web Apps no Celular | pwa mobile
+
+Android com Kotlin | kotlin
+- Fundamentos de Kotlin | sintaxe kotlin
+- Activities | activity
+- Layouts no Android | xml; compose
+- Intents | navegacao android
+
+Flutter | dart
+- Fundamentos de Dart | sintaxe dart
+- Widgets | widget
+- Stateful e Stateless | estado flutter
+- Navegação no Flutter | rotas flutter
+
+React Native | react native
+- Componentes do React Native | view; text
+- Estilos no React Native | stylesheet
+- Navegação no React Native | react navigation
+- Expo | expo
+
+Interface Mobile | ui mobile
+- Design Responsivo no Celular | telas diferentes
+- Material Design | material
+- Guias da Apple | human interface
+- Gestos | toque; deslizar
+
+Dados no Aplicativo | armazenamento mobile
+- Armazenamento Local | sqlite mobile
+- Consumir APIs no App | requisicoes
+- Sincronização Offline | offline first
+- Preferências do Usuário | shared preferences
+
+Recursos do Aparelho | sensores
+- Câmera | camera
+- GPS e Localização | localizacao
+- Notificações | push mobile
+- Permissões | permissao do usuario
+
+Ciclo de Vida do App | lifecycle
+- Estados do Aplicativo | segundo plano
+- Gerenciamento de Memória no Celular | memoria do app
+- Bateria | consumo de energia
+- Atualizações do App | versoes
+
+Testes e Publicação | publicar app
+- Testes em Emulador | emulador
+- Testes em Dispositivo Real | celular de teste
+- Assinatura do App | keystore
+- Publicação nas Lojas | publicar na loja
+
+Desempenho Mobile | performance mobile
+- Tempo de Abertura | inicializacao
+- Listas Eficientes | recyclerview
+- Imagens Otimizadas | compressao de imagem
+- Monitoramento de Falhas | crashlytics
+
+Acessibilidade Mobile | a11y mobile
+- Leitores de Tela no Celular | talkback; voiceover
+- Tamanho de Toque | area de toque
+- Contraste no Celular | cores acessiveis
+- Fontes Dinâmicas | tamanho de fonte

@@ -1,0 +1,39 @@
+/* Painel administrativo com a mesma linguagem visual da área do estudante.
+   Só CSS: a marcação e os scripts das páginas não mudam. */
+:root{
+  --superficie-app:var(--cor-fundo);--superficie-barra:var(--cor-barra);--superficie-cartao:var(--cor-cartao);
+  --superficie-elevada:var(--cor-campo);--texto-principal:var(--texto);--acao-primaria:var(--lime);
+  --acao-primaria-sombra:var(--lime-escuro);--destaque:var(--turquesa);--erro:#EA2B2B;
+  --raio-pequeno:10px;--raio-medio:12px;--raio-grande:16px;--raio-pilula:999px;
+}
+html{scrollbar-width:thin;scrollbar-color:var(--destaque) var(--superficie-elevada)}
+::-webkit-scrollbar{display:block;width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--superficie-elevada)}
+::-webkit-scrollbar-thumb{background:var(--destaque);border-radius:var(--raio-pilula)}
+.cabecalho{background:var(--superficie-barra);border-bottom:2px solid var(--acao-primaria)}
+.logo{background:var(--acao-primaria);color:var(--superficie-app);border-radius:50%;font-weight:900}
+.cartao{border-radius:var(--raio-grande)}
+.link-navegacao{border-radius:var(--raio-pilula);min-height:40px;display:inline-flex;align-items:center}
+.link-navegacao.ativo{background:var(--acao-primaria);color:var(--superficie-app)}
+button{box-shadow:0 5px 0 var(--acao-primaria-sombra)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--acao-primaria-sombra)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
+table{border-radius:var(--raio-medio);overflow:hidden}
+
+/* Questões reportadas */
+.filtros-denuncias{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filtro-denuncia{background:transparent;color:var(--texto);border:1px solid var(--borda);box-shadow:none}
+.filtro-denuncia.ativo{background:var(--acao-primaria);color:var(--superficie-app)}
+.lista-denuncias{display:grid;gap:16px}
+.cartao-denuncia{padding:18px;border-radius:var(--raio-grande);background:var(--superficie-elevada);border-left:4px solid var(--erro)}
+.cartao-denuncia header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.cartao-denuncia .quando,.cartao-denuncia .detalhe{color:var(--texto-suave);font-size:13px}
+.cartao-denuncia .enunciado{font-weight:700;margin:10px 0 6px}
+.cartao-denuncia .alternativas{margin:0 0 8px 20px}
+.cartao-denuncia .alternativas .certa{color:var(--acao-primaria);font-weight:700}
+.cartao-denuncia .explicacao{color:var(--texto-suave);margin-bottom:12px}
+.correcao-denuncia{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:end}
+.correcao-denuncia textarea{width:100%;padding:10px;border-radius:var(--raio-pequeno);border:1px solid var(--borda);background:var(--superficie-app);color:var(--texto);font:inherit}
+.caixa-compensar{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px}
+.acoes-denuncia{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:700px){.correcao-denuncia{grid-template-columns:1fr}}

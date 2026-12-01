@@ -1,0 +1,98 @@
+# Catálogo de Python
+@ Python | Programação | py; python3; linguagem python | ordem=220 | grupo=Técnico em Informática
+
+Sintaxe e Variáveis em Python | sintaxe python; variaveis python
+- Indentação | identacao; blocos
+- Comentários em Python | hashtag
+- Atribuição Múltipla | desempacotamento
+- print e input | entrada e saida python
+
+Tipos de Dados em Python | int float str bool
+- Números em Python | int; float; complex
+- Booleanos em Python | true false
+- None | valor nulo
+- type e isinstance | conferir tipo
+
+Operadores em Python | operadores python
+- Divisão Inteira e Resto | // %
+- Operadores de Comparação em Python | == !=
+- Operadores Lógicos em Python | and or not
+- Operadores de Pertinência | in; not in
+
+Condicionais em Python | if elif else
+- if, elif e else | condicional python
+- Operador Ternário em Python | expressao condicional
+- match case | correspondencia de padroes
+- Valores Verdadeiros e Falsos | truthy falsy
+
+Laços em Python | for while python
+- for com range | range
+- while em Python | enquanto python
+- break e continue | interromper laco
+- enumerate e zip | indice e valor
+
+Funções em Python | def; funcao python
+- def e return | definir funcao
+- Parâmetros Padrão | argumento padrao
+- *args e **kwargs | argumentos variaveis
+- Funções Lambda | lambda; funcao anonima
+
+Listas, Tuplas e Dicionários | colecoes python
+- Listas em Python | list; append
+- Tuplas | tuple; imutavel
+- Dicionários | dict; chave e valor
+- Conjuntos em Python | set
+
+Strings em Python | texto python
+- Fatiamento | slicing
+- Métodos de String | upper lower split join
+- f-strings | formatacao de texto
+- Strings Imutáveis | imutabilidade
+
+Arquivos em Python | open; ler arquivo
+- Abrir e Fechar Arquivos | open close
+- with open | gerenciador de contexto
+- Ler e Escrever Texto | read write
+- CSV e JSON em Python | arquivos csv; arquivos json
+
+Tratamento de Exceções em Python | try except
+- try, except e finally | tratar erro
+- Exceções Comuns | valueerror; typeerror; keyerror
+- raise | lancar excecao
+- Exceções Personalizadas | criar excecao
+
+Módulos e Pacotes | import
+- import e from | importar modulo
+- Criar Módulos | modulo proprio
+- pip e Ambientes Virtuais | venv; instalar pacote
+- __name__ == "__main__" | ponto de entrada
+
+Orientação a Objetos em Python | poo python; classes python
+- Classes e Objetos em Python | class
+- __init__ e self | construtor python
+- Herança em Python | super
+- Métodos Especiais | dunder; __str__
+
+Compreensões | list comprehension
+- List Comprehension | lista por compreensao
+- Dict Comprehension | dicionario por compreensao
+- Expressões Geradoras | generator expression
+- Filtros em Compreensões | if na compreensao
+
+Biblioteca Padrão | modulos nativos
+- math e random | matematica python; aleatorio
+- datetime | datas em python
+- os e pathlib | arquivos e pastas
+- collections | counter; defaultdict
+
+Flask | framework web python
+- Rotas no Flask | route
+- Templates | jinja
+- Requisições e Respostas | request; json
+- Flask com Banco de Dados | sqlalchemy
+
+Testes com pytest | testes automatizados python
+- assert | afirmacao
+- Funções de Teste | test_
+- Fixtures | fixture
+- Cobertura de Testes | coverage

@@ -1,4 +1,4 @@
-@ Artes | Linguagens, Códigos e suas Tecnologias | arte; educacao artistica
+@ Artes | Linguagens, Códigos e suas Tecnologias | arte; educacao artistica | ordem=160 | grupo=Base comum
 
 História da Arte | historia da arte
 - Arte Pré-Histórica | pinturas rupestres
@@ -53,3 +53,26 @@ Teatro | artes cenicas
 Dança | danca
 - Danças Populares Brasileiras | frevo; maracatu
 - Dança Contemporânea | danca moderna
+
+# Temas acrescentados na ampliação do catálogo
+Arte Africana e Afro-Brasileira | arte africana; cultura afro
+- Máscaras e Esculturas Africanas | escultura africana
+- Capoeira como Expressão Artística | capoeira arte
+- Artistas Negros Brasileiros | artistas afro
+
+Arte dos Povos Originários | arte dos povos indigenas
+- Grafismos Indígenas | pintura corporal
+- Cerâmica Marajoara | marajoara
+- Arte Plumária | penas
+- Cultura Material Indígena | artefatos
+
+Linguagem Audiovisual | audiovisual
+- História da Fotografia | camera escura
+- Linguagem Cinematográfica | planos e enquadramentos
+- Cinema Brasileiro | cinema novo
+
+Patrimônio Cultural | patrimonio
+- Patrimônio Material | monumentos
+- Patrimônio Imaterial | tradicoes
+- Iphan e Tombamento | tombamento
+- Museus | acervo

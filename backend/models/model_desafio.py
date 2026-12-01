@@ -21,6 +21,7 @@ class Desafio(db.Model):
     id_aluno = db.Column(db.Integer, db.ForeignKey("Aluno.id_aluno"), nullable=True)
     nivel_mapa = db.Column(db.Integer, nullable=False, default=1)
     origem_ia = db.Column(db.Boolean, nullable=False, default=False)
+    id_jornada = db.Column(db.Integer, db.ForeignKey("jornada.id_jornada"), nullable=True, index=True)
 
     def to_dict(self):
         return {
@@ -34,4 +35,5 @@ class Desafio(db.Model):
             "id_aluno": self.id_aluno,
             "nivel_mapa": self.nivel_mapa or 1,
             "origem_ia": bool(self.origem_ia),
+            "id_jornada": self.id_jornada,
         }

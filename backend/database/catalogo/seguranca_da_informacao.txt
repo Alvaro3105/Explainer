@@ -1,0 +1,74 @@
+# Catálogo de Segurança da Informação
+@ Segurança da Informação | Segurança | seguranca; ciberseguranca; cybersecurity | ordem=340 | grupo=Técnico em Informática
+
+Princípios de Segurança | cia
+- Confidencialidade | sigilo
+- Integridade | dados nao alterados
+- Disponibilidade | sistema no ar
+- Autenticidade e Não Repúdio | autenticidade
+
+Ameaças e Vulnerabilidades | riscos
+- Malware | virus; worm; trojan
+- Ransomware | sequestro de dados
+- Engenharia Social | golpe
+- Phishing | e-mail falso
+
+Criptografia | cifra
+- Criptografia Simétrica | aes; chave unica
+- Criptografia Assimétrica | rsa; chave publica
+- Hash | sha-256
+- Certificados Digitais | ssl; tls
+
+Autenticação | login seguro
+- Senhas Fortes | politica de senha
+- Autenticação em Dois Fatores | 2fa; mfa
+- Gerenciadores de Senha | cofre de senhas
+- Biometria | impressao digital
+
+Segurança em Redes | firewall
+- Firewall | filtro de pacotes
+- VPN | rede privada virtual
+- IDS e IPS | deteccao de intrusao
+- Segmentação de Rede | dmz
+
+Segurança Web | owasp
+- SQL Injection na Web | injecao
+- Cross-Site Scripting | xss
+- CSRF na Web | falsificacao de requisicao
+- OWASP Top 10 | owasp top ten
+
+Políticas de Segurança | politica
+- Política de Segurança da Informação | psi
+- Controle de Acesso | menor privilegio
+- Classificação da Informação | confidencial
+- Treinamento de Usuários | conscientizacao
+
+Backup e Continuidade | recuperacao de desastres
+- Tipos de Backup | completo; incremental; diferencial
+- Regra 3-2-1 | copias de seguranca
+- Plano de Continuidade | continuidade de negocios
+- Recuperação de Desastres | disaster recovery
+
+LGPD e Privacidade | protecao de dados
+- Princípios da LGPD | lei geral de protecao de dados
+- Dados Pessoais e Sensíveis | dado sensivel
+- Consentimento | base legal
+- Direitos do Titular | titular dos dados
+
+Resposta a Incidentes | incidente
+- Detecção de Incidentes | alerta
+- Contenção | conter ataque
+- Análise Forense | pericia
+- Lições Aprendidas | pos incidente
+
+Segurança no Dia a Dia | seguranca pessoal
+- Atualizações de Segurança | patches
+- Redes Wi-Fi Públicas | wifi publico
+- Privacidade nas Redes Sociais | exposicao
+- Golpes Digitais | fraude
+
+Pentest e Ética | hacker etico
+- Teste de Invasão | pentest
+- Hacker Ético | white hat
+- Varredura de Vulnerabilidades | scanner
+- Lei de Crimes Cibernéticos | lei carolina dieckmann

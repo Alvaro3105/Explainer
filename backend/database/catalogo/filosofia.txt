@@ -1,4 +1,4 @@
-@ Filosofia | Ciências Humanas e suas Tecnologias | filosofia
+@ Filosofia | Ciências Humanas e suas Tecnologias | filosofia | ordem=130 | grupo=Base comum
 
 Introdução à Filosofia | o que e filosofia
 - Mito e Filosofia | do mito ao logos
@@ -59,3 +59,28 @@ Estética | filosofia da arte; belo
 
 Filosofia para o ENEM | filosofia enem
 - Questões de Filosofia do ENEM | questoes enem filosofia
+
+# Temas acrescentados na ampliação do catálogo
+Filosofia da Ciência | epistemologia da ciencia
+- Método Científico na Filosofia | metodo
+- Indução e Dedução | inducao
+- Popper e a Falseabilidade | falseabilidade
+- Kuhn e os Paradigmas | paradigma
+
+Filosofia Existencialista | existencialistas
+- Sartre e a Liberdade | sartre
+- Simone de Beauvoir | beauvoir
+- Kierkegaard | angustia
+- Camus e o Absurdo | absurdo
+
+Filosofia da Mente | mente e corpo
+- Problema Mente-Corpo | dualismo
+- Consciência | consciencia
+- Inteligência Artificial e Mente | maquinas pensam
+- Identidade Pessoal | eu
+
+Filosofia Brasileira e Latino-Americana | pensamento latino americano
+- Paulo Freire | pedagogia do oprimido
+- Filosofia da Libertação | libertacao
+- Pensamento Decolonial | decolonialidade
+- Lélia Gonzalez | amefricanidade

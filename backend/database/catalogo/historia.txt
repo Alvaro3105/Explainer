@@ -1,4 +1,4 @@
-@ História | Ciências Humanas e suas Tecnologias | historia; hist
+@ História | Ciências Humanas e suas Tecnologias | historia; hist | ordem=60 | grupo=Base comum
 
 Introdução aos Estudos Históricos | o que e historia
 - Fontes Históricas | documentos historicos
@@ -168,3 +168,73 @@ História para o ENEM | historia enem
 - Questões de História do ENEM | questoes enem historia
 - História do Brasil no ENEM | brasil enem
 - Cidadania e Direitos no ENEM | direitos enem
+
+# Temas acrescentados na ampliação do catálogo
+Mesopotâmia e Egito | antiguidade oriental
+- Código de Hamurabi | hamurabi
+- Escrita na Antiguidade | cuneiforme; hieroglifos
+- Fenícios e Hebreus | fenicios
+- Império Persa | persas
+
+Povos Pré-Colombianos | america antes de colombo
+- Maias | maias
+- Astecas | astecas
+- Incas | incas
+- Povos do Brasil Antes de 1500 | tupis
+
+Islã e Mundo Árabe | mundo islamico
+- Origem do Islã | maome
+- Expansão Árabe | califado
+- Cultura Islâmica Medieval | ciencia arabe
+
+Expansão Imperialista do Século XIX | imperialismo
+- Partilha da África | conferencia de berlim
+- Imperialismo na Ásia | guerra do opio
+- Justificativas do Imperialismo | darwinismo social
+- Resistências ao Imperialismo | resistencia
+
+Revoluções Socialistas | russia
+- Rússia Czarista | czar
+- Revoluções de 1917 | bolcheviques
+- Stalinismo | stalin
+- União Soviética | urss
+
+Crise de 1929 e Entreguerras | entreguerras
+- Quebra da Bolsa de 1929 | crise de 29
+- New Deal | roosevelt
+- Fascismo Italiano | mussolini
+- Nazismo | hitler
+
+Holocausto e Genocídios | holocausto
+- Genocídio Armênio | armenia
+- Genocídio em Ruanda | ruanda
+- Memória e Direitos Humanos | memoria
+
+Revoltas no Brasil Colonial e Imperial | revoltas
+- Inconfidência Mineira | tiradentes
+- Conjuração Baiana | revolta dos alfaiates
+- Revolução Farroupilha | farroupilha
+- Cabanagem e Balaiada | revoltas regenciais
+
+Abolição e Pós-Abolição | abolicao
+- Leis Abolicionistas | lei aurea
+- Movimento Abolicionista | abolicionistas
+- Imigração Europeia | imigrantes
+- Pós-Abolição | populacao negra no pos abolicao
+
+Movimentos Sociais na História do Brasil | lutas sociais
+- Canudos | antonio conselheiro
+- Revolta da Vacina | vacina obrigatoria
+- Revolta da Chibata | joao candido
+
+Brasil Contemporâneo | brasil atual
+- Nova República | constituicao de 1988
+- Plano Real | estabilizacao
+- Brasil no Século XXI | seculo 21
+- Impeachments | impeachment
+
+História da Ciência e da Tecnologia | tecnologia na historia
+- Revolução Científica | galileu
+- Revoluções Industriais | segunda revolucao industrial
+- Era Digital | internet
+- Corrida Espacial | apollo

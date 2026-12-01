@@ -1,4 +1,4 @@
-@ Literatura | Linguagens, Códigos e suas Tecnologias | lit; literatura brasileira
+@ Literatura | Linguagens, Códigos e suas Tecnologias | lit; literatura brasileira | ordem=80 | grupo=Base comum
 
 Teoria Literária | conceitos de literatura
 - Gêneros Literários | lirico; epico; dramatico
@@ -75,3 +75,34 @@ Interpretação Literária | analise literaria; leitura de poemas
 
 Literatura para o ENEM | literatura enem
 - Questões de Literatura do ENEM | questoes enem literatura
+
+# Temas acrescentados na ampliação do catálogo
+Gêneros e Formas Literárias | genero lirico; epico; dramatico
+- Gênero Lírico | poesia lirica
+- Gênero Épico | epopeia
+- Gênero Dramático | teatro literario
+- Gêneros Narrativos Modernos | conto; romance; cronica
+
+Trovadorismo e Humanismo | literatura medieval
+- Cantigas de Amor e de Amigo | cantigas
+- Cantigas de Escárnio e Maldizer | satira
+- Gil Vicente | auto da barca
+- Humanismo Português | fernao lopes
+
+Quinhentismo e Classicismo | literatura de informacao
+- Carta de Caminha | caminha
+- Literatura Jesuítica | anchieta
+- Camões | os lusiadas
+- Soneto Clássico | soneto
+
+Vozes da Literatura Brasileira Atual | literatura atual
+- Literatura Marginal | periferica
+- Literatura Indígena Contemporânea | autores indigenas
+- Literatura Afro-Brasileira | conceicao evaristo
+- Crônica Contemporânea | cronistas
+
+Literatura Africana de Língua Portuguesa | literatura africana
+- Literatura Angolana | angola
+- Literatura Moçambicana | mia couto
+- Literatura Cabo-Verdiana | cabo verde
+- Temas da Literatura Africana | colonialismo na literatura

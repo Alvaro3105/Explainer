@@ -282,7 +282,8 @@
       const pontos = jogo.pontos.toLocaleString('pt-BR');
       mostrarAviso(
         novoRecorde ? 'Novo recorde!' : 'Fim de jogo',
-        `Você fez ${pontos} ${jogo.pontos === 1 ? 'ponto' : 'pontos'} e chegou ao nível ${jogo.nivel}.`,
+        `Você fez ${pontos} ${jogo.pontos === 1 ? 'ponto' : 'pontos'} e chegou ao nível ${jogo.nivel}.`
+          + (novoRecorde ? '' : ` Seu recorde é ${recorde.toLocaleString('pt-BR')}.`),
         'Jogar de novo',
       );
     }
@@ -675,7 +676,7 @@
       };
     }
 
-    return { abrir, fechar, estado };
+    return { abrir, fechar, estado, pausar };
   }
 
   let instancia = null;
@@ -685,6 +686,7 @@
       instancia.abrir();
     },
     fechar() { instancia?.fechar(); },
+    pausar() { instancia?.pausar(); },
     estado() { return instancia ? instancia.estado() : { aberto: false }; },
   };
 })();

@@ -1,0 +1,80 @@
+# Catálogo de C#
+@ C# | Programação | csharp; c sharp; dotnet; .net | ordem=270 | grupo=Técnico em Informática
+
+Sintaxe e Tipos em C# | tipos csharp
+- Estrutura de um Programa em C# | main; top level statements
+- Tipos de Valor e de Referência | struct; class
+- var e Tipagem Implícita | var
+- Console.WriteLine e ReadLine | entrada e saida csharp
+
+Controle de Fluxo em C# | if switch csharp
+- if e else em C# | condicional csharp
+- switch e Expressões switch | pattern matching
+- for, foreach e while em C# | lacos csharp
+- Operadores em C# | operadores csharp
+
+Métodos em C# | metodos csharp
+- Declarar Métodos | assinatura csharp
+- Parâmetros ref e out | passagem por referencia
+- Parâmetros Opcionais e Nomeados | parametros opcionais
+- Sobrecarga em C# | overload csharp
+
+Classes e Objetos em C# | poo csharp
+- Propriedades | get set
+- Construtores em C# | construtor
+- Modificadores de Acesso em C# | public private internal
+- Classes Estáticas | static class
+
+Herança e Polimorfismo em C# | heranca csharp
+- Herança em C# | classe base
+- virtual e override | sobrescrita csharp
+- Classes Abstratas em C# | abstract csharp
+- Classes Seladas | sealed
+
+Interfaces em C# | interface csharp
+- Declarar Interfaces em C# | interface
+- Implementação Explícita | implementacao de interface
+- Interfaces da Biblioteca | idisposable; icomparable
+- Injeção de Dependência | di
+
+Coleções e Generics | generics
+- List<T> | lista generica
+- Dictionary<TKey, TValue> | dicionario csharp
+- Métodos Genéricos | <T>
+- Restrições de Genéricos | where t
+
+LINQ | linq
+- Where e Select | filtrar e projetar
+- OrderBy e GroupBy | ordenar agrupar linq
+- First, Any e Count | consultas linq
+- Sintaxe de Consulta | query syntax
+
+Exceções em C# | try catch csharp
+- try, catch e finally em C# | excecoes csharp
+- throw | lancar excecao csharp
+- using e IDisposable | liberar recursos
+- Exceções Personalizadas em C# | custom exception csharp
+
+async e await | assincrono csharp
+- Task | tarefa
+- async e await em C# | assincronismo
+- Programação Paralela | parallel
+- Cancelamento | cancellationtoken
+
+.NET e Projetos | dotnet cli
+- dotnet CLI | dotnet new; dotnet run
+- Estrutura de uma Solução | sln; csproj
+- NuGet | pacotes nuget
+- Configuração de Projetos | appsettings
+
+ASP.NET Core | aspnet
+- Controllers e Rotas | api rest csharp
+- Minimal APIs | minimal api
+- Middleware | pipeline
+- Razor Pages | razor
+
+Entity Framework | ef core; orm
+- DbContext | contexto do banco
+- Migrations | migracoes
+- Consultas com LINQ no EF | consultas ef
+- Relacionamentos no EF | navegacao

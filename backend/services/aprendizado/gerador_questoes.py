@@ -190,13 +190,24 @@ SISTEMA_IA = "Você é um elaborador rigoroso de questões educacionais. Prioriz
 MODELOS_GEMINI = ("gemini-flash-latest", "gemini-3.1-flash-lite", "gemini-3-flash-preview")
 
 
-def _montar_prompt(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None):
+# Grupo do catálogo que muda o público do pedido à IA (curso técnico, com trechos de código).
+GRUPO_TECNICO = "Técnico em Informática"
+PUBLICO_ENSINO_MEDIO = "Público: estudantes do Ensino Médio que se preparam para o ENEM. Use linguagem clara e adequada a essa idade."
+PUBLICO_TECNICO = (
+    "Público: estudantes do curso técnico em Informática integrado ao Ensino Médio. Use linguagem clara e adequada a essa idade.\n"
+    "Sempre que o tema permitir, use trechos de código curtos (até 12 linhas), em texto puro e entre crases triplas "
+    "(```), com a linguagem indicada no enunciado. Peça para prever a saída, achar o erro ou escolher o comando certo. "
+    "As alternativas não podem depender de versões raras da linguagem; use o comportamento padrão e atual."
+)
+
+
+def _montar_prompt(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None, publico=None):
     nivel = rotulo_dificuldade(dificuldade)
     foco = (f"Tema: {tema}. Subtema: {subtema}. Todas as questões devem tratar especificamente do subtema \"{subtema}\"."
             if subtema else f"Tema específico: {tema}.")
     prompt = f"""Crie exatamente {quantidade} questões de múltipla escolha em português brasileiro.
 Matéria: {materia}. {foco} Dificuldade: {nivel}.
-Público: estudantes do Ensino Médio que se preparam para o ENEM. Use linguagem clara e adequada a essa idade.
+{PUBLICO_TECNICO if publico == "tecnico" else PUBLICO_ENSINO_MEDIO}
 Não misture conteúdos de outras matérias: todas as questões precisam ser de {materia}.
 As questões devem ser educacionalmente corretas, distintas, relevantes ao tema e apropriadas a estudantes.
 Cada questão deve ter quatro alternativas plausíveis A, B, C e D, apenas uma correta, e explicação curta.
@@ -279,7 +290,7 @@ def _tentar(provedor, requisicoes, extrair, quantidade, prazo=None, insistir_na_
     raise ErroDaIA(motivo, detalhe, espera=espera)
 
 
-def _gerar_com_gemini(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None, prazo=None):
+def _gerar_com_gemini(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None, prazo=None, publico=None):
     chave = os.getenv("GEMINI_API_KEY", "").strip()
     if not chave:
         return None
@@ -288,7 +299,7 @@ def _gerar_com_gemini(materia, tema, dificuldade, quantidade, excluir_enunciados
     payload = json.dumps({
         "systemInstruction": {"parts": [{"text": SISTEMA_IA}]},
         "contents": [{"role": "user", "parts": [{"text": _montar_prompt(
-            materia, tema, dificuldade, quantidade + questoes_de_reserva(quantidade), excluir_enunciados, subtema)}]}],
+            materia, tema, dificuldade, quantidade + questoes_de_reserva(quantidade), excluir_enunciados, subtema, publico)}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9},
     }).encode("utf-8")
     requisicoes = [urllib.request.Request(
@@ -302,7 +313,7 @@ def _gerar_com_gemini(materia, tema, dificuldade, quantidade, excluir_enunciados
                    prazo=prazo, insistir_na_cota=True)
 
 
-def _gerar_com_openai(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None, prazo=None):
+def _gerar_com_openai(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None, prazo=None, publico=None):
     chave = os.getenv("OPENAI_API_KEY", "").strip()
     if not chave:
         return None
@@ -311,7 +322,7 @@ def _gerar_com_openai(materia, tema, dificuldade, quantidade, excluir_enunciados
         "messages": [
             {"role": "system", "content": SISTEMA_IA},
             {"role": "user", "content": _montar_prompt(
-                materia, tema, dificuldade, quantidade + questoes_de_reserva(quantidade), excluir_enunciados, subtema)},
+                materia, tema, dificuldade, quantidade + questoes_de_reserva(quantidade), excluir_enunciados, subtema, publico)},
         ],
         "response_format": {"type": "json_object"},
         "temperature": 0.9,
@@ -500,13 +511,14 @@ def _erro_para_o_aluno(motivos, espera):
     return ErroDeGeracao(MENSAGEM_INDISPONIVEL, 502)
 
 
-def gerar_questoes(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None):
+def gerar_questoes(materia, tema, dificuldade, quantidade, excluir_enunciados=None, subtema=None, publico=None):
     """Questões do tema (e do subtema, se houver): Gemini, depois OpenAI, depois o banco local."""
     prazo = time.monotonic() + PRAZO_TOTAL_IA
     motivos, espera = [], None
     for gerador in (_gerar_com_gemini, _gerar_com_openai):
         try:
-            geradas = gerador(materia, tema, dificuldade, quantidade, excluir_enunciados, subtema=subtema, prazo=prazo)
+            extra = {"publico": publico} if publico else {}
+            geradas = gerador(materia, tema, dificuldade, quantidade, excluir_enunciados, subtema=subtema, prazo=prazo, **extra)
             if geradas:
                 return geradas, "ia"
         except RuntimeError as erro:

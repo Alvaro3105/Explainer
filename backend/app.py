@@ -51,22 +51,25 @@ from controllers.ranking_controller import ranking_controller
 from controllers.desafio_questao_controller import desafio_questao_controller
 from controllers.aluno_desafio_controller import aluno_desafio_controller
 from controllers.aprendizado_controller import aprendizado_controller
+from controllers.admin_controller import admin_controller
 from models.model_aprendizado import RespostaDesafio
 from models.model_geracao import GeracaoDesafio
 from models.model_materia import Materia
+from models import model_evolucao
 from services.aprendizado.catalogo_service import CatalogoService
 from services.aprendizado.conta_service import ContaService
+from services.aprendizado.manutencao import aplicar_preenchimentos
 
-MODELOS_REGISTRADOS = (RespostaDesafio, Materia, GeracaoDesafio)
+MODELOS_REGISTRADOS = (RespostaDesafio, Materia, GeracaoDesafio, model_evolucao.Jornada)
 
-ROTAS_LEGADAS = ("/alunos", "/questoes", "/desafio", "/desafios", "/temas", "/ranking")
+ROTAS_LEGADAS = ("/alunos", "/questoes", "/desafio", "/desafios", "/temas", "/ranking", "/api/admin")
 
 # Páginas do painel administrativo. Nenhuma tela do estudante leva até elas: o administrador
 # entra pelo endereço direto (/painel), já logado com a própria conta.
 ROTA_DO_PAINEL = "/painel"
 PAGINAS_DO_PAINEL = frozenset((
     "/index.html", "/listar.html", "/ler.html", "/atualizar.html", "/deletar.html",
-    "/questoes.html", "/temas.html", "/desafios.html", "/ranking.html",
+    "/questoes.html", "/temas.html", "/desafios.html", "/ranking.html", "/denuncias.html",
 ))
 
 
@@ -265,6 +268,7 @@ def create_app():
     app.register_blueprint(desafio_questao_controller)
     app.register_blueprint(aluno_desafio_controller)
     app.register_blueprint(aprendizado_controller)
+    app.register_blueprint(admin_controller)
 
     @app.get("/api/saude")
     def saude():
@@ -296,9 +300,11 @@ def create_app():
         if d.db.engine.dialect.name == "sqlite":
             _migrar_schema_sqlite()
         _migrar_catalogo()
+        _migrar_colunas_novas()
         # O catálogo de matérias, temas e subtemas fica em backend/database/catalogo/.
         CatalogoService().importar()
         _criar_indices()
+        aplicar_preenchimentos()
 
     return app
 
@@ -352,6 +358,24 @@ def _migrar_catalogo():
                 conexao.exec_driver_sql(f"ALTER TABLE {aspas('Tema')} ADD COLUMN {aspas(coluna)} {tipo}")
 
 
+# Colunas novas em tabelas antigas, para SQLite, PostgreSQL e MySQL. Só acrescenta, sempre anulável.
+COLUNAS_NOVAS = {
+    "desafio": {"id_jornada": "INTEGER"},
+    "Materia": {"ordem": "INTEGER DEFAULT 1000", "grupo": "VARCHAR(60)"},
+}
+
+
+def _migrar_colunas_novas():
+    aspas = d.db.engine.dialect.identifier_preparer.quote
+    inspetor = inspect(d.db.engine)
+    for tabela, colunas in COLUNAS_NOVAS.items():
+        existentes = {linha["name"] for linha in inspetor.get_columns(tabela)}
+        with d.db.engine.begin() as conexao:
+            for coluna, tipo in colunas.items():
+                if coluna not in existentes:
+                    conexao.exec_driver_sql(f"ALTER TABLE {aspas(tabela)} ADD COLUMN {aspas(coluna)} {tipo}")
+
+
 # Índices criados em bancos que já existiam (nos bancos novos o create_all já cria).
 # Cada um atende a uma consulta real: busca do catálogo, desafios do aluno, fases da jornada,
 # questões de um desafio e limpeza de questões sem uso.
@@ -366,6 +390,14 @@ INDICES = (
     ("desafio_questao", "ix_desafio_questao_id_questao", "INDEX", "id_questao"),
     ("aluno_desafio", "ix_aluno_desafio_id_desafio", "INDEX", "id_desafio"),
     ("resposta_desafio", "ix_resposta_desafio_id_questao", "INDEX", "id_questao"),
+    ("resposta_desafio", "ix_resposta_desafio_aluno_data", "INDEX", "id_aluno, data_resposta"),
+    ("desafio", "ix_desafio_id_jornada", "INDEX", "id_jornada"),
+    ("Materia", "ix_Materia_ordem", "INDEX", "ordem"),
+    ("registro_pontos", "ix_registro_pontos_aluno_dia", "INDEX", "id_aluno, dia"),
+    ("registro_pontos", "ix_registro_pontos_dia", "INDEX", "dia"),
+    ("revisao_item", "ix_revisao_item_aluno_proxima", "INDEX", "id_aluno, proxima_em"),
+    ("jornada", "ix_jornada_aluno_tema", "INDEX", "id_aluno, id_tema"),
+    ("denuncia_questao", "ix_denuncia_questao_status", "INDEX", "status"),
 )
 
 

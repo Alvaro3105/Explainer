@@ -43,9 +43,10 @@ class MateriaRepository:
                 (Materia.termos_busca.like(f"%|{frase}%"), 3),
                 else_=4,
             )
-            consulta = consulta.order_by(relevancia, Materia.nome_busca)
+            # Na busca, a relevância manda; a ordem do catálogo só desempata.
+            consulta = consulta.order_by(relevancia, func.coalesce(Materia.ordem, 1000), Materia.nome_busca)
         else:
-            consulta = consulta.order_by(Materia.nome_busca)
+            consulta = consulta.order_by(func.coalesce(Materia.ordem, 1000), Materia.nome_busca)
         return consulta.offset(deslocamento).limit(limite).all()
 
     @staticmethod

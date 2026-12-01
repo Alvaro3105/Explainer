@@ -1,4 +1,4 @@
-@ Física | Ciências da Natureza e suas Tecnologias | fisica
+@ Física | Ciências da Natureza e suas Tecnologias | fisica | ordem=30 | grupo=Base comum
 
 Grandezas Físicas | unidades; sistema internacional
 - Sistema Internacional de Unidades | si; unidades de medida
@@ -143,3 +143,51 @@ Física para o ENEM | fisica enem
 - Questões de Física do ENEM | questoes enem fisica
 - Eletricidade no ENEM | contas de luz enem
 - Energia no ENEM | energia enem
+
+# Temas acrescentados na ampliação do catálogo
+Grandezas Vetoriais | grandezas vetoriais
+- Soma de Vetores | resultante
+- Decomposição de Vetores | componentes
+- Vetores e Movimento | velocidade vetorial
+- Produto Escalar na Física | trabalho vetorial
+
+Movimento Circular Uniforme | mcu
+- Período e Frequência | rpm
+- Velocidade Angular | omega
+- Aceleração Centrípeta | centripeta
+- Transmissão de Movimento | engrenagens; polias
+
+Lançamentos | balistica
+- Lançamento Horizontal | horizontal
+- Alcance Máximo | alcance
+- Tempo de Voo | tempo de subida
+- Altura Máxima | altura do lancamento
+
+Choques Mecânicos | choques
+- Colisões Elásticas | elastica
+- Colisões Inelásticas | inelastica
+- Coeficiente de Restituição | restituicao
+- Conservação na Colisão | conservacao
+
+Dilatação dos Materiais | dilatacao
+- Dilatação Linear | linear
+- Dilatação Superficial e Volumétrica | volumetrica
+- Dilatação dos Líquidos | dilatacao aparente
+- Dilatação no Cotidiano | juntas de dilatacao
+
+Óptica da Visão e Instrumentos | optica aplicada
+- Olho Humano e Defeitos da Visão | miopia; hipermetropia
+- Espelhos Esféricos | espelho concavo
+- Microscópio e Telescópio | instrumentos
+
+Eletromagnetismo Aplicado | inducao
+- Lei de Faraday | faraday
+- Lei de Lenz | lenz
+- Geradores e Transformadores | transformador
+- Usinas e Distribuição de Energia | geracao de energia
+
+Física e Tecnologia | aplicacoes da fisica
+- Física dos Celulares | ondas de radio
+- GPS e Relatividade | gps
+- Física Médica | raio x; ressonancia
+- Semicondutores | transistores

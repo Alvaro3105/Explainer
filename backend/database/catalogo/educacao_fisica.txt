@@ -1,4 +1,4 @@
-@ Educação Física | Linguagens, Códigos e suas Tecnologias | ed fisica; educacao fisica; esportes
+@ Educação Física | Linguagens, Códigos e suas Tecnologias | ed fisica; educacao fisica; esportes | ordem=170 | grupo=Base comum
 
 Esportes | modalidades esportivas
 - Esportes Coletivos | futebol; volei; basquete; handebol
@@ -36,3 +36,28 @@ Qualidade de Vida | qualidade de vida
 - Lazer e Tempo Livre | lazer
 
 Educação Física para o ENEM | educacao fisica enem
+
+# Temas acrescentados na ampliação do catálogo
+Jogos Populares e Cooperativos | brincadeiras populares
+- Jogos Cooperativos | cooperacao
+- Jogos Populares Brasileiros | queimada; pique
+- Jogos de Tabuleiro e Mente | xadrez
+- Jogos Eletrônicos e Corpo | exergames
+
+Artes Marciais e Lutas | artes marciais
+- Judô | judo
+- Capoeira nas Lutas | capoeira
+- Lutas Indígenas | huka huka
+- Respeito e Regras nas Lutas | etica nas lutas
+
+Modalidades de Ginástica | ginastica
+- Ginástica Artística | aparelhos
+- Ginástica Rítmica | fita e arco
+- Ginástica de Condicionamento | academia
+- Ginástica Laboral | pausa no trabalho
+
+Corpo e Mídia | padroes corporais
+- Padrões de Beleza na Mídia | estetica
+- Esporte Espetáculo | espetaculo esportivo
+- Imagem Corporal | autoimagem
+- Doping | dopagem

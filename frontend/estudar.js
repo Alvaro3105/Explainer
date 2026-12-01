@@ -27,9 +27,12 @@ const estado = {
   fluxo: 'livre',         // etapa da questão aberta (ver "Fluxo de cada questão")
   controleFluxo: null,    // AbortController da questão aberta
   geometriaMapa: null,    // pontos e curvas da trilha desenhada
+  extrasConta: null,      // campos novos de /me: sequência efetiva, dias da semana, patente, meta
 };
 
 const elemento = (id) => document.getElementById(id);
+const appComum = window.ExplAIner || {};
+const emitir = (nome, detalhe) => { if (appComum.emitir) appComum.emitir(nome, detalhe); };
 
 async function api(caminho, opcoes = {}) {
   const configuracao = {
@@ -37,6 +40,7 @@ async function api(caminho, opcoes = {}) {
     credentials: 'same-origin',
     headers: { ...(opcoes.body ? { 'Content-Type': 'application/json' } : {}), ...(opcoes.headers || {}) },
     ...(opcoes.body ? { body: JSON.stringify(opcoes.body) } : {}),
+    ...(opcoes.sinal ? { signal: opcoes.sinal } : {}),
   };
 
   const resposta = await fetch(`${URL_DA_API}${caminho}`, configuracao);
@@ -46,6 +50,9 @@ async function api(caminho, opcoes = {}) {
     const erro = new Error(dados.erro || `Não foi possível concluir a solicitação (${resposta.status}).`);
     erro.status = resposta.status;
     erro.dados = dados;
+    // Limite de uso (429/503): quanto tempo esperar, pelo cabeçalho Retry-After ou pelo corpo.
+    const espera = Number(resposta.headers.get('Retry-After')) || Number(dados.aguarde_segundos) || 0;
+    if (espera > 0 && (resposta.status === 429 || resposta.status === 503)) erro.esperaAte = Date.now() + espera * 1000;
     // A sessão acabou no meio do uso (expirou ou a conta saiu em outra aba): volta para o login.
     if (resposta.status === 401 && estado.aluno && !caminho.startsWith('/api/auth/')) {
       estado.aluno = null;
@@ -67,7 +74,9 @@ function mostrarAviso(mensagem, tipo = 'sucesso', destino = 'mensagem-acesso') {
   alvo.hidden = false;
 }
 
-function mostrarAvisoRapido(mensagem) {
+function mostrarAvisoRapido(mensagem, opcoes = {}) {
+  // Todos os avisos passam pela mesma fila (um por vez, erros na frente).
+  if (appComum.avisos) { appComum.avisos.mostrar(mensagem, opcoes); return; }
   const aviso = elemento('aviso-rapido');
   aviso.textContent = mensagem;
   aviso.hidden = false;
@@ -217,6 +226,7 @@ function tocarNota(contexto, frequencia, inicio, duracao, { tipo = 'triangle', v
 }
 
 function falarUhul() {
+  if (appComum.preferencias && !appComum.preferencias.ler('voz_comemoracao')) return;
   try {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
@@ -229,7 +239,18 @@ function falarUhul() {
 }
 
 // tipos de som: 'ok' (fase concluída), 'uhul' (5 seguidos) e 'festa' (jornada concluída)
+// Os sons agora moram em sons.js (volume e preferências lá); aqui fica só a tradução dos nomes antigos.
+const SONS_ANTIGOS = { ok: 'fanfarra_curta', uhul: 'fanfarra_completa', festa: 'vitoria_jornada' };
 function tocarSom(tipo) {
+  if (appComum.sons) {
+    appComum.sons.tocar(SONS_ANTIGOS[tipo] || tipo);
+    if (tipo === 'uhul' || tipo === 'festa') falarUhul();
+    return;
+  }
+  if (appComum.preferencias && !appComum.preferencias.ler('sons')) {
+    if (tipo !== 'ok') falarUhul();
+    return;
+  }
   const contexto = obterAudio();
   if (contexto) {
     if (tipo === 'ok') {
@@ -342,6 +363,7 @@ elemento('formulario-cadastro').addEventListener('submit', async (evento) => {
 async function iniciarPlataforma(dados) {
   estado.aluno = dados.aluno;
   estado.progresso = dados.progresso || null;
+  estado.extrasConta = 'sequencia_efetiva' in dados ? dados : null;
   elemento('tela-acesso').hidden = true;
   elemento('estrutura-app').hidden = false;
   historicoVisoes.length = 0;
@@ -352,6 +374,7 @@ async function iniciarPlataforma(dados) {
     const perfil = await api('/api/learning/me');
     estado.aluno = perfil.aluno;
     estado.progresso = perfil.progresso;
+    if ('sequencia_efetiva' in perfil) estado.extrasConta = perfil;
     if (estado.aluno.precisa_aceitar_termos && !(await pedirAceiteDosTermos())) {
       await encerrarSessao(false);
       mostrarAviso('Sem o aceite dos termos não é possível usar o ExplAIner. Você pode aceitá-los no próximo login.', 'erro');
@@ -361,6 +384,7 @@ async function iniciarPlataforma(dados) {
     await atualizarPainel();
     await atualizarBotoesDesafio();
     iniciarContagemDeTempo();
+    emitir('plataforma', { aluno: estado.aluno, conquistasNovas: dados.conquistas_novas || [] });
   } catch (erro) {
     if (erro.status === 401) mostrarTelaAutenticacao();
     else mostrarAvisoRapido(erro.message);
@@ -423,6 +447,8 @@ function mostrarTelaAutenticacao() {
   elemento('janela-quiz').hidden = true;
   elemento('tela-mapa-desafio').hidden = true;
   document.body.classList.remove('mapa-aberto');
+  estado.extrasConta = null;
+  emitir('sessao-encerrada');
 }
 
 async function restaurarSessao() {
@@ -435,6 +461,14 @@ async function restaurarSessao() {
   }
 }
 
+// Sequência mostrada na tela: a efetiva do servidor (zera depois de um dia sem estudar).
+// Navegador falando com servidor antigo: usa o campo de sempre.
+function sequenciaExibida() {
+  const extras = estado.extrasConta;
+  if (extras && typeof extras.sequencia_efetiva === 'number') return extras.sequencia_efetiva;
+  return Number(estado.aluno?.sequencia_atual || estado.aluno?.foguinho || 0);
+}
+
 function atualizarIdentidade() {
   if (!estado.aluno) return;
   const nick = estado.aluno.nick || estado.aluno.nome || 'Estudante';
@@ -443,30 +477,73 @@ function atualizarIdentidade() {
   elemento('email-lateral').textContent = estado.aluno.email || 'Minha conta';
   elemento('avatar-lateral').textContent = inicial;
   elemento('avatar-topo').textContent = inicial;
-  elemento('pontos-topo').textContent = formatarNumero(estado.aluno.pontos || 0);
-  elemento('indicador-pontos').textContent = formatarNumero(estado.aluno.pontos || 0);
-  elemento('sequencia-topo').textContent = estado.aluno.sequencia_atual || estado.aluno.foguinho || 0;
-  elemento('indicador-sequencia').textContent = estado.aluno.sequencia_atual || estado.aluno.foguinho || 0;
-  elemento('sequencia-lateral').textContent = `${estado.aluno.sequencia_atual || estado.aluno.foguinho || 0} ${(estado.aluno.sequencia_atual || estado.aluno.foguinho || 0) === 1 ? 'dia' : 'dias'}`;
+  if (appComum.contarAte) {
+    appComum.contarAte(elemento('pontos-topo'), estado.aluno.pontos || 0);
+    appComum.contarAte(elemento('indicador-pontos'), estado.aluno.pontos || 0);
+  } else {
+    elemento('pontos-topo').textContent = formatarNumero(estado.aluno.pontos || 0);
+    elemento('indicador-pontos').textContent = formatarNumero(estado.aluno.pontos || 0);
+  }
+  const sequencia = sequenciaExibida();
+  elemento('sequencia-topo').textContent = sequencia;
+  elemento('indicador-sequencia').textContent = sequencia;
+  elemento('sequencia-lateral').textContent = `${sequencia} ${sequencia === 1 ? 'dia' : 'dias'}`;
   elemento('indicador-minutos').textContent = formatarNumero(estado.aluno.minutos_ativos || 0);
   atualizarSequenciaSemanal();
   elemento('nick-perfil').value = nick;
   atualizarSituacaoDosTermos();
 }
 
+// Dia de hoje em Brasília (UTC−3), no formato AAAA-MM-DD.
+function hojeEmBrasilia() {
+  return new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
 function atualizarSequenciaSemanal() {
-  const sequencia = Number(estado.aluno?.sequencia_atual || estado.aluno?.foguinho || 0);
+  const sequencia = sequenciaExibida();
   const bolinhas = elemento('dias-semana');
+  const extras = estado.extrasConta;
+  const diasReais = extras && Array.isArray(extras.dias_ativos_semana) ? new Set(extras.dias_ativos_semana) : null;
+  const hoje = hojeEmBrasilia();
+  const estudouHoje = Boolean(extras?.estudou_hoje || diasReais?.has(hoje));
   if (bolinhas) {
-    Array.from(bolinhas.children).forEach((bolinha, indice) => {
-      bolinha.classList.toggle('ativo', indice >= 7 - Math.min(sequencia, 7));
-    });
+    if (diasReais) {
+      // Segunda a domingo da semana atual: acende os dias em que houve estudo de verdade.
+      const base = new Date(`${hoje}T12:00:00Z`);
+      const segunda = new Date(base.getTime() - ((base.getUTCDay() + 6) % 7) * 86400000);
+      Array.from(bolinhas.children).forEach((bolinha, indice) => {
+        const dia = new Date(segunda.getTime() + indice * 86400000).toISOString().slice(0, 10);
+        const ativo = diasReais.has(dia);
+        const acendeuAgora = ativo && dia === hoje && !bolinha.classList.contains('ativo') && bolinha.dataset.dia === dia;
+        bolinha.dataset.dia = dia;
+        bolinha.classList.toggle('ativo', ativo);
+        bolinha.classList.toggle('hoje', dia === hoje);
+        bolinha.setAttribute('aria-label', `${['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'][indice]}: ${ativo ? 'estudou' : 'sem estudo'}`);
+        if (acendeuAgora) {
+          bolinha.classList.remove('acendeu');
+          void bolinha.offsetWidth;
+          bolinha.classList.add('acendeu');
+        }
+      });
+    } else {
+      Array.from(bolinhas.children).forEach((bolinha, indice) => {
+        bolinha.classList.toggle('ativo', indice >= 7 - Math.min(sequencia, 7));
+      });
+    }
   }
   const mensagem = elemento('mensagem-sequencia');
   if (mensagem) {
-    mensagem.textContent = sequencia > 0
-      ? `${sequencia} ${sequencia === 1 ? 'dia seguido' : 'dias seguidos'} estudando. Continue para manter seu foguinho aceso.`
-      : 'Acesse diariamente para manter seu foguinho aceso.';
+    if (!diasReais) {
+      mensagem.textContent = sequencia > 0
+        ? `${sequencia} ${sequencia === 1 ? 'dia seguido' : 'dias seguidos'} estudando. Continue para manter seu foguinho aceso.`
+        : 'Acesse diariamente para manter seu foguinho aceso.';
+    } else if (estudouHoje) {
+      mensagem.textContent = `Você já estudou hoje. 🔥 ${sequencia} ${sequencia === 1 ? 'dia seguido' : 'dias seguidos'}.`;
+    } else if (sequencia > 0) {
+      mensagem.textContent = `Estude hoje para manter sua sequência de ${sequencia} ${sequencia === 1 ? 'dia' : 'dias'}.`;
+    } else {
+      mensagem.textContent = 'Sua sequência recomeça hoje.';
+    }
   }
 }
 
@@ -675,7 +752,8 @@ const campoMateria = criarCampoBusca({
     return (dados.materias || []).map((materia) => ({ ...materia, rotulo: materia.nome }));
   },
   montarItem(materia, consulta) {
-    const detalhe = [materia.area, `${formatarNumero(materia.quantidade_temas)} temas`].filter(Boolean).join(' · ');
+    const grupo = materia.grupo === 'Técnico em Informática' ? 'Técnico' : '';
+    const detalhe = [grupo, materia.area, `${formatarNumero(materia.quantidade_temas)} temas`].filter(Boolean).join(' · ');
     return [linhaDeTexto(destacar(materia.nome, consulta), 'strong'), linhaDeTexto(detalhe, 'small')];
   },
   aoEscolher(materia) {
@@ -887,6 +965,11 @@ function iniciarEstadoDesafio(dados, { modoMapa = true, modoRevisao = false, con
   estado.desafio = dados.desafio;
   estado.temaAtual = dados.tema || { nome: dados.desafio.nome, materia: '' };
   estado.questoes = dados.questoes || [];
+  // A tela sempre usa o número real de questões; um desafio antigo com contagem diferente não trava.
+  const quantidadeGravada = Number(dados.desafio?.quantidade_questoes || 0);
+  if (quantidadeGravada && quantidadeGravada !== estado.questoes.length) {
+    console.warn(`Desafio ${dados.desafio.id_desafio}: ${estado.questoes.length} questões (esperadas ${quantidadeGravada}).`);
+  }
   estado.indiceQuestao = 0;
   estado.alternativaSelecionada = null;
   estado.respostaEnviada = false;
@@ -911,17 +994,18 @@ function iniciarEstadoDesafio(dados, { modoMapa = true, modoRevisao = false, con
   }
 }
 
-async function criarProximoDesafio({ idTema, quantidade, dificuldadeBase, mostrarMapa = true, fasesPlanejadas = fasesPorQuantidade(quantidade), faseNaJornada = 1, novaTentativa = false }) {
+async function criarProximoDesafio({ idTema, quantidade, dificuldadeBase, mostrarMapa = true, fasesPlanejadas = fasesPorQuantidade(quantidade), faseNaJornada = 1, novaTentativa = false, idJornada = null, sinal = null }) {
   const fase = Number(faseNaJornada);
   const dificuldade = dificuldadeDaFase(dificuldadeBase, fase);
-  const dados = await api('/api/learning/challenges', { method: 'POST', body: {
+  const dados = await api('/api/learning/challenges', { method: 'POST', sinal, body: {
     id_tema: Number(idTema), quantidade_questoes: Number(quantidade), dificuldade, fase_jornada: fase,
     dificuldade_base: chaveDificuldade(dificuldadeBase),
+    ...(idJornada ? { id_jornada: Number(idJornada) } : {}),
   }});
   garantirQuestoes(dados);
   iniciarEstadoDesafio(dados, {
     modoMapa: mostrarMapa,
-    configuracao: { idTema: Number(idTema), quantidade: Number(quantidade), dificuldadeBase, fasesPlanejadas: Number(fasesPlanejadas), faseNaJornada: Number(dados.desafio.nivel_mapa || faseNaJornada) },
+    configuracao: { idTema: Number(idTema), quantidade: Number(quantidade), dificuldadeBase, fasesPlanejadas: Number(fasesPlanejadas), faseNaJornada: Number(dados.desafio.nivel_mapa || faseNaJornada), idJornada: dados.id_jornada || dados.desafio.id_jornada || idJornada || null },
   });
   // Valem a fase e a dificuldade que o servidor gravou (ele só libera a fase com a anterior aprovada).
   const dificuldadeFinal = chaveDificuldade(dados.desafio.dificuldade || dificuldade);
@@ -950,11 +1034,13 @@ async function atualizarBotoesDesafio() {
   const continuarTopo = elemento('ir-para-desafio');
   const refazer = elemento('botao-refazer-ultimo');
   try {
-    const [ativo, historico] = await Promise.all([
+    const [ativo, historico, jornadas] = await Promise.all([
       api('/api/learning/active-challenge'),
-      api('/api/learning/history')
+      api('/api/learning/history'),
+      api('/api/learning/journeys?status=ativas').catch(() => null),
     ]);
     window.__historicoDesafios = historico.historico || [];
+    estado.jornadasServidor = jornadas ? (jornadas.jornadas || []) : null;
     estado.faseAtiva = ativo.ativo ? (ativo.desafio.nivel_mapa || 1) : 0;
     // "Refazer" começa sempre pelo desafio 1 do último tema concluído.
     const ultimo = window.__historicoDesafios
@@ -1002,13 +1088,17 @@ async function continuarDesafioSalvo(idInformado = null) {
     const dados = await api(`/api/learning/challenges/${id}`);
     const quantidadeSalva = Number(dados.desafio.quantidade_questoes || (dados.questoes || []).length || 5);
     const salva = lerJornadas()[dados.desafio.id_desafio];
+    // A jornada gravada no servidor vem primeiro (vale em qualquer aparelho); o navegador é o reserva.
+    const doServidor = (estado.jornadasServidor || []).find((j) => j.id_jornada && j.id_jornada === dados.desafio.id_jornada);
     // A fase vem do servidor, então "continuar" volta sempre na fase certa.
     const configuracao = {
       idTema: Number(dados.desafio.id_tema),
       quantidade: quantidadeSalva,
-      dificuldadeBase: salva?.dificuldadeBase || dificuldadeBaseDaFase(dados.desafio.dificuldade, dados.desafio.nivel_mapa || 1),
-      fasesPlanejadas: fasesPorQuantidade(quantidadeSalva),
+      dificuldadeBase: doServidor ? chaveDificuldade(doServidor.dificuldade_base)
+        : (salva?.dificuldadeBase || dificuldadeBaseDaFase(dados.desafio.dificuldade, dados.desafio.nivel_mapa || 1)),
+      fasesPlanejadas: doServidor ? Number(doServidor.fases_planejadas) : fasesPorQuantidade(quantidadeSalva),
       faseNaJornada: Number(dados.desafio.nivel_mapa || 1),
+      idJornada: dados.desafio.id_jornada || null,
     };
     iniciarEstadoDesafio(dados, { modoMapa: true, configuracao, respondidas: dados.respondidas || {}, acertos: dados.acertos || {}, concluido: dados.concluido });
     abrirMapaDesafio();
@@ -1030,12 +1120,17 @@ function proximaFasePendente(historico) {
   const fase = Number(ultimo.nivel_mapa || 1);
   if (fase >= fasesPlanejadas) return null; // a jornada já terminou
   const salva = lerJornadas()[ultimo.id_desafio];
+  // Jornada do servidor do mesmo tema e tamanho, com a fase seguinte ainda por fazer.
+  const doServidor = (estado.jornadasServidor || []).find((j) => Number(j.id_tema) === Number(ultimo.id_tema)
+    && Number(j.quantidade_questoes) === quantidade && !j.concluida && !j.id_desafio_em_andamento);
   return {
     idTema: Number(ultimo.id_tema),
     quantidade,
-    dificuldadeBase: salva?.dificuldadeBase || dificuldadeBaseDaFase(ultimo.dificuldade, fase),
-    fasesPlanejadas,
+    dificuldadeBase: doServidor ? chaveDificuldade(doServidor.dificuldade_base)
+      : (salva?.dificuldadeBase || dificuldadeBaseDaFase(ultimo.dificuldade, fase)),
+    fasesPlanejadas: doServidor ? Number(doServidor.fases_planejadas) : fasesPlanejadas,
     faseNaJornada: fase,
+    idJornada: doServidor ? doServidor.id_jornada : null,
   };
 }
 
@@ -1067,6 +1162,10 @@ elemento('formulario-desafio').addEventListener('submit', async (evento) => {
     return;
   }
   const botao = elemento('botao-criar-desafio');
+  if (appComum.geracao && appComum.geracao.bloqueado()) {
+    mostrarAvisoRapido(appComum.geracao.mensagem());
+    return;
+  }
   // Cliques repetidos não iniciam outra geração.
   if (botao.disabled || FluxoAtividade.carregamento.ativo()) return;
   botao.disabled = true;
@@ -1089,7 +1188,7 @@ elemento('formulario-desafio').addEventListener('submit', async (evento) => {
     }
     cancelarFluxo();
     // A camada só sai quando o mapa da atividade está montado; em falha, oferece tentar de novo.
-    const gerou = await FluxoAtividade.gerarComCarregamento(() => gerarNovoDesafio(tema));
+    const gerou = await FluxoAtividade.gerarComCarregamento((sinal) => gerarNovoDesafio(tema, sinal));
     if (gerou) abrirQuestaoInicial();
     atualizarBotoesDesafio();
   } catch (erro) {
@@ -1097,10 +1196,11 @@ elemento('formulario-desafio').addEventListener('submit', async (evento) => {
     mostrarAvisoRapido(erro.message);
   } finally {
     botao.disabled = false;
+    if (appComum.geracao) appComum.geracao.atualizarBotao();
   }
 });
 
-async function gerarNovoDesafio(tema) {
+async function gerarNovoDesafio(tema, sinal = null) {
   const botao = elemento('botao-criar-desafio');
   const textoOriginal = botao.innerHTML;
   botao.innerHTML = '<span class="brilho-botao">✦</span> Preparando questões…';
@@ -1111,6 +1211,7 @@ async function gerarNovoDesafio(tema) {
     const dificuldade = dificuldadeDaFase(dificuldadeBase, 1);
     const dados = await api('/api/learning/challenges', {
       method: 'POST',
+      sinal,
       body: {
         id_tema: tema.id_tema, id_materia: tema.id_materia, quantidade_questoes: quantidade, dificuldade, fase_jornada: 1,
         dificuldade_base: chaveDificuldade(dificuldadeBase),
@@ -1119,7 +1220,7 @@ async function gerarNovoDesafio(tema) {
     garantirQuestoes(dados);
     iniciarEstadoDesafio(dados, {
       modoMapa: true,
-      configuracao: { idTema: Number(tema.id_tema), quantidade, dificuldadeBase, fasesPlanejadas: fasesPorQuantidade(quantidade), faseNaJornada: 1 },
+      configuracao: { idTema: Number(tema.id_tema), quantidade, dificuldadeBase, fasesPlanejadas: fasesPorQuantidade(quantidade), faseNaJornada: 1, idJornada: dados.id_jornada || dados.desafio.id_jornada || null },
     });
     abrirMapaDesafio();
     mostrarAvisoRapido('Seu mapa de desafio está pronto. Vamos à primeira questão!');
@@ -1581,7 +1682,8 @@ function mostrarQuestaoAtual() {
   elemento('contador-quiz').textContent = `Questão ${estado.indiceQuestao + 1} de ${estado.questoes.length}`;
   elemento('numero-questao-quiz').textContent = `Questão ${estado.indiceQuestao + 1}`;
   elemento('preenchimento-progresso-quiz').style.width = `${(estado.indiceQuestao / estado.questoes.length) * 100}%`;
-  elemento('titulo-questao-quiz').textContent = questao.enunciado;
+  if (appComum.textoComCodigo) appComum.textoComCodigo(elemento('titulo-questao-quiz'), questao.enunciado);
+  else elemento('titulo-questao-quiz').textContent = questao.enunciado;
   elemento('dica-acao-quiz').textContent = 'Escolha uma alternativa';
   elemento('proxima-questao').disabled = true;
   elemento('proxima-questao').innerHTML = 'Enviar resposta <span>→</span>';
@@ -1604,6 +1706,8 @@ function mostrarQuestaoAtual() {
     botao.addEventListener('click', () => selecionarAlternativa(letra));
     lista.appendChild(botao);
   });
+  elemento('continuar-acerto').hidden = true;
+  emitir('questao-aberta', { questao, indice: estado.indiceQuestao, modoRevisao: estado.modoRevisao });
 }
 
 function selecionarAlternativa(letra) {
@@ -1685,7 +1789,19 @@ elemento('proxima-questao').addEventListener('click', async () => {
   estado.aluno.pontos = resultado.pontos_totais;
   estado.aluno.minutos_ativos = Math.max(estado.aluno.minutos_ativos || 0, resultado.minutos_ativos || 0);
   elemento('total-xp-quiz').textContent = formatarNumero(estado.aluno.pontos || 0);
+  if (estado.extrasConta) {
+    // Responder conta como estudo de hoje: a sequência e a semana já mudam na tela.
+    const hoje = hojeEmBrasilia();
+    if (!estado.extrasConta.estudou_hoje) {
+      estado.extrasConta.sequencia_efetiva = Number(estado.extrasConta.sequencia_efetiva || 0) + 1;
+    }
+    estado.extrasConta.estudou_hoje = true;
+    const dias = new Set(estado.extrasConta.dias_ativos_semana || []);
+    dias.add(hoje);
+    estado.extrasConta.dias_ativos_semana = [...dias];
+  }
   atualizarIdentidade();
+  emitir('resposta', { resultado, questao, indice, modoRevisao: estado.modoRevisao });
   document.querySelectorAll('.opcao-resposta').forEach((botao) => {
     if (botao.dataset.resposta === resultado.alternativa_correta) botao.classList.add('correta');
     else if (botao.dataset.resposta === letraMarcada && !resultado.correta) botao.classList.add('incorreta');
@@ -1715,14 +1831,15 @@ elemento('proxima-questao').addEventListener('click', async () => {
         'Aí sim! Você está construindo conhecimento de verdade.'
       ];
       mostrarAvisoRapido(elogios[(estado.acertosSeguidos - 1) % elogios.length]);
-      // Feedback breve de acerto antes de seguir.
-      await FluxoAtividade.esperar(1300, sinal);
+      // Feedback breve de acerto antes de seguir (ou "Continuar", com explicação longa ou leitura sem pressa).
+      await FluxoAtividade.aguardarAcerto({ explicacao: resultado.explicacao, botao: elemento('continuar-acerto') }, sinal);
     } else {
       definirFluxo('explicacao');
       estado.acertosSeguidos = 0;
       // Um elogio ainda na tela (da questão anterior) contradiria a explicação do erro.
       clearTimeout(estado.tempoDoAviso);
       elemento('aviso-rapido').hidden = true;
+      if (appComum.avisos) appComum.avisos.esconder();
       elemento('dica-acao-quiz').textContent = 'Leia a explicação. A próxima questão abre em seguida.';
       const textoPontos = resultado.pontos_ganhos < 0
         ? `Você perdeu ${Math.abs(resultado.pontos_ganhos)} pontos nesta questão.`
@@ -1735,6 +1852,7 @@ elemento('proxima-questao').addEventListener('click', async () => {
         textoCorreto: questao.alternativas?.[resultado.alternativa_correta] || '',
         explicacao: resultado.explicacao,
         textoPontos,
+        acoes: appComum.acoesDaExplicacao ? appComum.acoesDaExplicacao(questao) : null,
       }, sinal);
     }
     await avancarDepoisDaResposta(indice, sinal);
@@ -1782,9 +1900,18 @@ function comemorarConclusao({ ultimaDaJornada, resultado }) {
   const seguidos = lerSeguidos() + 1;
   gravarSeguidos(seguidos);
   const fezCincoSeguidos = seguidos % 5 === 0;
+  const comemoracao = appComum.comemoracao;
+  const nivel = ultimaDaJornada ? 'jornada' : fezCincoSeguidos ? 'sequencia'
+    : resultado.desempenho === 'perfeito' ? 'perfeito' : resultado.desempenho === 'otimo' ? 'otimo' : 'aprovado';
+  if (comemoracao) {
+    comemoracao.celebrar({ nivel, perfeito: resultado.desempenho === 'perfeito', pontos: Math.max(0, Number(resultado.pontos_ganhos) || 0) });
+    if (nivel === 'jornada' || nivel === 'sequencia') falarUhul();
+  }
+  // Sem o módulo novo, valem o confete e os sons de antes.
+  const somAntigo = (tipo) => { if (!comemoracao) tocarSom(tipo); };
   if (ultimaDaJornada) {
-    confete();
-    tocarSom('festa');
+    if (!comemoracao) confete();
+    somAntigo('festa');
     mostrarElogio({
       icone: '🎉',
       titulo: 'Parabéns, jornada completa!',
@@ -1796,7 +1923,7 @@ function comemorarConclusao({ ultimaDaJornada, resultado }) {
       tipo: 'festa',
     });
   } else if (fezCincoSeguidos) {
-    tocarSom('uhul');
+    somAntigo('uhul');
     mostrarElogio({
       icone: '🔥',
       titulo: `${seguidos} desafios seguidos!`,
@@ -1807,16 +1934,16 @@ function comemorarConclusao({ ultimaDaJornada, resultado }) {
     });
   } else if (resultado.desempenho === 'perfeito') {
     emojisSubindo('🎯');
-    tocarSom('ok');
+    somAntigo('ok');
     mostrarElogio({ icone: '🎯', titulo: 'Na mosca!', texto: 'Você acertou todas as questões da fase!', xp: xpExtra, duracao: 6 });
   } else if (resultado.desempenho === 'otimo') {
     emojisSubindo('👍');
-    tocarSom('ok');
+    somAntigo('ok');
     const elogio = ELOGIOS_FASE[Math.floor(Math.random() * ELOGIOS_FASE.length)];
     mostrarElogio({ ...elogio, xp: xpExtra, duracao: 6 });
   } else {
     // Passou perto do mínimo: confirma a aprovação sem exagerar no elogio.
-    tocarSom('ok');
+    somAntigo('ok');
     mostrarElogio({ icone: '✅', titulo: 'Fase aprovada!', texto: `Você passou com ${resultado.percentual_acertos}% de acertos. Dá para ir ainda melhor na próxima!`, xp: xpExtra, duracao: 6 });
   }
 }
@@ -1828,6 +1955,9 @@ async function mostrarFaseReprovada(resultado) {
   const fase = Number(estado.desafio?.nivel_mapa || 1);
   estado.faseReprovada = true;
   gravarSeguidos(0);
+  if (appComum.comemoracao) appComum.comemoracao.pular();
+  elemento('resultado-quiz').querySelectorAll('.carimbo-perfeito').forEach((marca) => marca.remove());
+  if (appComum.sons) appComum.sons.tocar('encorajar');
   fecharElogio(true);
   atualizarAcaoDoMapa();
   elemento('conteudo-quiz').hidden = true;
@@ -1849,6 +1979,7 @@ async function mostrarFaseReprovada(resultado) {
   atualizarIdentidade();
   atualizarPainelPerfil();
   elemento('total-xp-quiz').textContent = formatarNumero(estado.aluno.pontos || 0);
+  emitir('conclusao', { resultado, ehRevisao: false, ultimaDaJornada: false, reprovada: true, desafio: estado.desafio, configuracao: estado.configuracaoBase });
   await atualizarPainel();
   await atualizarBotoesDesafio();
 }
@@ -1863,7 +1994,7 @@ async function tentarFaseDeNovo() {
   const faseNaJornada = Number(estado.desafio?.nivel_mapa || configuracao.faseNaJornada || 1);
   try {
     const gerou = await FluxoAtividade.gerarComCarregamento(
-      () => criarProximoDesafio({ ...configuracao, faseNaJornada, mostrarMapa: true, novaTentativa: true }),
+      (sinal) => criarProximoDesafio({ ...configuracao, faseNaJornada, mostrarMapa: true, novaTentativa: true, sinal }),
       { titulo: 'Preparando uma nova tentativa…', texto: 'Novas questões para a mesma fase estão sendo geradas.' },
     );
     if (gerou) abrirQuestaoInicial();
@@ -1951,6 +2082,7 @@ async function concluirQuiz() {
     } else if (!resultado.ja_concluido) {
       comemorarConclusao({ ultimaDaJornada, resultado });
     }
+    emitir('conclusao', { resultado, ehRevisao, ultimaDaJornada, desafio: estado.desafio, configuracao: estado.configuracaoBase });
     await atualizarPainel();
     await atualizarBotoesDesafio();
   } catch (erro) {
@@ -1997,12 +2129,13 @@ elemento('fechar-quiz').addEventListener('click', () => {
 async function atualizarPainel() {
   const tarefas = await Promise.allSettled([
     api('/api/learning/me'),
-    api(`/api/learning/ranking?limite=${limiteDoRankingAtual()}`),
+    api(urlDoRanking(limiteDoRankingAtual())),
     api('/api/learning/history'),
   ]);
   if (tarefas[0].status === 'fulfilled') {
     estado.aluno = tarefas[0].value.aluno;
     estado.progresso = tarefas[0].value.progresso;
+    if ('sequencia_efetiva' in tarefas[0].value) estado.extrasConta = tarefas[0].value;
     atualizarIdentidade();
     atualizarPainelPerfil();
   }
@@ -2012,6 +2145,7 @@ async function atualizarPainel() {
     renderizarHistorico(tarefas[2].value.historico || []);
     atualizarMapaSelecionado();
   }
+  emitir('painel', { conta: tarefas[0].status === 'fulfilled' ? tarefas[0].value : null });
 }
 
 // ---------- Ranking ----------
@@ -2024,7 +2158,37 @@ const ranking = {
   dados: null, // última resposta recebida (top 5 ou top 100)
   completo: null, // resposta do top 100; volta a null quando os dados ficam velhos
   instancias: [],
+  periodo: 'geral', // 'geral' (de sempre) ou 'semana'
+  posicaoAnterior: null,
 };
+
+// extra=1 traz a sequência efetiva e o desempate de nicks iguais (o servidor só manda quando pedimos).
+function urlDoRanking(limite) {
+  return `/api/learning/ranking?limite=${limite}&extra=1${ranking.periodo === 'semana' ? '&periodo=semana' : ''}`;
+}
+
+async function trocarPeriodoRanking(periodo) {
+  if (ranking.periodo === periodo) return;
+  ranking.periodo = periodo;
+  ranking.completo = null;
+  ranking.instancias.forEach((instancia) => {
+    instancia.raiz.querySelectorAll('[data-periodo]').forEach((botao) => {
+      const ativo = botao.dataset.periodo === periodo;
+      botao.classList.toggle('ativo', ativo);
+      botao.setAttribute('aria-checked', String(ativo));
+    });
+    instancia.raiz.classList.add('trocando-periodo');
+    instancia.expandido = false;
+    mostrarEsqueletoRanking(instancia);
+  });
+  try {
+    renderizarRanking(await api(urlDoRanking(LIMITE_INICIAL_RANKING)));
+  } catch (erro) {
+    mostrarAvisoRapido('Não foi possível carregar o ranking agora.');
+  } finally {
+    ranking.instancias.forEach((instancia) => instancia.raiz.classList.remove('trocando-periodo'));
+  }
+}
 
 function montarRanking(raiz) {
   const chave = raiz.dataset.ranking;
@@ -2035,6 +2199,13 @@ function montarRanking(raiz) {
     <div class="cabecalho-ranking">
       <div><div class="mini-chamada"></div><h2 id="${idTitulo}"></h2><p>Os estudantes com maior pontuação</p></div>
       <span class="pilula-suave contagem-ranking" hidden></span>
+    </div>
+    <div class="periodo-ranking">
+      <div class="segmentado segmentado-ranking" role="radiogroup" aria-label="Período do ranking">
+        <button type="button" role="radio" class="ativo" aria-checked="true" data-periodo="geral">Geral</button>
+        <button type="button" role="radio" aria-checked="false" data-periodo="semana">Esta semana</button>
+      </div>
+      <small class="reinicio-ranking" hidden></small>
     </div>
     <div class="corpo-ranking">
       <div class="coluna-lista-ranking">
@@ -2071,6 +2242,7 @@ function montarRanking(raiz) {
   };
   mostrarEsqueletoRanking(instancia);
   instancia.botao.addEventListener('click', () => alternarRanking(instancia));
+  raiz.querySelectorAll('[data-periodo]').forEach((botao) => botao.addEventListener('click', () => trocarPeriodoRanking(botao.dataset.periodo)));
   return instancia;
 }
 
@@ -2123,6 +2295,13 @@ function criarItemRanking(item, ordem) {
   const apelido = document.createElement('span');
   apelido.textContent = item.nick || 'Estudante';
   titulo.appendChild(apelido);
+  if (item.discriminador) {
+    const codigo = document.createElement('small');
+    codigo.className = 'discriminador-ranking';
+    codigo.textContent = `#${item.discriminador}`;
+    codigo.title = 'Outro estudante usa o mesmo nick';
+    titulo.appendChild(codigo);
+  }
   if (souEu) {
     const selo = document.createElement('em');
     selo.className = 'selo-voce';
@@ -2132,8 +2311,8 @@ function criarItemRanking(item, ordem) {
   nome.appendChild(titulo);
   if (item.posicao <= LIMITE_INICIAL_RANKING) {
     const detalhe = document.createElement('small');
-    const dias = item.sequencia_atual || 0;
-    detalhe.textContent = `${dias} ${dias === 1 ? 'dia' : 'dias'} de sequência`;
+    const dias = typeof item.sequencia_efetiva === 'number' ? item.sequencia_efetiva : (item.sequencia_atual || 0);
+    detalhe.textContent = `${dias > 0 ? '🔥 ' : ''}${dias} ${dias === 1 ? 'dia' : 'dias'} de sequência`;
     nome.appendChild(detalhe);
   }
 
@@ -2153,9 +2332,25 @@ function renderizarRanking(dados) {
   ranking.dados = dados;
   ranking.completo = dados.limite === LIMITE_COMPLETO_RANKING ? dados : null;
   const posicaoUsuario = dados.posicao_usuario;
-  if (elemento('indicador-posicao')) elemento('indicador-posicao').textContent = posicaoUsuario ? `#${posicaoUsuario}` : '#—';
-  if (elemento('posicao-topo')) elemento('posicao-topo').textContent = posicaoUsuario ? `#${posicaoUsuario}` : '#—';
-  ranking.instancias.forEach((instancia) => desenharRanking(instancia));
+  // Os indicadores do topo mostram sempre a posição geral.
+  if (dados.periodo !== 'semana') {
+    if (elemento('indicador-posicao')) elemento('indicador-posicao').textContent = posicaoUsuario ? `#${posicaoUsuario}` : '#—';
+    if (elemento('posicao-topo')) elemento('posicao-topo').textContent = posicaoUsuario ? `#${posicaoUsuario}` : '#—';
+  }
+  // Subiu de posição: a própria linha ganha um destaque ao ser redesenhada.
+  const subiu = ranking.posicaoAnterior && posicaoUsuario && posicaoUsuario < ranking.posicaoAnterior.posicao
+    && ranking.posicaoAnterior.periodo === (dados.periodo || 'geral');
+  ranking.posicaoAnterior = posicaoUsuario ? { posicao: posicaoUsuario, periodo: dados.periodo || 'geral' } : null;
+  ranking.instancias.forEach((instancia) => {
+    desenharRanking(instancia);
+    const reinicio = instancia.raiz.querySelector('.reinicio-ranking');
+    if (reinicio) {
+      reinicio.hidden = dados.periodo !== 'semana';
+      const dias = Number(dados.dias_para_reiniciar || 0);
+      reinicio.textContent = dias <= 1 ? 'Reinicia amanhã' : `Reinicia em ${dias} dias`;
+    }
+    if (subiu) instancia.raiz.querySelectorAll('.item-ranking.voce').forEach((linha) => linha.classList.add('subiu'));
+  });
 }
 
 function desenharRanking(instancia) {
@@ -2168,7 +2363,9 @@ function desenharRanking(instancia) {
   if (!itens.length) {
     const vazio = document.createElement('li');
     vazio.className = 'estado-vazio';
-    vazio.textContent = 'Ainda não temos participantes suficientes para montar o ranking. Seja um dos primeiros a estudar!';
+    vazio.textContent = ranking.periodo === 'semana'
+      ? 'Ninguém pontuou esta semana ainda. Responda uma questão e comece na frente!'
+      : 'Ainda não temos participantes suficientes para montar o ranking. Seja um dos primeiros a estudar!';
     instancia.topo.appendChild(vazio);
   }
   itens.slice(0, LIMITE_INICIAL_RANKING).forEach((item, indice) => instancia.topo.appendChild(criarItemRanking(item, indice)));
@@ -2266,7 +2463,7 @@ async function alternarRanking(instancia) {
     instancia.carregando = true;
     atualizarBotaoRanking(instancia);
     try {
-      const dados = await api(`/api/learning/ranking?limite=${LIMITE_COMPLETO_RANKING}`);
+      const dados = await api(urlDoRanking(LIMITE_COMPLETO_RANKING));
       // Os cinco primeiros também são redesenhados com a resposta nova, para a lista
       // inteira vir da mesma consulta (sem posição repetida ou pulada).
       renderizarRanking(dados);
@@ -2289,6 +2486,12 @@ async function alternarRanking(instancia) {
 function limparRanking() {
   ranking.dados = null;
   ranking.completo = null;
+  ranking.periodo = 'geral';
+  ranking.posicaoAnterior = null;
+  document.querySelectorAll('[data-periodo]').forEach((botao) => {
+    botao.classList.toggle('ativo', botao.dataset.periodo === 'geral');
+    botao.setAttribute('aria-checked', String(botao.dataset.periodo === 'geral'));
+  });
   ranking.instancias.forEach((instancia) => {
     instancia.expandido = false;
     instancia.carregando = false;
@@ -2340,30 +2543,44 @@ function renderizarHistorico(historico) {
     linha.append(icone, copia, pontos);
     previa.appendChild(linha);
   });
-  historico.forEach((item) => {
-    const linha = corpo.insertRow();
-    const nome = linha.insertCell();
-    nome.textContent = item.concluido || item.modo_revisao ? item.nome : `${item.nome} (não aprovada)`;
-    const tema = linha.insertCell();
-    tema.textContent = `${item.materia} · ${item.tema}`;
-    const dificuldade = linha.insertCell();
-    const etiqueta = document.createElement('span');
-    const chave = chaveDificuldade(item.dificuldade);
-    etiqueta.className = `etiqueta-dificuldade ${chave === 'dificil' ? 'dificil' : chave === 'normal' ? 'normal' : ''}`;
-    etiqueta.textContent = rotuloDificuldade(item.dificuldade);
-    dificuldade.appendChild(etiqueta);
-    linha.insertCell().textContent = `${formatarNumero(item.pontuacao_obtida || 0)} pts`;
-    linha.insertCell().textContent = formatarData(item.data_realizacao);
-    const acao = linha.insertCell();
-    const refazer = document.createElement('button');
-    refazer.type = 'button';
-    refazer.className = 'botao-refazer-historico';
-    refazer.textContent = 'Refazer ↻';
-    refazer.disabled = !item.id_tema || Boolean(item.modo_revisao) || !item.concluido;
-    refazer.title = 'Criar uma nova tentativa com a mesma matéria, tema e dificuldade';
-    refazer.addEventListener('click', () => refazerDesafio(item));
-    acao.appendChild(refazer);
-  });
+  historico.forEach((item) => criarLinhaHistorico(corpo, item));
+  emitir('historico', { itens: historico });
+}
+
+// Uma linha da tabela do histórico. Também usada pela lista filtrada (insights.js).
+function criarLinhaHistorico(corpo, item) {
+  const linha = corpo.insertRow();
+  linha.dataset.idDesafio = String(item.id_desafio);
+  const nome = linha.insertCell();
+  nome.dataset.rotulo = 'Desafio';
+  nome.textContent = item.concluido || item.modo_revisao ? item.nome : `${item.nome} (não aprovada)`;
+  const tema = linha.insertCell();
+  tema.dataset.rotulo = 'Matéria e tema';
+  tema.textContent = `${item.materia} · ${item.tema}`;
+  const dificuldade = linha.insertCell();
+  dificuldade.dataset.rotulo = 'Dificuldade';
+  const etiqueta = document.createElement('span');
+  const chave = chaveDificuldade(item.dificuldade);
+  etiqueta.className = `etiqueta-dificuldade ${chave === 'dificil' ? 'dificil' : chave === 'normal' ? 'normal' : ''}`;
+  etiqueta.textContent = rotuloDificuldade(item.dificuldade);
+  dificuldade.appendChild(etiqueta);
+  const resultado = linha.insertCell();
+  resultado.dataset.rotulo = 'Resultado';
+  resultado.textContent = `${formatarNumero(item.pontuacao_obtida || 0)} pts`;
+  const data = linha.insertCell();
+  data.dataset.rotulo = 'Data';
+  data.textContent = formatarData(item.data_realizacao);
+  const acao = linha.insertCell();
+  acao.dataset.rotulo = 'Ação';
+  const refazer = document.createElement('button');
+  refazer.type = 'button';
+  refazer.className = 'botao-refazer-historico';
+  refazer.textContent = 'Refazer ↻';
+  refazer.disabled = !item.id_tema || Boolean(item.modo_revisao) || !item.concluido;
+  refazer.title = 'Criar uma nova tentativa com a mesma matéria, tema e dificuldade';
+  refazer.addEventListener('click', () => refazerDesafio(item));
+  acao.appendChild(refazer);
+  return linha;
 }
 
 async function refazerDesafio(item, lista = null, pos = null) {
@@ -2457,7 +2674,7 @@ async function seguirParaProximaFase({ aoPreparar = null } = {}) {
   cancelarFluxo();
   try {
     const gerou = await FluxoAtividade.gerarComCarregamento(
-      () => criarProximoDesafio({ ...configuracao, faseNaJornada: Number(configuracao.faseNaJornada || 1) + 1, mostrarMapa: true }),
+      (sinal) => criarProximoDesafio({ ...configuracao, faseNaJornada: Number(configuracao.faseNaJornada || 1) + 1, mostrarMapa: true, sinal }),
       { titulo: 'Preparando a próxima fase…', texto: 'A inteligência artificial está criando questões um pouco mais difíceis.' },
     );
     if (gerou) abrirQuestaoInicial();
@@ -2511,7 +2728,14 @@ function trocarVisao(visao, { registrar = true } = {}) {
   atualizarBotaoVoltar();
   const titulos = { estudo: 'Aprender', ranking: 'Ranking', progresso: 'Meu progresso' };
   ['estudo', 'ranking', 'progresso'].forEach((nome) => {
-    elemento(`visao-${nome}`).hidden = nome !== visao;
+    const painel = elemento(`visao-${nome}`);
+    const mostrar = nome === visao;
+    if (mostrar && painel.hidden) {
+      painel.classList.remove('entrando');
+      void painel.offsetWidth;
+      painel.classList.add('entrando');
+    }
+    painel.hidden = !mostrar;
   });
   document.querySelectorAll('.item-nav[data-visao]').forEach((botao) => botao.classList.toggle('ativo', botao.dataset.visao === visao));
   elemento('titulo-pagina').textContent = titulos[visao] || 'Aprender';
@@ -2519,6 +2743,7 @@ function trocarVisao(visao, { registrar = true } = {}) {
   abrirConfiguracoes(false);
   if (visao !== 'estudo') atualizarPainel().catch(() => {});
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  emitir('visao', { visao });
 }
 
 document.querySelectorAll('.item-nav[data-visao]').forEach((botao) => botao.addEventListener('click', () => trocarVisao(botao.dataset.visao)));
@@ -2631,15 +2856,36 @@ elemento('formulario-senha').addEventListener('submit', async (evento) => {
   }
 });
 
+// Último toque, tecla, clique ou rolagem do aluno. Aba aberta e parada não conta como estudo.
+let ultimaInteracao = Date.now();
+['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach((evento) => {
+  window.addEventListener(evento, () => { ultimaInteracao = Date.now(); }, { passive: true, capture: true });
+});
+const JANELA_DE_INTERACAO_MS = 90 * 1000;
+
+function estudandoAgora() {
+  const questaoOuMapaAberto = !elemento('janela-quiz').hidden || !elemento('tela-mapa-desafio').hidden
+    || !(elemento('janela-revisao')?.hidden ?? true);
+  return questaoOuMapaAberto || Date.now() - ultimaInteracao <= JANELA_DE_INTERACAO_MS;
+}
+
 function iniciarContagemDeTempo() {
   pararContagemDeTempo();
   estado.temporizador = setInterval(async () => {
     if (document.visibilityState !== 'visible' || !estado.aluno) return;
+    if (!estudandoAgora()) return;
     try {
       const dados = await api('/api/learning/activity', { method: 'POST', body: { segundos: 60 } });
       estado.aluno.minutos_ativos = dados.minutos_ativos;
       estado.aluno.sequencia_atual = dados.sequencia_atual;
       elemento('indicador-minutos').textContent = formatarNumero(dados.minutos_ativos);
+      if (estado.extrasConta) {
+        // O minuto registrado conta como estudo de hoje: a sequência gravada passa a valer na tela.
+        estado.extrasConta.sequencia_efetiva = dados.sequencia_atual;
+        estado.extrasConta.estudou_hoje = true;
+        estado.extrasConta.dias_ativos_semana = [...new Set([...(estado.extrasConta.dias_ativos_semana || []), hojeEmBrasilia()])];
+        atualizarSequenciaSemanal();
+      }
       elemento('sequencia-lateral').textContent = `${dados.sequencia_atual} ${dados.sequencia_atual === 1 ? 'dia' : 'dias'}`;
       elemento('sequencia-topo').textContent = dados.sequencia_atual;
       elemento('indicador-sequencia').textContent = dados.sequencia_atual;

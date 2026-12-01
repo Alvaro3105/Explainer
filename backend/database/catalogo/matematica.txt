@@ -2,7 +2,7 @@
 # Formato: "@ Matéria | Área | sinônimos", tema na linha sem marcação e subtema com "-".
 # Sinônimos separados por ";". Linhas com "#" são comentários.
 
-@ Matemática | Matemática e suas Tecnologias | mat; matematica basica
+@ Matemática | Matemática e suas Tecnologias | mat; matematica basica | ordem=10 | grupo=Base comum
 
 Matemática Básica | matematica fundamental; base de matematica; revisao de matematica
 - Operações Fundamentais | adicao; subtracao; multiplicacao; divisao; quatro operacoes
@@ -311,7 +311,6 @@ Geometria Analítica | plano cartesiano; analitica
 - Ponto Médio | ponto medio
 - Equação da Reta | reta no plano
 - Retas Paralelas e Perpendiculares | coeficiente angular
-- Distância de Ponto a Reta | distancia ponto reta
 - Equação da Circunferência | centro e raio
 - Cônicas | elipse; hiperbole; parabola
 
@@ -366,3 +365,102 @@ Matemática Avançada | matematica superior; pre calculo
 - Derivadas | derivada; taxa de variacao
 - Integrais | integral; area sob a curva
 - Vetores | vetor
+
+# Temas acrescentados na ampliação do catálogo
+Mínimo Múltiplo Comum e Máximo Divisor Comum | mmc; mdc
+- Cálculo do MMC | mmc
+- Cálculo do MDC | mdc
+- Problemas com MMC | coincidencias
+- Problemas com MDC | divisao em partes iguais
+
+Primos e Divisibilidade | primos
+- Crivo de Eratóstenes | crivo
+- Decomposição em Fatores Primos | fatoracao em primos
+- Infinidade dos Primos | primos infinitos
+
+Juros e Descontos | descontos
+- Acréscimos Sucessivos | aumentos sucessivos
+- Descontos Sucessivos | descontos em sequencia
+- Juros sobre Juros | capitalizacao
+- Comparação de Ofertas | melhor compra
+
+Escalas e Mapas | escala
+- Escala Numérica | 1:100
+- Escala em Mapas | mapa
+- Escala em Plantas | planta baixa
+- Ampliação e Redução | proporcao de escala
+
+Estudo dos Ângulos | angulo
+- Tipos de Ângulos | agudo; obtuso; reto
+- Ângulos Complementares e Suplementares | complementar
+- Ângulos entre Paralelas | transversal
+
+Triângulos | triangulo
+- Lei dos Senos e dos Cossenos | lei dos senos
+- Desigualdade Triangular | existencia do triangulo
+- Triângulos Retângulos Notáveis | 30 60 90
+- Triângulo Inscrito e Circunscrito | circunferencia inscrita
+
+Quadriláteros Notáveis | quadrilatero
+- Paralelogramos | paralelogramo
+- Trapézios | trapezio
+- Losangos e Quadrados | losango
+- Propriedades das Diagonais | diagonais
+
+Prismas e Pirâmides | poliedros
+- Relação de Euler | euler
+- Área Total de Prismas | area lateral
+- Volume de Pirâmides | um terco
+- Poliedros de Platão | platao
+
+Cilindro, Cone e Esfera | corpos redondos
+- Cilindro | cilindro
+- Cone | cone
+- Esfera | esfera
+
+Estatística Descritiva | medidas estatisticas
+- Média, Moda e Mediana | medidas de tendencia central
+- Leitura de Gráficos | graficos estatisticos
+- Quartis e Boxplot | quartil
+- Média Ponderada | pesos
+
+Trigonometria no Ciclo | seno cosseno tangente
+- Função Seno | seno
+- Função Cosseno | cosseno
+- Redução ao Primeiro Quadrante | reducao de quadrante
+- Arcos Côngruos | voltas
+
+Números Complexos na Álgebra | complexos
+- Forma Algébrica | a + bi
+- Operações com Complexos | soma de complexos
+- Forma Trigonométrica | modulo e argumento
+- Plano de Argand-Gauss | plano complexo
+
+Geometria Analítica da Reta | reta
+- Distância entre Pontos | distancia
+- Área de Triângulo por Determinante | determinante e area
+- Intersecção de Retas | ponto de encontro
+
+Seções Cônicas | parabola elipse hiperbole
+- Circunferência na Geometria Analítica | equacao da circunferencia
+- Parábola | parabola
+- Elipse | elipse
+- Hipérbole | hiperbole
+
+Matemática Discreta | discreta
+- Indução Matemática | inducao
+- Grafos na Matemática | grafo
+- Relações de Recorrência | recorrencia
+- Aritmética Modular | congruencia modular
+
+Raciocínio Proporcional | proporcionalidade
+- Proporções no Cotidiano | receitas
+- Velocidade Média e Proporção | velocidade media
+- Densidade e Razões | densidade demografica
+- Consumo e Rendimento | consumo de combustivel
+
+Matemática e Tecnologia | matematica computacional
+- Sistema Binário na Matemática | base dois
+- Algoritmos na Matemática | algoritmo matematico
+- Planilhas Eletrônicas | excel
+- Criptografia e Matemática | criptografia matematica

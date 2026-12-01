@@ -37,13 +37,17 @@ class AlunoRepository:
     def ranking_topo(limite):
         sql = consulta("""
             SELECT a.id_aluno, a.nome, a.nick, COALESCE(a.pontos, 0) AS pontos,
-                   a.sequencia_atual, a.foguinho, a.minutos_ativos
+                   a.sequencia_atual, a.foguinho, a.minutos_ativos, a.ultimo_dia_ativo
             FROM {aluno} a
             WHERE a.id_aluno IN ({participantes})
             ORDER BY COALESCE(a.pontos, 0) DESC, a.nome ASC, a.id_aluno ASC
             LIMIT :limite
         """)
         return [dict(linha) for linha in db.session.execute(sql, {"limite": limite}).mappings().all()]
+
+    @staticmethod
+    def buscar_varios(ids):
+        return Aluno.query.filter(Aluno.id_aluno.in_(list(ids))).all() if ids else []
 
     @staticmethod
     def total_participantes():

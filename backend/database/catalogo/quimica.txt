@@ -1,4 +1,4 @@
-@ Química | Ciências da Natureza e suas Tecnologias | quimica
+@ Química | Ciências da Natureza e suas Tecnologias | quimica | ordem=40 | grupo=Base comum
 
 Introdução à Química | materia e energia
 - Propriedades da Matéria | propriedades gerais; propriedades especificas
@@ -138,3 +138,55 @@ Química Ambiental | poluicao quimica
 Química para o ENEM | quimica enem
 - Questões de Química do ENEM | questoes enem quimica
 - Química no Cotidiano | quimica do dia a dia
+
+# Temas acrescentados na ampliação do catálogo
+Classificação da Matéria | misturas
+- Substâncias Puras | substancia pura
+- Misturas Homogêneas e Heterogêneas | fases
+- Alotropia | alotropos
+
+Mudanças de Estado Físico | mudancas de estado
+- Mudanças de Estado | fusao; ebulicao
+- Diagramas de Fase | diagrama de fases
+- Pressão de Vapor | vapor
+- Curvas de Aquecimento | aquecimento
+
+Mol e Massa Molar | quantidade de materia
+- Constante de Avogadro | avogadro
+- Massa Atômica e Molecular | massa molar
+- Volume Molar | cntp
+- Cálculos com Mol | conversao
+
+Ácidos e Bases | acidez
+- Teorias Ácido-Base | arrhenius; bronsted
+- Indicadores | fenolftaleina
+- Neutralização | titulacao
+
+Oxirredução | redox
+- Número de Oxidação | nox
+- Agente Oxidante e Redutor | oxidante
+- Balanceamento Redox | balanceamento
+
+Química dos Alimentos | alimentos
+- Carboidratos na Química | acucares
+- Lipídios na Química | gorduras
+- Proteínas na Química | aminoacidos
+- Conservantes e Aditivos | aditivos
+
+Química e Energia | combustiveis
+- Combustíveis Fósseis | petroleo
+- Biocombustíveis | etanol; biodiesel
+- Pilhas e Baterias | baterias
+- Energia Nuclear na Química | fissao
+
+Química Analítica | analise quimica
+- Análise Qualitativa | identificar
+- Análise Quantitativa | quantificar
+- Titulação | titulometria
+- Concentração das Soluções | mol por litro
+
+Segurança no Laboratório | laboratorio
+- Vidrarias | vidraria
+- Equipamentos de Proteção | epi
+- Descarte de Resíduos | residuos
+- Rótulos e Pictogramas | simbolos de risco

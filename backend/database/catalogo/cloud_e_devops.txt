@@ -1,0 +1,74 @@
+# Catálogo de Cloud e DevOps
+@ Cloud e DevOps | Infraestrutura | cloud; nuvem; devops; computacao em nuvem | ordem=380 | grupo=Técnico em Informática
+
+Computação em Nuvem | nuvem
+- O que é Computação em Nuvem | cloud computing
+- IaaS, PaaS e SaaS | modelos de servico
+- Nuvem Pública, Privada e Híbrida | modelos de implantacao
+- Provedores de Nuvem | aws; azure; google cloud
+
+Cultura DevOps | devops
+- Princípios de DevOps | colaboracao
+- Ciclo DevOps | planejar construir testar
+- Automação | automatizar
+- Métricas DevOps | dora
+
+Contêineres | docker
+- Imagens e Contêineres | imagem docker
+- Dockerfile | construir imagem
+- Docker Compose | compose
+- Registros de Imagens | docker hub
+
+Orquestração | kubernetes
+- Kubernetes | k8s
+- Pods | pod
+- Serviços e Deployments | deployment
+- Escalabilidade Automática | autoscaling
+
+CI/CD | integracao e entrega continua
+- Integração Contínua | ci
+- Entrega e Implantação Contínua | cd
+- Pipelines | pipeline
+- Ferramentas de CI/CD | jenkins; github actions
+
+Infraestrutura como Código | iac
+- Terraform | terraform
+- Ansible | ansible
+- Vantagens da IaC | reprodutivel
+- Gerenciamento de Configuração | configuracao
+
+Monitoramento | observabilidade
+- Logs | registro de eventos
+- Métricas de Sistema | cpu; memoria
+- Alertas | alarmes
+- Rastreamento | tracing
+
+Serviços da Nuvem | servicos cloud
+- Máquinas Virtuais na Nuvem | ec2; vm na nuvem
+- Armazenamento de Objetos | s3; bucket
+- Bancos Gerenciados | banco na nuvem
+- Funções Serverless | lambda; serverless
+
+Redes na Nuvem | vpc
+- Redes Virtuais | vpc
+- Balanceadores de Carga | load balancer
+- CDN | rede de distribuicao de conteudo
+- DNS na Nuvem | route 53
+
+Segurança na Nuvem | seguranca cloud
+- Gerenciamento de Identidade | iam
+- Segredos e Chaves | secrets
+- Responsabilidade Compartilhada | modelo compartilhado
+- Criptografia na Nuvem | dados em repouso
+
+Custos na Nuvem | finops
+- Modelos de Cobrança | pagamento por uso
+- Otimização de Custos | economizar
+- Instâncias Reservadas e Spot | reservada
+- Orçamentos e Alertas de Custo | budget
+
+Hospedagem de Aplicações | deploy de aplicacoes
+- PythonAnywhere e Render | hospedagem python
+- Heroku e Similares | paas
+- Domínio Próprio | dns personalizado
+- Atualizar uma Aplicação no Ar | deploy de nova versao

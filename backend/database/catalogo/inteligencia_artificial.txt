@@ -1,0 +1,74 @@
+# Catálogo de Inteligência Artificial e Ciência de Dados
+@ Inteligência Artificial e Ciência de Dados | Dados e IA | ia; inteligencia artificial; ciencia de dados; machine learning; data science | ordem=390 | grupo=Técnico em Informática
+
+Fundamentos de IA | inteligencia artificial
+- História da IA | turing
+- IA Fraca e IA Forte | tipos de ia
+- Agentes Inteligentes | agente
+- Aplicações da IA | usos da ia
+
+Aprendizado de Máquina | machine learning
+- Aprendizado Supervisionado | rotulado
+- Aprendizado Não Supervisionado | agrupamento
+- Aprendizado por Reforço | recompensa
+- Treino, Validação e Teste | divisao dos dados
+
+Regressão | regressao
+- Regressão Linear | reta de regressao
+- Regressão Logística | classificacao binaria
+- Erro e Função de Custo | custo
+- Gradiente Descendente | otimizacao
+
+Classificação | classificador
+- Árvores de Decisão | decision tree
+- K-Vizinhos Mais Próximos | knn
+- Métricas de Classificação | acuracia; precisao; recall
+- Matriz de Confusão | confusao
+
+Agrupamento | clustering
+- K-Means | kmeans
+- Agrupamento Hierárquico | dendrograma
+- Escolha do Número de Grupos | cotovelo
+- Aplicações de Agrupamento | segmentacao
+
+Redes Neurais | deep learning
+- Perceptron | neuronio artificial
+- Camadas e Ativação | relu; sigmoide
+- Retropropagação | backpropagation
+- Redes Convolucionais | cnn; visao computacional
+
+Processamento de Linguagem Natural | pln; nlp
+- Tokenização | tokens
+- Embeddings | vetores de palavras
+- Modelos de Linguagem | llm
+- Chatbots | assistente virtual
+
+IA Generativa | genai
+- Modelos Generativos | gerar texto e imagem
+- Engenharia de Prompt | prompt
+- Alucinações | erros da ia
+- APIs de IA | gemini; openai
+
+Análise de Dados | analise exploratoria
+- Coleta de Dados | fontes de dados
+- Limpeza de Dados | dados faltantes
+- Estatística Descritiva na Análise | media; mediana
+- Visualização de Dados | graficos
+
+Python para Dados | pandas; numpy
+- NumPy | arrays numericos
+- Pandas | dataframe
+- Matplotlib | graficos python
+- Jupyter Notebook | notebook
+
+Ética em IA | etica
+- Vieses em Algoritmos | vies
+- Privacidade e Dados Pessoais | privacidade
+- Transparência e Explicabilidade | explicavel
+- Impactos no Trabalho | automacao
+
+Visão Computacional | imagens
+- Reconhecimento de Imagens | classificacao de imagem
+- Detecção de Objetos | deteccao
+- Reconhecimento Facial | face
+- Processamento de Imagens | filtros
