@@ -120,6 +120,7 @@ def cadastrar_e_gerar_desafio(pg, base, nick, email):
     pg.type("#entrada-tema", "sistema solar", delay=30)
     pg.wait_for_function("() => [...document.querySelectorAll('#busca-tema [role=option]')].some(o => o.innerText.includes('Sistema Solar'))", timeout=8000)
     pg.keyboard.press("Enter")
+    pg.wait_for_function("() => document.querySelector('#entrada-tema').value === 'Sistema Solar'", timeout=8000)
     pg.evaluate("() => document.querySelector(\"input[name=quantidade][value='5']\").click()")
     pg.evaluate("() => document.querySelector('#botao-criar-desafio').click()")
     # A camada de carregamento cobre a tela até o mapa ficar pronto.
@@ -174,7 +175,9 @@ def test_jornada_completa_do_aluno(servidor, navegador):
     pg.type("#entrada-tema", "sistema solar", delay=30)
     pg.wait_for_function("() => [...document.querySelectorAll('#busca-tema [role=option]')].some(o => o.innerText.includes('Sistema Solar'))", timeout=8000)
     pg.keyboard.press("Enter")
-    assert pg.input_value("#entrada-tema") == "Sistema Solar"
+    # As sugestões na tela podem ser de "sistema" (busca anterior): aí o Enter busca de novo e
+    # escolhe quando a resposta chega, por isso espera em vez de conferir na hora.
+    pg.wait_for_function("() => document.querySelector('#entrada-tema').value === 'Sistema Solar'", timeout=8000)
 
     # --- gerar o desafio e responder as 5 questões ---
     # A primeira questão abre sozinha depois de gerar, e cada acerto leva sozinho à seguinte

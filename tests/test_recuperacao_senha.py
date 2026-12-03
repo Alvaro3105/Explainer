@@ -6,7 +6,7 @@ from unittest import mock
 from tests.apoio_evolucao import BaseEvolucao, email_novo
 
 SMTP = {"SMTP_HOST": "smtp.exemplo.com", "SMTP_PORT": "587", "SMTP_USUARIO": "u", "SMTP_SENHA": "s",
-        "EMAIL_REMETENTE": "naoresponda@exemplo.com"}
+        "EMAIL_REMETENTE": "naoresponda@exemplo.com", "URL_PUBLICA": "https://explainer.exemplo.com"}
 
 
 class TestRecuperacaoDeSenha(BaseEvolucao):
@@ -45,6 +45,26 @@ class TestRecuperacaoDeSenha(BaseEvolucao):
             de_novo = self.client.post("/api/auth/reset-password", json={"token": token, "senha_nova": "outra-senha-forte"})
             self.assertEqual(400, de_novo.status_code)  # uso único
         self.assertEqual(200, self.client.post("/api/auth/login", json={"email": email, "senha": "nova-senha-forte"}).status_code)
+
+    def test_link_usa_a_url_publica_e_ignora_o_host_do_pedido(self):
+        email = email_novo("rec")
+        self.registrar(email)
+        self.client.post("/api/auth/logout")
+        enviados = []
+        with mock.patch.dict(os.environ, SMTP),                 mock.patch("services.aprendizado.recuperacao_service.enviar_email",
+                           side_effect=lambda destino, assunto, texto: enviados.append(texto)):
+            self.client.post("/api/auth/forgot-password", json={"email": email},
+                             headers={"Host": "site-falso.exemplo", "X-Forwarded-Host": "site-falso.exemplo"})
+        self.assertEqual(1, len(enviados))
+        self.assertIn("https://explainer.exemplo.com/?redefinir=", enviados[0])
+        self.assertNotIn("site-falso", enviados[0])
+
+    def test_sem_url_publica_valida_a_recuperacao_fica_desligada(self):
+        for valor in ("", "explainer.exemplo.com", "javascript:alert(1)", "https://x.exemplo.com/?a=1"):
+            with self.subTest(valor=valor), mock.patch.dict(os.environ, {**SMTP, "URL_PUBLICA": valor}):
+                self.assertFalse(self.client.get("/api/config").get_json()["recuperacao_senha"])
+                self.assertEqual(404, self.client.post("/api/auth/forgot-password",
+                                                       json={"email": "x@exemplo.com"}).status_code)
 
     def test_token_expirado(self):
         email = email_novo("rec")

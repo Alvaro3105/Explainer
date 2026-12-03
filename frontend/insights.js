@@ -19,7 +19,7 @@
     const caixa = document.createElement('div');
     caixa.className = 'estado-vazio-astronauta';
     const imagem = document.createElement('img');
-    imagem.src = 'assets/astronauta.png';
+    imagem.src = 'assets/astronauta.webp';
     imagem.alt = '';
     imagem.setAttribute('aria-hidden', 'true');
     const frase = document.createElement('p');

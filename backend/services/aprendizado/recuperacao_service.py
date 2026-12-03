@@ -7,6 +7,7 @@ import smtplib
 import ssl
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
+from urllib.parse import urlsplit
 
 from werkzeug.security import generate_password_hash
 
@@ -28,8 +29,22 @@ def _agora():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+def url_publica():
+    """Endereço oficial do site (URL_PUBLICA no .env), usado no link do e-mail.
+
+    O link nunca é montado com o endereço que veio no pedido: o cabeçalho Host pode ser
+    trocado por quem pede a recuperação, e o e-mail verdadeiro levaria o aluno (e o token)
+    para outro site. Sem URL_PUBLICA válida, a recuperação por e-mail fica desligada.
+    """
+    valor = os.getenv("URL_PUBLICA", "").strip().rstrip("/")
+    partes = urlsplit(valor)
+    if partes.scheme not in ("https", "http") or not partes.netloc or partes.query or partes.fragment:
+        return ""
+    return valor
+
+
 def smtp_configurado():
-    return all(os.getenv(nome, "").strip() for nome in VARIAVEIS_SMTP)
+    return all(os.getenv(nome, "").strip() for nome in VARIAVEIS_SMTP) and bool(url_publica())
 
 
 def hash_do_token(token):
@@ -50,7 +65,7 @@ def enviar_email(destino, assunto, texto):
 
 class RecuperacaoService:
 
-    def pedir(self, email, ip, endereco_base):
+    def pedir(self, email, ip):
         if not smtp_configurado():
             raise ErroDeNegocio("A recuperação de senha por e-mail não está disponível.", 404)
         email = str(email or "").strip().lower()[:120]
@@ -63,7 +78,7 @@ class RecuperacaoService:
                 id_aluno=aluno.id_aluno, token_hash=hash_do_token(token),
                 expira_em=_agora() + timedelta(minutes=VALIDADE_MINUTOS)))
             Transacao.confirmar()
-            link = f"{endereco_base.rstrip('/')}/?redefinir={token}"
+            link = f"{url_publica()}/?redefinir={token}"
             try:
                 enviar_email(aluno.email, "ExplAIner: crie uma nova senha", (
                     f"Olá, {aluno.nick or aluno.nome.split()[0]}!\n\n"

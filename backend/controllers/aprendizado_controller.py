@@ -306,7 +306,7 @@ def explicar_de_novo(aluno, id_questao):
 @aprendizado_controller.post("/api/auth/forgot-password")
 @rota(exige_login=False)
 def esqueci_a_senha(_aluno):
-    return jsonify(RecuperacaoService().pedir(_dados().get("email"), request.remote_addr, request.host_url))
+    return jsonify(RecuperacaoService().pedir(_dados().get("email"), request.remote_addr))
 
 
 @aprendizado_controller.post("/api/auth/reset-password")

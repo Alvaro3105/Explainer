@@ -36,8 +36,9 @@ def extras_da_conta(aluno):
 
 class PainelService:
 
-    def proximo_passo(self, aluno):
-        revisao = RevisaoService().resumo(aluno)
+    def proximo_passo(self, aluno, revisao=None, jornadas=None):
+        """O painel já calculou a revisão e as jornadas ativas: aproveita em vez de buscar de novo."""
+        revisao = revisao if revisao is not None else RevisaoService().resumo(aluno)
         if revisao["vencidas"]:
             n = revisao["vencidas"]
             return {"tipo": "revisao", "titulo": "Revisão de hoje",
@@ -49,7 +50,9 @@ class PainelService:
             return {"tipo": "continuar_desafio", "titulo": "Continue seu desafio",
                     "motivo": f"Você parou no meio da fase {ativo['desafio'].get('nivel_mapa') or 1} de {tema}.",
                     "acao": "Continuar desafio", "id_desafio": ativo["desafio"]["id_desafio"]}
-        for jornada in JornadaService().listar(aluno, "ativas", 5)["jornadas"]:
+        if jornadas is None:
+            jornadas = JornadaService().listar(aluno, "ativas", 5)["jornadas"]
+        for jornada in jornadas[:5]:
             if jornada["proxima_fase"] and jornada["fases_concluidas"]:
                 return {"tipo": "proxima_fase", "titulo": "Siga na sua jornada",
                         "motivo": f"Faltam {jornada['fases_planejadas'] - jornada['fases_concluidas']} fases em "
@@ -103,13 +106,15 @@ class PainelService:
 
     def painel(self, aluno):
         preferencias = PreferenciasService().ler(aluno)
+        revisao = RevisaoService().resumo(aluno)
+        jornadas = JornadaService().listar(aluno, "ativas", 6)["jornadas"]
         return {
             "aluno": aluno.to_dict(),
             "progresso": ProgressoService().progresso(aluno),
             **extras_da_conta(aluno),
-            "proximo_passo": self.proximo_passo(aluno),
-            "revisao": RevisaoService().resumo(aluno),
-            "jornadas_ativas": JornadaService().listar(aluno, "ativas", 6)["jornadas"],
+            "proximo_passo": self.proximo_passo(aluno, revisao, jornadas),
+            "revisao": revisao,
+            "jornadas_ativas": jornadas,
             "preferencias": preferencias,
             "meta_diaria": meta_de_hoje(aluno, preferencias),
         }

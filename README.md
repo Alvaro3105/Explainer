@@ -29,7 +29,7 @@
 
 Estudar para as provas e para o ENEM com listas prontas de exercícios é repetitivo, e o aluno raramente recebe a explicação na hora em que erra. O ExplAIner propõe sessões curtas de estudo em formato de jogo:
 
-- o aluno escolhe o que quer treinar, em um catálogo com as matérias do Ensino Médio;
+- o aluno escolhe o que quer treinar, em um catálogo com as matérias do Ensino Médio e do curso Técnico em Informática;
 - as questões são criadas pela IA para o tema e a dificuldade escolhidos, então não se repetem como em uma lista fixa;
 - cada resposta tem correção e explicação imediatas;
 - pontos, fases, ranking e sequência de dias dão motivo para voltar no dia seguinte.
@@ -42,7 +42,7 @@ Estudar para as provas e para o ENEM com listas prontas de exercícios é repeti
 
 **Estudo**
 - Busca de matéria e de tema ou subtema com sugestões enquanto o aluno digita, sem diferenciar acentos e com sinônimos.
-- Catálogo em matéria › tema › subtema: 14 matérias, 301 temas e 1.075 subtemas. Cada desafio é de uma matéria só.
+- Catálogo em matéria › tema › subtema: 39 matérias, 721 temas e 2.737 subtemas. Cada desafio é de uma matéria só.
 - Escolha da dificuldade inicial (Fácil, Médio ou Difícil) e da quantidade de questões por fase (5, 10, 15 ou 20).
 - Questões de múltipla escolha geradas por IA, com correção, explicação e pontos a cada resposta.
 - Mapa de questões por fase; a alternativa fica verde no acerto e vermelha no erro.
@@ -140,14 +140,18 @@ No MySQL, execute antes o `backend/database/create_database.sql`.
 
 ## Catálogo de estudo e busca
 
-O aluno escolhe **uma matéria por desafio** e, dentro dela, um tema ou subtema. As matérias são as do Ensino Médio, nas quatro áreas da BNCC: Linguagens (Língua Portuguesa, Literatura, Inglês, Espanhol, Artes e Educação Física), Matemática, Ciências da Natureza (Biologia, Física e Química) e Ciências Humanas (História, Geografia, Filosofia e Sociologia).
+O aluno escolhe **uma matéria por desafio** e, dentro dela, um tema ou subtema. As matérias ficam em três grupos (campo `grupo=` de cada arquivo em `backend/database/catalogo/`):
+
+- **Base comum (15):** as do Ensino Médio, nas quatro áreas da BNCC: Linguagens (Língua Portuguesa, Literatura, Redação, Inglês, Espanhol, Artes e Educação Física), Matemática, Ciências da Natureza (Biologia, Física e Química) e Ciências Humanas (História, Geografia, Filosofia e Sociologia).
+- **Técnico em Informática (20):** Lógica de Programação, Python, JavaScript, HTML e CSS, Java, C#, C e C++, PHP, Banco de Dados e SQL, Algoritmos e Estruturas de Dados, Desenvolvimento Web, Desenvolvimento Mobile, Engenharia de Software, Git e Versionamento, Redes de Computadores, Sistemas Operacionais, Arquitetura de Computadores, Segurança da Informação, Cloud e DevOps, Inteligência Artificial e Ciência de Dados.
+- **Outras (4):** Educação Financeira, Empreendedorismo, Raciocínio Lógico e Atualidades.
 
 | | Quantidade |
 |---|---|
-| Matérias | 14 |
-| Temas | 301 |
-| Subtemas | 1.075 |
-| Sinônimos de busca | 2.019 |
+| Matérias | 39 |
+| Temas | 721 |
+| Subtemas | 2.737 |
+| Sinônimos de busca | 4.468 |
 
 **Como a busca funciona**
 
@@ -176,7 +180,7 @@ Matemática Financeira | juros; capital; montante
 
 Ao iniciar, o app importa o catálogo: cria o que falta e atualiza o que mudou, sem duplicar e sem apagar alunos, desafios, respostas ou histórico. Para tirar uma matéria, apague o arquivo dela: os temas sem uso são apagados e os que já têm histórico de algum aluno continuam no banco, mas saem da busca.
 
-O catálogo foi montado pela equipe com os conteúdos do Ensino Médio e do ENEM. Ele não é uma lista oficial da BNCC ou do ENEM.
+O catálogo foi montado pela equipe com os conteúdos do Ensino Médio, do ENEM e do curso Técnico em Informática. Ele não é uma lista oficial da BNCC ou do ENEM.
 
 ## Geração de questões com IA
 
@@ -326,7 +330,9 @@ Acesse `http://127.0.0.1:5000`. Para conferir se o servidor e o banco estão res
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | Provedor alternativo | vazio, `gpt-4o-mini` |
 | `DATABASE_URL` | Outro banco (PostgreSQL ou MySQL) | SQLite local |
 | `COOKIE_SECURE` | `1` em produção com HTTPS | `0` |
-| `TRUST_PROXY` | `1` quando o app roda atrás de um proxy, para enxergar o IP real | `0` |
+| `TRUST_PROXY` | `1` quando o app roda atrás de um proxy (PythonAnywhere, Render), para os limites por IP enxergarem o IP real. Sem isso, todos os visitantes dividem o mesmo limite | `0` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USUARIO`, `SMTP_SENHA`, `EMAIL_REMETENTE` | Envio do e-mail de "Esqueci minha senha" (SMTP com STARTTLS) | vazio (recuperação desligada) |
+| `URL_PUBLICA` | Endereço oficial do site, usado no link do e-mail de recuperação. Obrigatória para a recuperação funcionar | vazio |
 | `ADMIN_EMAILS` | E-mails (separados por vírgula) que podem abrir `/painel`. Vazio fecha o painel | vazio |
 | `CORS_ORIGINS` | Outros domínios autorizados a chamar a API | vazio |
 | `INTERVALO_ENTRE_GERACOES` | Segundos entre gerações do mesmo aluno | `10` |

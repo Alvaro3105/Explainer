@@ -31,6 +31,7 @@ def cadastrar_e_gerar(pg, base, nick, email, quantidade):
     pg.type("#entrada-tema", "sistema solar", delay=20)
     pg.wait_for_selector("#busca-tema [role=option]:has-text('Sistema Solar')", timeout=8000)
     pg.keyboard.press("Enter")
+    pg.wait_for_function("() => document.querySelector('#entrada-tema').value === 'Sistema Solar'", timeout=8000)
     pg.click(f"label.cartao-escolha:has(input[name=quantidade][value='{quantidade}'])")
     pg.click("#botao-criar-desafio")
     pg.wait_for_selector("#tela-mapa-desafio:not([hidden])", timeout=20000)

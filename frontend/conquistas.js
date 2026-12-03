@@ -27,6 +27,8 @@
     if (mostrando || !fila.length) return;
     mostrando = true;
     while (ocupado()) await new Promise((r) => setTimeout(r, 400));
+    // A sessão pode ter terminado durante a espera (a fila é esvaziada ao sair).
+    if (!fila.length) { mostrando = false; return; }
     const conquista = fila.shift();
     const janela = $('janela-conquista');
     const medalhao = $('medalhao-conquista');

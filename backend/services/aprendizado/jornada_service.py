@@ -1,4 +1,4 @@
-from repositories.aluno_desafio_repository import AlunoDesafioRepository
+from models.model_aluno_desafio import AlunoDesafio
 from repositories.evolucao_repository import JornadaRepository
 from repositories.tema_repository import TemaRepository
 from models.model_desafio import Desafio
@@ -19,20 +19,34 @@ class JornadaService:
         except (TypeError, ValueError):
             limite = LIMITE_JORNADAS
         jornadas = JornadaRepository.do_aluno(aluno.id_aluno, STATUS_JORNADA[status], limite)
-        return {"jornadas": [self._descrever(aluno, jornada) for jornada in jornadas]}
+        # Tudo o que as jornadas precisam vem em três consultas, não em uma por fase/tentativa.
+        temas = TemaRepository.buscar_varios(j.id_tema for j in jornadas)
+        desafios_por_jornada = {}
+        if jornadas:
+            for desafio in (Desafio.query
+                            .filter(Desafio.id_aluno == aluno.id_aluno,
+                                    Desafio.id_jornada.in_([j.id_jornada for j in jornadas]))
+                            .order_by(Desafio.id_desafio.asc()).all()):
+                if not eh_revisao(desafio):
+                    desafios_por_jornada.setdefault(desafio.id_jornada, []).append(desafio)
+        ids_desafios = [d.id_desafio for lista in desafios_por_jornada.values() for d in lista]
+        resultados = {}
+        if ids_desafios:
+            resultados = {r.id_desafio: r for r in AlunoDesafio.query.filter(
+                AlunoDesafio.id_aluno == aluno.id_aluno, AlunoDesafio.id_desafio.in_(ids_desafios)).all()}
+        return {"jornadas": [self._descrever(jornada, temas.get(jornada.id_tema),
+                                             desafios_por_jornada.get(jornada.id_jornada, []), resultados)
+                             for jornada in jornadas]}
 
     @staticmethod
-    def _descrever(aluno, jornada):
-        tema = TemaRepository.buscar_por_id(jornada.id_tema)
-        desafios = [d for d in Desafio.query.filter_by(id_jornada=jornada.id_jornada, id_aluno=aluno.id_aluno)
-                    .order_by(Desafio.id_desafio.asc()).all() if not eh_revisao(d)]
+    def _descrever(jornada, tema, desafios, resultados):
         fases = []
         concluidas = 0
         em_andamento = None
         for numero in range(1, jornada.fases_planejadas + 1):
             tentativas = [d for d in desafios if (d.nivel_mapa or 1) == numero]
             situacao, melhor = "bloqueada", None
-            registros = [(d, AlunoDesafioRepository.buscar(aluno.id_aluno, d.id_desafio)) for d in tentativas]
+            registros = [(d, resultados.get(d.id_desafio)) for d in tentativas]
             pontuacoes = [r.pontuacao_obtida or 0 for _, r in registros if r]
             melhor = max(pontuacoes) if pontuacoes else None
             if any(r and r.concluido for _, r in registros):

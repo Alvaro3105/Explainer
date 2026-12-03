@@ -1,5 +1,4 @@
 /* ExplAIner: estilos da área do estudante (tema escuro, fonte Montserrat e ícones Font Awesome). */
-@import url('vendor/fonts/fonts.css');
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -96,7 +95,7 @@ body.tema-claro .recado.sucesso{color:#576013}
 .tela-acesso{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 24px;background:var(--cor4);animation:carregar-suave .8s ease-in-out}
 @keyframes carregar-suave{from{opacity:0}to{opacity:1}}
 .moldura-acesso{width:min(1120px,100%);min-height:760px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,540px);border-radius:25px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.apresentacao-acesso{position:relative;overflow:hidden;color:#F6F9FC;background:#272736 url('assets/fundo-login.svg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;padding:34px 38px}
+.apresentacao-acesso{position:relative;overflow:hidden;color:#F6F9FC;background:#272736 url('assets/fundo-login.webp') center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;padding:34px 38px}
 .apresentacao-acesso::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,31,36,.1) 30%,rgba(19,31,36,.88) 100%);pointer-events:none}
 .apresentacao-acesso>*{position:relative;z-index:2}
 .apresentacao-acesso .astro-acesso{position:absolute;z-index:1;left:50%;top:15%;width:min(280px,52%);transform:translateX(-50%) rotate(-15deg);image-rendering:pixelated;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:flutuar 6s ease-in-out infinite}
@@ -382,7 +381,7 @@ body.tema-claro th{border-color:var(--linha)}
 /* O mapa ocupa pelo menos a tela toda; o JS define --largura-mapa e --altura-mapa. */
 .mapa-espacial{position:relative;flex:none;width:var(--largura-mapa,100%);min-width:100%;height:var(--altura-mapa,100%);min-height:100%;margin:0;background:#272736}
 .fundo-mapa-espacial{position:absolute;inset:0;overflow:hidden;filter:hue-rotate(var(--matiz-espaco,0deg)) saturate(var(--saturacao-espaco,1)) brightness(var(--brilho-espaco,1));transition:filter .5s}
-.pedaco-mapa-espacial{position:absolute;top:0;bottom:0;width:1920px;background:#272736 url('assets/fundo-espaco.svg') no-repeat;background-size:1920px 5400px}
+.pedaco-mapa-espacial{position:absolute;top:0;bottom:0;width:1920px;background:#272736 url('assets/fundo-espaco.webp') no-repeat;background-size:1920px 5400px}
 .astronauta-espaco{position:absolute;z-index:1;left:150px;top:7%;width:150px;height:auto;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));animation:astro-flutua 7s ease-in-out infinite}
 @keyframes astro-flutua{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(4deg)}}
 .trilha-mapa-espacial,.lista-bolinhas{position:absolute;inset:0;width:100%;height:100%}
@@ -574,7 +573,7 @@ body.tema-claro .aviso-rapido{color:#1E2C32}
 
 /* ---------- Fundo do espaço no mapa pequeno da tela inicial ---------- */
 .mapa-aprendizado{border-radius:16px;overflow:hidden;isolation:isolate}
-.fundo-mapa-aprendizado{position:absolute;inset:0;z-index:0;border-radius:inherit;background:#272736 url('assets/fundo-espaco.svg') no-repeat;background-size:1100px auto;background-position:-120px -940px;filter:hue-rotate(var(--matiz-espaco,0deg)) saturate(var(--saturacao-espaco,1)) brightness(var(--brilho-espaco,1));transition:filter .5s}
+.fundo-mapa-aprendizado{position:absolute;inset:0;z-index:0;border-radius:inherit;background:#272736 url('assets/fundo-espaco.webp') no-repeat;background-size:1100px auto;background-position:-120px -940px;filter:hue-rotate(var(--matiz-espaco,0deg)) saturate(var(--saturacao-espaco,1)) brightness(var(--brilho-espaco,1));transition:filter .5s}
 .mapa-aprendizado .linha-caminho-mapa{z-index:1}
 .mapa-aprendizado .linha-caminho-mapa path{stroke:var(--cor2);opacity:.95}
 .mapa-aprendizado .fase-mapa{z-index:2}

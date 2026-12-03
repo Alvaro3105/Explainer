@@ -34,7 +34,34 @@ const elemento = (id) => document.getElementById(id);
 const appComum = window.ExplAIner || {};
 const emitir = (nome, detalhe) => { if (appComum.emitir) appComum.emitir(nome, detalhe); };
 
-async function api(caminho, opcoes = {}) {
+// Leituras iguais feitas quase juntas (ao abrir a plataforma, /me, histórico e jornadas
+// eram pedidos 2 ou 3 vezes) compartilham a mesma resposta por alguns segundos.
+// Qualquer gravação (POST, PUT, DELETE) e qualquer troca de tela limpam essa memória.
+const VALIDADE_LEITURA_MS = 2000;
+const leiturasRecentes = new Map();
+
+function api(caminho, opcoes = {}) {
+  const metodo = (opcoes.method || 'GET').toUpperCase();
+  if (metodo !== 'GET') {
+    leiturasRecentes.clear();
+    return pedirApi(caminho, opcoes);
+  }
+  if (opcoes.sinal) return pedirApi(caminho, opcoes);
+  const guardada = leiturasRecentes.get(caminho);
+  if (guardada && guardada.ate > Date.now()) return guardada.promessa.then(copiarDados);
+  const promessa = pedirApi(caminho, opcoes);
+  const registro = { promessa, ate: Date.now() + VALIDADE_LEITURA_MS };
+  leiturasRecentes.set(caminho, registro);
+  promessa.catch(() => { if (leiturasRecentes.get(caminho) === registro) leiturasRecentes.delete(caminho); });
+  return promessa.then(copiarDados);
+}
+
+// Cada chamada recebe sua própria cópia: quem altera o objeto não muda o de outra tela.
+function copiarDados(dados) {
+  return typeof structuredClone === 'function' ? structuredClone(dados) : JSON.parse(JSON.stringify(dados));
+}
+
+async function pedirApi(caminho, opcoes = {}) {
   const configuracao = {
     method: opcoes.method || 'GET',
     credentials: 'same-origin',
@@ -2720,6 +2747,7 @@ if (window.ExplAIner) {
 }
 
 function trocarVisao(visao, { registrar = true } = {}) {
+  leiturasRecentes.clear(); // tela aberta pelo aluno busca tudo de novo (e percebe sessão encerrada)
   if (registrar && visao !== visaoAtual) {
     historicoVisoes.push(visaoAtual);
     if (historicoVisoes.length > 20) historicoVisoes.shift();

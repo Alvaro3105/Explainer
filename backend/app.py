@@ -1,5 +1,8 @@
+import hashlib
 import os
+import re
 import secrets
+import threading
 from pathlib import Path
 
 ARQUIVO_ENV = Path(__file__).resolve().parent.parent / ".env"
@@ -36,7 +39,7 @@ def carregar_env(arquivo=ARQUIVO_ENV):
 
 carregar_env()
 
-from flask import Flask, abort, jsonify, request, send_from_directory, session
+from flask import Flask, abort, jsonify, make_response, request, session
 from flask_cors import CORS
 from sqlalchemy import event, inspect, text
 from sqlalchemy.engine import Engine
@@ -126,6 +129,81 @@ def segundos_de_hsts():
         return max(0, int(os.getenv("HSTS_SEGUNDOS", "0").strip() or 0))
     except ValueError:
         return 0
+
+
+# ---------- Cache dos arquivos do site ----------
+# A página principal sai com cada .js e .css marcado com a "impressão digital" do arquivo
+# (estudar.js?v=3f9a...). Como o endereço muda sempre que o arquivo muda, o navegador pode
+# guardá-lo por um ano sem risco de usar versão velha. As páginas HTML continuam sem cache.
+CACHE_VERSIONADO = "public, max-age=31536000, immutable"
+# Imagens e fontes não levam versão no endereço: ficam guardadas por um tempo limitado.
+# Ao trocar uma imagem do projeto, troque também o nome do arquivo para ela aparecer na hora.
+CACHE_POR_PASTA = (
+    ("/vendor/", "public, max-age=2592000"),   # fontes e ícones de terceiros: 30 dias
+    ("/assets/", "public, max-age=86400"),     # imagens do projeto: 1 dia
+)
+EXTENSOES_COM_CACHE = (".png", ".webp", ".jpg", ".jpeg", ".svg", ".ico", ".woff2", ".woff", ".ttf", ".css")
+REFERENCIA_LOCAL = re.compile(r'(\s(?:src|href)=")((?!https?:|//|data:|#)[^"?#]+\.(?:js|css))"')
+_paginas_versionadas = {}
+_trava_paginas = threading.Lock()
+
+
+def impressao_digital(caminho):
+    return hashlib.sha256(Path(caminho).read_bytes()).hexdigest()[:12]
+
+
+def pagina_com_versoes(pasta, nome):
+    """O HTML da página com ?v=<impressão digital> em cada .js e .css local.
+
+    O resultado fica na memória e só é refeito quando a página ou um dos arquivos muda
+    (data de modificação): o custo por visita é só conferir as datas.
+    """
+    pasta = Path(pasta).resolve()
+    arquivo = pasta / nome
+    with _trava_paginas:
+        guardada = _paginas_versionadas.get(nome)
+    if guardada:
+        datas, html = guardada
+        try:
+            if all(Path(caminho).stat().st_mtime_ns == data for caminho, data in datas):
+                return html
+        except OSError:
+            pass
+    datas = [(str(arquivo), arquivo.stat().st_mtime_ns)]
+    html = arquivo.read_text(encoding="utf-8")
+
+    def versionar(achado):
+        referencia = achado.group(2)
+        alvo = (pasta / referencia).resolve()
+        if pasta not in alvo.parents or not alvo.is_file():
+            return achado.group(0)
+        datas.append((str(alvo), alvo.stat().st_mtime_ns))
+        return f'{achado.group(1)}{referencia}?v={impressao_digital(alvo)}"'
+
+    html = REFERENCIA_LOCAL.sub(versionar, html)
+    with _trava_paginas:
+        _paginas_versionadas[nome] = (datas, html)
+    return html
+
+
+def responder_pagina(pasta, nome):
+    """Página HTML com os arquivos versionados. Sem cache, mas com ETag (responde 304 se não mudou)."""
+    resposta = make_response(pagina_com_versoes(pasta, nome))
+    resposta.mimetype = "text/html"
+    resposta.headers["Cache-Control"] = "no-cache"
+    resposta.add_etag()
+    return resposta.make_conditional(request)
+
+
+def cache_do_arquivo(caminho, versionado):
+    """Cache-Control de um arquivo estático, ou None para manter o padrão (sem cache)."""
+    if versionado and caminho.endswith((".js", ".css")):
+        return CACHE_VERSIONADO
+    if caminho.endswith(EXTENSOES_COM_CACHE):
+        for prefixo, valor in CACHE_POR_PASTA:
+            if caminho.startswith(prefixo):
+                return valor
+    return None
 
 
 CHAVES_DE_EXEMPLO = ("troque", "change", "secret", "exemplo", "example", "dev-secret")
@@ -223,6 +301,10 @@ def create_app():
 
     @app.after_request
     def cabecalhos_de_seguranca(resposta):
+        if request.endpoint == "static" and resposta.status_code in (200, 304):
+            valor = cache_do_arquivo(request.path, bool(request.args.get("v")))
+            if valor:
+                resposta.headers["Cache-Control"] = valor
         for nome, valor in CABECALHOS_DE_SEGURANCA.items():
             resposta.headers.setdefault(nome, valor)
         hsts = segundos_de_hsts()
@@ -282,12 +364,12 @@ def create_app():
 
     @app.get("/")
     def pagina_inicial():
-        return send_from_directory(frontend_path, "estudar.html")
+        return responder_pagina(frontend_path, "estudar.html")
 
     @app.get(ROTA_DO_PAINEL)
     def painel_administrativo():
         # Só chega aqui quem passou por proteger_painel_administrativo.
-        resposta = send_from_directory(frontend_path, "index.html")
+        resposta = responder_pagina(frontend_path, "index.html")
         resposta.headers["Cache-Control"] = "no-store"
         return resposta
 
