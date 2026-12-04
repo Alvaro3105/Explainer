@@ -330,7 +330,7 @@ Acesse `http://127.0.0.1:5000`. Para conferir se o servidor e o banco estão res
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | Provedor alternativo | vazio, `gpt-4o-mini` |
 | `DATABASE_URL` | Outro banco (PostgreSQL ou MySQL) | SQLite local |
 | `COOKIE_SECURE` | `1` em produção com HTTPS | `0` |
-| `TRUST_PROXY` | `1` quando o app roda atrás de um proxy (PythonAnywhere, Render), para os limites por IP enxergarem o IP real. Sem isso, todos os visitantes dividem o mesmo limite | `0` |
+| `TRUST_PROXY` | `1` quando o app roda atrás de um proxy (como no PythonAnywhere), para os limites por IP enxergarem o IP real. Sem isso, todos os visitantes dividem o mesmo limite | `0` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USUARIO`, `SMTP_SENHA`, `EMAIL_REMETENTE` | Envio do e-mail de "Esqueci minha senha" (SMTP com STARTTLS) | vazio (recuperação desligada) |
 | `URL_PUBLICA` | Endereço oficial do site, usado no link do e-mail de recuperação. Obrigatória para a recuperação funcionar | vazio |
 | `ADMIN_EMAILS` | E-mails (separados por vírgula) que podem abrir `/painel`. Vazio fecha o painel | vazio |
